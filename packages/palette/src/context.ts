@@ -23,16 +23,24 @@ export class ContextRegistry {
   private entries = new Set<Entry>()
   /** Moves up on each change, so a view that reads the context renders again. */
   @tracked version = 0
+  /** Sees the version change. `{{commandContext}}` sets it to `waitForPromise`, for `settled()`. */
+  track: <T>(promise: Promise<T>) => Promise<T> = promise => promise
 
   /** Adds the values of an element. The result removes them. */
   add(element: Element, values: Record<string, string>, surface?: string): () => void {
     const entry = { element, values, surface }
     this.entries.add(entry)
-    this.version++
+    this.changed()
     return () => {
       this.entries.delete(entry)
-      this.version++
+      this.changed()
     }
+  }
+
+  // A modifier adds its values while a view renders, and that view can read the version. So
+  // the version moves after the render, in a microtask.
+  private changed(): void {
+    void this.track(Promise.resolve().then(() => this.version++))
   }
 
   /** The context for the element with the focus (or for no focus). */

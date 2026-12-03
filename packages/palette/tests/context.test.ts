@@ -26,10 +26,11 @@ describe('ContextRegistry', () => {
     })
   })
 
-  it('changes its version on each change, for the views that read it', () => {
+  it('changes its version after each change, for the views that read it', async () => {
     const registry = new ContextRegistry()
     const before = registry.version
     registry.add(document.body, { a: '1' })
+    await Promise.resolve()
     expect(registry.version).toBeGreaterThan(before)
   })
 })

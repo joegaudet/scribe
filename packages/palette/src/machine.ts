@@ -147,9 +147,16 @@ export class PaletteMachine extends Machine<PaletteState> {
   @tracked hits: Hit[] = []
   @tracked serverCommands: Command[] = []
   @tracked error: string | null = null
+  /** True while the catalog of the server loads. */
+  @tracked loadingCatalog = false
   /** The progress of the run, from 0 to 1, or null. */
   @tracked progress: number | null = null
   private catalogLoaded = false
+  /**
+   * Sees each load that is not an actor promise. `<CommandPalette>` sets it to the
+   * `waitForPromise` of `@ember/test-waiters`, so `settled()` waits for the loads.
+   */
+  track: <T>(promise: Promise<T>) => Promise<T> = promise => promise
 
   readonly config: PaletteConfig
 
@@ -391,22 +398,35 @@ export class PaletteMachine extends Machine<PaletteState> {
 
   // --- actors ----------------------------------------------------------------------------
 
-  /** In Commands: the catalog of the server (once for each open), and the Search section. */
+  /**
+   * In Commands: the catalog of the server (once for each open), and the Search section. The
+   * actor is a cleanup function, because the list stays in Commands when the loads end.
+   */
   @invoke(PaletteState.Commands)
-  async watch(signal: AbortSignal) {
+  watch(signal: AbortSignal) {
+    void this.track(this.loadCommands(signal))
+    return () => undefined
+  }
+
+  private async loadCommands(signal: AbortSignal) {
     const { server, search } = this.config
     if (server && !this.catalogLoaded) {
       this.catalogLoaded = true
+      this.loadingCatalog = true
       try {
         const resources = await server.client.catalog({ context: Object.keys(this.context.values) })
         signal.throwIfAborted()
         this.serverCommands = resources.map(resource => serverCommand(resource, server))
       } catch (caught) {
         if (!signal.aborted) this.error = message(caught)
+      } finally {
+        this.loadingCatalog = false
       }
     }
     if (!search || this.query === '') return
-    await wait(this.config.debounce ?? 150, signal)
+    // An abort (the next key press) ends the wait: that search is not necessary now.
+    await wait(this.config.debounce ?? 150, signal).catch(() => undefined)
+    if (signal.aborted) return
     try {
       const result = await search.provider.search(search.index, {
         q: this.query,
