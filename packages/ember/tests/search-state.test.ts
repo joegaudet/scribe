@@ -168,6 +168,9 @@ describe('SearchState', () => {
   it('starts from the given query, page and refinements, and tells each change', async () => {
     const onChange = vi.fn()
     const state = make({ q: 'dune', page: 2, refinements: { genre: ['g'] }, onChange })
+    // The first search comes from the arguments, so it changes nothing. A call here would
+    // write to the URL while the component renders.
+    expect(onChange).not.toHaveBeenCalled()
     expect(provider.last().query).toMatchObject({
       q: 'dune',
       page: 2,

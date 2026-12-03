@@ -2,10 +2,13 @@
 import { module, test } from 'qunit'
 import { setupRenderingTest } from 'ember-qunit'
 import { render } from '@ember/test-helpers'
+import { tracked } from '@glimmer/tracking'
+import { testId } from '@harnessed-ts/core'
 import { ember } from '@harnessed-ts/ember'
 import { SearchError } from '@scribe-ts/core'
-import { Search } from '@scribe-ts/ember'
+import { Search, searchQueryParams, type SearchParams } from '@scribe-ts/ember'
 import {
+  ScribeHarness,
   SearchHarness,
   SearchHighlightHarness,
   SearchPaginationHarness,
@@ -149,5 +152,47 @@ module('Search | <Search>', function (hooks) {
     await search.state.should.equal('ready')
     await search.error.should.be.absent()
     await search.results.hitCount.should.equal(20)
+  })
+
+  test('keeps the query and the page in query params', async function () {
+    const provider = fakeBooks()
+    const params = searchQueryParams<'genre'>()
+    // A controller with the three query params.
+    class Url {
+      @tracked q: string | null = 'the'
+      @tracked page: number | string | null = null
+      @tracked refine: string | null = null
+      get search() {
+        return params.parse(this)
+      }
+      update = (state: SearchParams<'genre'>) => Object.assign(this, params.serialize(state))
+    }
+    const url = new Url()
+    await render(
+      <template>
+        <Search
+          @provider={{provider}}
+          @index={{books}}
+          @perPage={{2}}
+          @q={{url.search.q}}
+          @page={{url.search.page}}
+          @refinements={{url.search.refinements}}
+          @onChange={{url.update}}
+          as |s|
+        >
+          <s.Input />
+          <s.Pagination />
+        </Search>
+        <output data-test-url>q={{url.q}} page={{url.page}} refine={{url.refine}}</output>
+      </template>,
+    )
+    const search = new SearchHarness(ember())
+    const shown = ScribeHarness.at(ember(), testId('url'))
+    await search.input.value.should.equal('the')
+    await shown.text.should.equal('q=the page= refine=')
+    await search.pagination.goTo(2)
+    await shown.text.should.equal('q=the page=2 refine=')
+    await search.input.type('time')
+    await shown.text.should.equal('q=time page= refine=')
   })
 })

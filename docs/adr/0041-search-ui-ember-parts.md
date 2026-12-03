@@ -20,6 +20,9 @@ ADR 0006 gives `<Search>`, its parts and the search resource. It leaves some det
   request. `searchResource` connects them to `@ember/test-waiters`, so `settled()` waits for
   the search. The Vitest tests of the state give no hooks, because `@ember/test-waiters` does
   not load outside Ember.
+- **`onChange`** runs only for a change by the user (`setQuery`, `setPage`, `toggle`). The
+  first search comes from the arguments, so it does not call `onChange`. A call during render
+  would write to the query params that the template reads, and Ember refuses that.
 - **Errors.** An error that is not a `SearchError` becomes a `network` `SearchError`. An
   aborted request never sets the error.
 - **Facets.** A checked value adds an `in` filter for its field. The counts come from the

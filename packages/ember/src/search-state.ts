@@ -114,6 +114,7 @@ export class SearchState<T extends Doc = Doc, F extends keyof T & string = keyof
   setQuery = (q: string): void => {
     this.q = q
     this.page = 1
+    this.changed()
     this.clearTimer()
     const token = this.options.hooks?.begin()
     this.timer = {
@@ -127,6 +128,7 @@ export class SearchState<T extends Doc = Doc, F extends keyof T & string = keyof
 
   setPage = (page: number): void => {
     this.page = Math.max(1, page)
+    this.changed()
     this.run()
   }
 
@@ -136,6 +138,7 @@ export class SearchState<T extends Doc = Doc, F extends keyof T & string = keyof
     const next = values.includes(value) ? values.filter(v => v !== value) : [...values, value]
     this.refinements = { ...this.refinements, [field]: next }
     this.page = 1
+    this.changed()
     this.run()
   }
 
@@ -174,6 +177,11 @@ export class SearchState<T extends Doc = Doc, F extends keyof T & string = keyof
     this.controller?.abort()
   }
 
+  /** Tells the host of a change by the user. The first search is not a change. */
+  private changed(): void {
+    this.options.onChange?.({ q: this.q, page: this.page, refinements: this.refinements })
+  }
+
   private clearTimer(): void {
     if (!this.timer) return
     clearTimeout(this.timer.id)
@@ -187,7 +195,6 @@ export class SearchState<T extends Doc = Doc, F extends keyof T & string = keyof
     const controller = new AbortController()
     this.controller = controller
     this.isLoading = true
-    this.options.onChange?.({ q: this.q, page: this.page, refinements: this.refinements })
     this.options.provider
       .search<T>(this.options.index.name, { ...this.query, signal: controller.signal })
       .then(
