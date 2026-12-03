@@ -1,0 +1,1213 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "Neuromancer",
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "title": "Neuromancer",
+            "author": "William Gibson",
+            "genre": "science-fiction",
+            "year": 1984,
+            "pages": 271,
+            "id": "3",
+            "objectID": "3",
+            "_highlightResult": {
+              "title": {
+                "value": "Neuromancer",
+                "matchLevel": "full",
+                "matchedWords": ["neuromancer"]
+              },
+              "author": {
+                "value": "William Gibson",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          }
+        ],
+        "nbHits": 1,
+        "page": 0,
+        "nbPages": 1,
+        "hitsPerPage": 20,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "Neuromancer",
+        "params": "query=Neuromancer&hitsPerPage=20&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "Dickens",
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "title": "Great Expectations",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1861,
+            "pages": 505,
+            "id": "11",
+            "objectID": "11",
+            "_highlightResult": {
+              "title": {
+                "value": "Great Expectations",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Charles Dickens",
+                "matchLevel": "full",
+                "matchedWords": ["dickens"]
+              }
+            }
+          },
+          {
+            "title": "A Tale of Two Cities",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1859,
+            "pages": 489,
+            "id": "12",
+            "objectID": "12",
+            "_highlightResult": {
+              "title": {
+                "value": "A Tale of Two Cities",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Charles Dickens",
+                "matchLevel": "full",
+                "matchedWords": ["dickens"]
+              }
+            }
+          }
+        ],
+        "nbHits": 2,
+        "page": 0,
+        "nbPages": 1,
+        "hitsPerPage": 100,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "Dickens",
+        "params": "query=Dickens&hitsPerPage=100&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "Founda",
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "title": "Foundation",
+            "author": "Isaac Asimov",
+            "genre": "science-fiction",
+            "year": 1951,
+            "pages": 255,
+            "id": "2",
+            "objectID": "2",
+            "_highlightResult": {
+              "title": {
+                "value": "Foundation",
+                "matchLevel": "full",
+                "matchedWords": ["foundation"]
+              },
+              "author": {
+                "value": "Isaac Asimov",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          }
+        ],
+        "nbHits": 1,
+        "page": 0,
+        "nbPages": 1,
+        "hitsPerPage": 20,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "Founda",
+        "params": "query=Founda&hitsPerPage=20&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "",
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "genre": "science-fiction",
+            "year": 1965,
+            "pages": 412,
+            "id": "1",
+            "objectID": "1",
+            "_highlightResult": {
+              "title": {
+                "value": "Dune",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Frank Herbert",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Foundation",
+            "author": "Isaac Asimov",
+            "genre": "science-fiction",
+            "year": 1951,
+            "pages": 255,
+            "id": "2",
+            "objectID": "2",
+            "_highlightResult": {
+              "title": {
+                "value": "Foundation",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Isaac Asimov",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Neuromancer",
+            "author": "William Gibson",
+            "genre": "science-fiction",
+            "year": 1984,
+            "pages": 271,
+            "id": "3",
+            "objectID": "3",
+            "_highlightResult": {
+              "title": {
+                "value": "Neuromancer",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "William Gibson",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Left Hand of Darkness",
+            "author": "Ursula K. Le Guin",
+            "genre": "science-fiction",
+            "year": 1969,
+            "pages": 304,
+            "id": "4",
+            "objectID": "4",
+            "_highlightResult": {
+              "title": {
+                "value": "The Left Hand of Darkness",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Ursula K. Le Guin",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Time Machine",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1895,
+            "pages": 118,
+            "id": "5",
+            "objectID": "5",
+            "_highlightResult": {
+              "title": {
+                "value": "The Time Machine",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "H. G. Wells",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The War of the Worlds",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1898,
+            "pages": 192,
+            "id": "6",
+            "objectID": "6",
+            "_highlightResult": {
+              "title": {
+                "value": "The War of the Worlds",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "H. G. Wells",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Frankenstein",
+            "author": "Mary Shelley",
+            "genre": "classic",
+            "year": 1818,
+            "pages": 280,
+            "id": "7",
+            "objectID": "7",
+            "_highlightResult": {
+              "title": {
+                "value": "Frankenstein",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Mary Shelley",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Pride and Prejudice",
+            "author": "Jane Austen",
+            "genre": "classic",
+            "year": 1813,
+            "pages": 432,
+            "id": "8",
+            "objectID": "8",
+            "_highlightResult": {
+              "title": {
+                "value": "Pride and Prejudice",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Jane Austen",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Moby Dick",
+            "author": "Herman Melville",
+            "genre": "classic",
+            "year": 1851,
+            "pages": 635,
+            "id": "9",
+            "objectID": "9",
+            "_highlightResult": {
+              "title": {
+                "value": "Moby Dick",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Herman Melville",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Middlemarch",
+            "author": "George Eliot",
+            "genre": "classic",
+            "year": 1871,
+            "pages": 880,
+            "id": "10",
+            "objectID": "10",
+            "_highlightResult": {
+              "title": {
+                "value": "Middlemarch",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "George Eliot",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Great Expectations",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1861,
+            "pages": 505,
+            "id": "11",
+            "objectID": "11",
+            "_highlightResult": {
+              "title": {
+                "value": "Great Expectations",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Charles Dickens",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "A Tale of Two Cities",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1859,
+            "pages": 489,
+            "id": "12",
+            "objectID": "12",
+            "_highlightResult": {
+              "title": {
+                "value": "A Tale of Two Cities",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Charles Dickens",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Hound of the Baskervilles",
+            "author": "Arthur Conan Doyle",
+            "genre": "mystery",
+            "year": 1902,
+            "pages": 256,
+            "id": "13",
+            "objectID": "13",
+            "_highlightResult": {
+              "title": {
+                "value": "The Hound of the Baskervilles",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Arthur Conan Doyle",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Moonstone",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1868,
+            "pages": 528,
+            "id": "14",
+            "objectID": "14",
+            "_highlightResult": {
+              "title": {
+                "value": "The Moonstone",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Wilkie Collins",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Murder of Roger Ackroyd",
+            "author": "Agatha Christie",
+            "genre": "mystery",
+            "year": 1926,
+            "pages": 312,
+            "id": "15",
+            "objectID": "15",
+            "_highlightResult": {
+              "title": {
+                "value": "The Murder of Roger Ackroyd",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Agatha Christie",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Maltese Falcon",
+            "author": "Dashiell Hammett",
+            "genre": "mystery",
+            "year": 1930,
+            "pages": 217,
+            "id": "16",
+            "objectID": "16",
+            "_highlightResult": {
+              "title": {
+                "value": "The Maltese Falcon",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Dashiell Hammett",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Woman in White",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1859,
+            "pages": 720,
+            "id": "17",
+            "objectID": "17",
+            "_highlightResult": {
+              "title": {
+                "value": "The Woman in White",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Wilkie Collins",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Hobbit",
+            "author": "J. R. R. Tolkien",
+            "genre": "fantasy",
+            "year": 1937,
+            "pages": 310,
+            "id": "18",
+            "objectID": "18",
+            "_highlightResult": {
+              "title": {
+                "value": "The Hobbit",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "J. R. R. Tolkien",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "id": "19",
+            "objectID": "19",
+            "_highlightResult": {
+              "title": {
+                "value": "A Wizard of Earthsea",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Ursula K. Le Guin",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Last Unicorn",
+            "author": "Peter S. Beagle",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 248,
+            "id": "20",
+            "objectID": "20",
+            "_highlightResult": {
+              "title": {
+                "value": "The Last Unicorn",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Peter S. Beagle",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Alice in Wonderland",
+            "author": "Lewis Carroll",
+            "genre": "fantasy",
+            "year": 1865,
+            "pages": 96,
+            "id": "21",
+            "objectID": "21",
+            "_highlightResult": {
+              "title": {
+                "value": "Alice in Wonderland",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Lewis Carroll",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Wonderful Wizard of Oz",
+            "author": "L. Frank Baum",
+            "genre": "fantasy",
+            "year": 1900,
+            "pages": 154,
+            "id": "22",
+            "objectID": "22",
+            "_highlightResult": {
+              "title": {
+                "value": "The Wonderful Wizard of Oz",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "L. Frank Baum",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Treasure Island",
+            "author": "Robert Louis Stevenson",
+            "genre": "classic",
+            "year": 1883,
+            "pages": 292,
+            "id": "23",
+            "objectID": "23",
+            "_highlightResult": {
+              "title": {
+                "value": "Treasure Island",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Robert Louis Stevenson",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Dracula",
+            "author": "Bram Stoker",
+            "genre": "classic",
+            "year": 1897,
+            "pages": 418,
+            "id": "24",
+            "objectID": "24",
+            "_highlightResult": {
+              "title": {
+                "value": "Dracula",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Bram Stoker",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          }
+        ],
+        "nbHits": 24,
+        "page": 0,
+        "nbPages": 1,
+        "hitsPerPage": 100,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "",
+        "params": "query=&hitsPerPage=100&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "xylophonequartz",
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [],
+        "nbHits": 0,
+        "page": 0,
+        "nbPages": 0,
+        "hitsPerPage": 20,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "xylophonequartz",
+        "params": "query=xylophonequartz&hitsPerPage=20&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "Frankenstain",
+        "typoTolerance": true,
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "title": "Frankenstein",
+            "author": "Mary Shelley",
+            "genre": "classic",
+            "year": 1818,
+            "pages": 280,
+            "id": "7",
+            "objectID": "7",
+            "_highlightResult": {
+              "title": {
+                "value": "Frankenstein",
+                "matchLevel": "full",
+                "matchedWords": ["frankenstein"]
+              },
+              "author": {
+                "value": "Mary Shelley",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          }
+        ],
+        "nbHits": 1,
+        "page": 0,
+        "nbPages": 1,
+        "hitsPerPage": 20,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "Frankenstain",
+        "params": "query=Frankenstain&hitsPerPage=20&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "Frankenstain",
+        "typoTolerance": false,
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [],
+        "nbHits": 0,
+        "page": 0,
+        "nbPages": 0,
+        "hitsPerPage": 20,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "Frankenstain",
+        "params": "query=Frankenstain&hitsPerPage=20&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books_year_asc/query",
+      "body": {
+        "query": "",
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 1,
+        "hitsPerPage": 5
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "title": "Great Expectations",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1861,
+            "pages": 505,
+            "id": "11",
+            "objectID": "11",
+            "_highlightResult": {
+              "title": {
+                "value": "Great Expectations",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Charles Dickens",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Alice in Wonderland",
+            "author": "Lewis Carroll",
+            "genre": "fantasy",
+            "year": 1865,
+            "pages": 96,
+            "id": "21",
+            "objectID": "21",
+            "_highlightResult": {
+              "title": {
+                "value": "Alice in Wonderland",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Lewis Carroll",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "The Moonstone",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1868,
+            "pages": 528,
+            "id": "14",
+            "objectID": "14",
+            "_highlightResult": {
+              "title": {
+                "value": "The Moonstone",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Wilkie Collins",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Middlemarch",
+            "author": "George Eliot",
+            "genre": "classic",
+            "year": 1871,
+            "pages": 880,
+            "id": "10",
+            "objectID": "10",
+            "_highlightResult": {
+              "title": {
+                "value": "Middlemarch",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "George Eliot",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          },
+          {
+            "title": "Treasure Island",
+            "author": "Robert Louis Stevenson",
+            "genre": "classic",
+            "year": 1883,
+            "pages": 292,
+            "id": "23",
+            "objectID": "23",
+            "_highlightResult": {
+              "title": {
+                "value": "Treasure Island",
+                "matchLevel": "none",
+                "matchedWords": []
+              },
+              "author": {
+                "value": "Robert Louis Stevenson",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          }
+        ],
+        "nbHits": 24,
+        "page": 1,
+        "nbPages": 5,
+        "hitsPerPage": 5,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "",
+        "params": "query=&hitsPerPage=5&page=1",
+        "index": "books_year_asc",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "Earthsea",
+        "attributesToHighlight": ["title"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "id": "19",
+            "objectID": "19",
+            "_highlightResult": {
+              "title": {
+                "value": "A Wizard of Earthsea",
+                "matchLevel": "full",
+                "matchedWords": ["earthsea"]
+              }
+            }
+          }
+        ],
+        "nbHits": 1,
+        "page": 0,
+        "nbPages": 1,
+        "hitsPerPage": 20,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "Earthsea",
+        "params": "query=Earthsea&hitsPerPage=20&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/*/queries",
+      "body": {
+        "requests": [
+          {
+            "indexName": "books",
+            "query": "Dracula",
+            "highlightPreTag": "",
+            "highlightPostTag": "",
+            "page": 0,
+            "hitsPerPage": 20
+          },
+          {
+            "indexName": "books",
+            "query": "Hobbit",
+            "highlightPreTag": "",
+            "highlightPostTag": "",
+            "page": 0,
+            "hitsPerPage": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "hits": [
+              {
+                "title": "Dracula",
+                "author": "Bram Stoker",
+                "genre": "classic",
+                "year": 1897,
+                "pages": 418,
+                "id": "24",
+                "objectID": "24",
+                "_highlightResult": {
+                  "title": {
+                    "value": "Dracula",
+                    "matchLevel": "full",
+                    "matchedWords": ["dracula"]
+                  },
+                  "author": {
+                    "value": "Bram Stoker",
+                    "matchLevel": "none",
+                    "matchedWords": []
+                  }
+                }
+              }
+            ],
+            "nbHits": 1,
+            "page": 0,
+            "nbPages": 1,
+            "hitsPerPage": 20,
+            "exhaustiveNbHits": true,
+            "exhaustive": {
+              "nbHits": true,
+              "typo": true
+            },
+            "query": "Dracula",
+            "params": "query=Dracula&hitsPerPage=20&page=0",
+            "index": "books",
+            "processingTimeMS": 1
+          },
+          {
+            "hits": [
+              {
+                "title": "The Hobbit",
+                "author": "J. R. R. Tolkien",
+                "genre": "fantasy",
+                "year": 1937,
+                "pages": 310,
+                "id": "18",
+                "objectID": "18",
+                "_highlightResult": {
+                  "title": {
+                    "value": "The Hobbit",
+                    "matchLevel": "full",
+                    "matchedWords": ["hobbit"]
+                  },
+                  "author": {
+                    "value": "J. R. R. Tolkien",
+                    "matchLevel": "none",
+                    "matchedWords": []
+                  }
+                }
+              }
+            ],
+            "nbHits": 1,
+            "page": 0,
+            "nbPages": 1,
+            "hitsPerPage": 20,
+            "exhaustiveNbHits": true,
+            "exhaustive": {
+              "nbHits": true,
+              "typo": true
+            },
+            "query": "Hobbit",
+            "params": "query=Hobbit&hitsPerPage=20&page=0",
+            "index": "books",
+            "processingTimeMS": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/no-such-index/query",
+      "body": {
+        "query": "x",
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "message": "Index does not exist",
+        "status": 404
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/1/indexes/books/query",
+      "body": {
+        "query": "Dune",
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "page": 0,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "genre": "science-fiction",
+            "year": 1965,
+            "pages": 412,
+            "id": "1",
+            "objectID": "1",
+            "_highlightResult": {
+              "title": {
+                "value": "Dune",
+                "matchLevel": "full",
+                "matchedWords": ["dune"]
+              },
+              "author": {
+                "value": "Frank Herbert",
+                "matchLevel": "none",
+                "matchedWords": []
+              }
+            }
+          }
+        ],
+        "nbHits": 1,
+        "page": 0,
+        "nbPages": 1,
+        "hitsPerPage": 20,
+        "exhaustiveNbHits": true,
+        "exhaustive": {
+          "nbHits": true,
+          "typo": true
+        },
+        "query": "Dune",
+        "params": "query=Dune&hitsPerPage=20&page=0",
+        "index": "books",
+        "processingTimeMS": 1
+      }
+    }
+  }
+]
