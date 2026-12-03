@@ -12,9 +12,13 @@
   ],
   "require": {
     "php": "^8.2",
-    "illuminate/support": "^11.0 || ^12.0",
+    "illuminate/auth": "^11.0 || ^12.0",
     "illuminate/database": "^11.0 || ^12.0",
-    "illuminate/http": "^11.0 || ^12.0"
+    "illuminate/http": "^11.0 || ^12.0",
+    "illuminate/queue": "^11.0 || ^12.0",
+    "illuminate/routing": "^11.0 || ^12.0",
+    "illuminate/support": "^11.0 || ^12.0",
+    "opis/json-schema": "^2.4"
   },
   "require-dev": {
     "pestphp/pest": "^3.0 || ^4.0",
@@ -27,7 +31,8 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "Scribe\\Laravel\\Tests\\": "tests/"
+      "Scribe\\Laravel\\Tests\\": "tests/",
+      "Workbench\\App\\": "workbench/app/"
     }
   },
   "extra": {
