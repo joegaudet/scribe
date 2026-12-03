@@ -4,10 +4,22 @@
 import { BOOKS } from '../../../conformance/src/index.ts'
 import type { Queryable } from '../../src/index.ts'
 
+/**
+ * Two suites can create the same extension at the same time. Then `IF NOT EXISTS` can still
+ * fail with a unique violation (23505), and the extension exists: that is not an error.
+ */
+async function extension(db: Queryable, name: string) {
+  try {
+    await db.query(`CREATE EXTENSION IF NOT EXISTS ${name}`)
+  } catch (caught) {
+    if ((caught as { code?: string }).code !== '23505') throw caught
+  }
+}
+
 export async function loadBooks(db: Queryable, options: { vector?: boolean; table?: string } = {}) {
   const table = options.table ?? 'books'
-  if (options.vector) await db.query('CREATE EXTENSION IF NOT EXISTS vector')
-  await db.query('CREATE EXTENSION IF NOT EXISTS pg_trgm')
+  if (options.vector) await extension(db, 'vector')
+  await extension(db, 'pg_trgm')
   await db.query(`DROP TABLE IF EXISTS ${table}`)
   await db.query(`CREATE TABLE ${table} (
     id text PRIMARY KEY,

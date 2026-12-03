@@ -48,13 +48,15 @@ const fresh = (): GroupState => ({ undone: false, undoVersions: {} })
 /**
  * The command log in memory. It is for tests, demos and one-process hosts: the log is lost
  * when the process stops. Its `rollback()` does not roll back the writes of the host, so the
- * server reverts the recorded changes through the reverters.
+ * server reverts the recorded changes through the reverters. It opens one transaction at a
+ * time: a write waits until the write before it commits or rolls back.
  */
 export function memoryStore(): CommandStore & { clear(): void } {
   let log: LoggedCommand[] = []
   const seqs = new Map<string, number>()
   const groups = new Map<string, GroupState>()
   const replays = new Map<string, Replay>()
+  let tail: Promise<void> = Promise.resolve()
 
   return {
     transactional: false,
@@ -65,6 +67,12 @@ export function memoryStore(): CommandStore & { clear(): void } {
       replays.clear()
     },
     async open() {
+      // One transaction at a time, as the row lock of the Postgres store does. Else two writes
+      // in flight read the same last seq.
+      const previous = tail
+      let release = () => {}
+      tail = new Promise<void>(resolve => (release = resolve))
+      await previous
       const pending: (() => void)[] = []
       return {
         client: null,
@@ -87,9 +95,11 @@ export function memoryStore(): CommandStore & { clear(): void } {
         },
         async commit() {
           for (const apply of pending) apply()
+          release()
         },
         async rollback() {
           pending.length = 0
+          release()
         },
       }
     },

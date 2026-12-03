@@ -8,6 +8,7 @@
 // - ParadeDB match operators: https://www.paradedb.com/docs/reference/full-text/match.md
 // - ParadeDB score: https://www.paradedb.com/docs/reference/full-text/score.md
 // - ParadeDB fuzzy: https://www.paradedb.com/docs/reference/full-text/fuzzy.md
+// - Neon lakebase_text (<@>, to_bm25query): https://neon.com/docs/extensions/lakebase-text
 // - Reciprocal rank fusion: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
 import {
   SearchError,
@@ -25,10 +26,11 @@ import type { Queryable } from '../postgres-store'
  * The SQL strategy of an index (ADR 0003).
  * - `fts`: tsvector and `ts_rank_cd`, with pg_trgm `word_similarity` for typos.
  * - `bm25-paradedb`: the ParadeDB index (`pg_search`) and `pdb.score`.
+ * - `bm25-lakebase`: the `fts` match, ranked by the Neon `lakebase_bm25` index (`<@>`).
  * - `vector`: pgvector cosine distance.
  * - `hybrid`: `fts` (or `keyword`) and `vector`, mixed with reciprocal rank fusion.
  */
-export type Strategy = 'fts' | 'bm25-paradedb' | 'vector' | 'hybrid'
+export type Strategy = 'fts' | 'bm25-paradedb' | 'bm25-lakebase' | 'vector' | 'hybrid'
 
 export interface PostgresIndex {
   /** The table or view, for example `books` or `public.books`. It has a text column `id`. */
@@ -43,7 +45,7 @@ export interface PostgresIndex {
     vector?: string
   }
   /** The keyword strategy of `hybrid`. The default is `fts`. */
-  keyword?: 'fts' | 'bm25-paradedb'
+  keyword?: 'fts' | 'bm25-paradedb' | 'bm25-lakebase'
   /** The text search configuration of `fts`. The default is `simple` (no stemming). */
   language?: string
   /**
@@ -51,6 +53,11 @@ export interface PostgresIndex {
    * and its GIN index, when the query searches all the searchable fields.
    */
   tsvector?: string
+  /**
+   * `bm25-lakebase`: the name of the `lakebase_bm25` index on the `tsvector` column, for
+   * example `CREATE INDEX books_search_bm25 ON books USING lakebase_bm25 (search)`.
+   */
+  bm25Index?: string
 }
 
 const PLAIN = /^[a-z_][a-z0-9_]*$/
@@ -95,6 +102,7 @@ const NAME = 'postgres'
 const FEATURES: Record<Strategy, Feature[]> = {
   fts: ['text', 'facets', 'highlight', 'typo', 'sort', 'filters'],
   'bm25-paradedb': ['text', 'facets', 'highlight', 'typo', 'sort', 'filters'],
+  'bm25-lakebase': ['text', 'facets', 'highlight', 'typo', 'sort', 'filters'],
   vector: ['vector', 'facets', 'sort', 'filters'],
   hybrid: ['text', 'facets', 'highlight', 'typo', 'sort', 'filters', 'vector', 'hybrid'],
 }
@@ -261,6 +269,33 @@ function bm25(
   return { match, score: () => 'pdb.score(t.id)', tsquery, config }
 }
 
+/**
+ * `bm25-lakebase`: the Neon docs give no prefix or typo matching for `lakebase_bm25`, so the
+ * match is the `fts` match. The score is the BM25 score of the index. `<@>` gives a negative
+ * score (lower is better), so the score here is its negation.
+ */
+function lakebase(
+  index: PostgresIndex,
+  fields: string[],
+  terms: string[],
+  typo: boolean,
+  params: Params,
+): Keyword {
+  if (!index.tsvector || !index.bm25Index)
+    throw new SearchError(
+      'unsupported',
+      'bm25-lakebase needs the index options tsvector and bm25Index',
+      { provider: NAME },
+    )
+  const base = fts(index, fields, terms, typo, params)
+  const column = `t.${ident(index.tsvector)}`
+  return {
+    ...base,
+    score: () =>
+      `-(${column} <@> to_bm25query(to_tsvector(${base.config()}, ${params.p(terms.join(' '))}), ${params.p(index.bm25Index)}))`,
+  }
+}
+
 /** Splits the text of ts_headline into parts at the markers. */
 function parts(text: string): HighlightPart[] {
   const result: HighlightPart[] = []
@@ -309,7 +344,9 @@ async function run(
       keyword =
         keywordStrategy === 'bm25-paradedb'
           ? bm25(fields, terms, typo, params, language)
-          : fts(index, fields, terms, typo, params)
+          : keywordStrategy === 'bm25-lakebase'
+            ? lakebase(index, fields, terms, typo, params)
+            : fts(index, fields, terms, typo, params)
     return { conditions, keyword }
   }
   const where = (conditions: string[]) =>

@@ -257,13 +257,15 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
       const pending = await open(request)
       if (pending.replay) return replayResponse(pending.replay)
       let response: Response
+      let body: string
       try {
         response = await pending.run(handler)
+        body = await response.text()
       } catch (caught) {
+        // finish() with an error status rolls back, so the next write can open.
         await pending.finish(500, '', null)
         throw caught
       }
-      const body = await response.text()
       const seq = await pending.finish(response.status, body, response.headers.get('content-type'))
       const headers = new Headers(response.headers)
       if (seq !== null) headers.set(HEADERS.seq, String(seq))

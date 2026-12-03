@@ -59,8 +59,11 @@ other servers (Rails, Python, Laravel) copy them, so this ADR writes them down.
 - `bm25-paradedb`: each word must match a searchable field with `|||`. A word of four or more
   letters gets `pdb.fuzzy(1)` with typos on, and the last word is a prefix. The score is
   `pdb.score(id)`. The highlights use `ts_headline`, as for `fts`.
-- `bm25-lakebase` is not in this track. No Neon page documents the `lakebase_text` extension,
-  and the rules do not allow SQL from memory.
+- `bm25-lakebase`: the Neon page of `lakebase_text` documents a `lakebase_bm25` index on one
+  tsvector column and `column <@> to_bm25query(to_tsvector(cfg, text), 'index')`. It gives no
+  prefix or typo matching, so the match is the `fts` match, and the BM25 score orders it. The
+  index needs `tsvector` (`tsvectorColumnSql`) and `bm25Index`. Only Neon has the extension, so
+  its live test is opt-in (`SCRIBE_LAKEBASE_URL`).
 - Facets are `GROUP BY` counts over the matched set, most frequent first.
 - Highlights use `ts_headline` with `HighlightAll`, so the parts give the whole text.
 
@@ -102,3 +105,5 @@ other servers (Rails, Python, Laravel) copy them, so this ADR writes them down.
 - The Rails, Python and Laravel tracks copy the SQL of `packages/server/src/search/postgres.ts`
   and `packages/postgrest/migrations/0001_scribe_search.sql`.
 - No indexer runs against a real engine in this track. The tests use recorded answers.
+- The opt-in live runs: `SCRIBE_PG_URL` (pgvector), `SCRIBE_PARADEDB_URL` (ParadeDB),
+  `SCRIBE_POSTGREST_URL` with `SCRIBE_PG_URL` (PostgREST), and `SCRIBE_LAKEBASE_URL` (Neon).
