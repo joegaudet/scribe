@@ -7,6 +7,7 @@ namespace Scribe\Laravel\Http\Controllers;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Scribe\Laravel\Http\CommandHeaders;
 use Scribe\Laravel\Http\JsonApi;
 use LogicException;
@@ -108,7 +109,8 @@ final class RunController
 
     public function show(string $id): JsonResponse
     {
-        $run = CommandRun::query()->find($id) ?? throw ScribeException::notFound("Run {$id}");
+        // The id column is a uuid on Postgres, and Postgres refuses another string with an error.
+        $run = (Str::isUuid($id) ? CommandRun::query()->find($id) : null) ?? throw ScribeException::notFound("Run {$id}");
 
         return JsonApi::response(200, ['data' => $run->toJsonApi()]);
     }

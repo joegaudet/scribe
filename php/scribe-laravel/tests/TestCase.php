@@ -21,6 +21,10 @@ abstract class TestCase extends Base
     {
         $app['config']->set('database.default', 'testing');
         $app['config']->set('database.connections.testing', ['driver' => 'sqlite', 'database' => ':memory:', 'foreign_key_constraints' => true]);
+        // The search tests on Postgres use this connection. They exist only when the URL is set.
+        if (($url = getenv('SCRIBE_LARAVEL_PG_URL')) !== false) {
+            $app['config']->set('database.connections.pgsql', ['driver' => 'pgsql', 'url' => $url, 'charset' => 'utf8', 'prefix' => '', 'search_path' => 'public', 'sslmode' => 'prefer']);
+        }
     }
 
     protected function setUp(): void

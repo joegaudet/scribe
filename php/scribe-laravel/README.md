@@ -5,8 +5,7 @@ search keys and indexers.
 
 This is not `knuckleswtf/scribe`, the Laravel API documentation package.
 
-Part of [Scribe](https://joegaudet.com/scribe/). Not released yet. The search route and the
-indexers come in a later release.
+Part of [Scribe](https://joegaudet.com/scribe/). Not released yet.
 
 ## Install
 
@@ -119,6 +118,39 @@ A command is allowed when each of these allows the user (ADR 0012):
 with the status `queued`, and Scribe dispatches the job on the host queue. The job calls
 `$this->progress(0.5)` and `$this->finish($result)`. A failed job sets the run to `failed`.
 
+## Search on Postgres
+
+`POST /search-results` runs the SQL of ADR 0003 on the tables that the host registers. It needs
+Postgres with `pg_trgm`, and `vector` (pgvector) for the `vector` and `hybrid` strategies.
+
+```php
+use Scribe\Laravel\Search\SearchIndex;
+
+Scribe::searchIndex('books', new SearchIndex(
+    table: 'books',
+    searchable: ['title', 'author'],   // the most important field first
+    facets: ['genre'],
+    sortable: ['year', 'pages'],
+    strategy: 'hybrid',                // fts, vector or hybrid
+    vector: 'embedding',               // the pgvector column
+    ability: 'search-books',           // a Gate ability, with the index name as its argument
+    allowed: fn ($user) => $user !== null,
+    filter: fn ($user) => ['field' => 'owner', 'op' => 'eq', 'value' => $user->getAuthIdentifier()],
+));
+```
+
+- `fts`: each word must match the weighted tsvector of the searchable fields. The last word
+  matches as a prefix. With `typo` on, a word of four or more letters also matches by pg_trgm
+  `word_similarity`. The order is `ts_rank_cd`.
+- `vector`: pgvector cosine distance to `semantic.vector`. The host makes the vector (ADR 0004).
+- `hybrid`: the `fts` list and the vector list, mixed with reciprocal rank fusion.
+- The policy filter of a user is joined to the query filter with "and". A refusal of `allowed`
+  or of the Gate ability gives 403.
+- `connection` sets the database connection of an index. The default is the default connection.
+- `SearchIndex::tsvectorColumnSql('books', ['title', 'author'])` gives the SQL of a stored
+  tsvector column with a GIN index. Give its name as `tsvector: 'search'`. Postgres keeps a
+  generated column up to date, so this indexer needs no observer.
+
 ## Scoped search keys
 
 `POST /search-tokens` mints keys for Typesense, Meilisearch and Algolia (ADR 0002).
@@ -142,5 +174,10 @@ vendor/bin/pest
 ```
 
 The `workbench/` folder has the conformance app of `docs/protocol.md`. `sh workbench/serve.sh`
-starts it on port 4104. `pnpm conformance` at the repo root runs the suite against it. The
+starts it on port 4104. `pnpm conformance` at the repo root runs the suite against it.
+
+The search tests need Postgres. They exist only when `SCRIBE_LARAVEL_PG_URL` is set, for example
+`postgres://postgres:scribe@127.0.0.1:55433/scribe_laravel`. With this variable, `pnpm
+conformance` also runs `servers.d/laravel-postgres.json`: the same app on Postgres, on port 4114,
+with the search cases. The
 workbench and the tests are not in the Composer package (`.gitattributes`).

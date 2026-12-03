@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use InvalidArgumentException;
+use Scribe\Laravel\Search\SearchIndex;
 
 /**
  * The registry of a Scribe host: the commands, the policy hooks, the reverters and the token
@@ -30,6 +31,9 @@ final class Scribe
     private ?Closure $user = null;
 
     private ?Tokens $tokens = null;
+
+    /** @var array<string, SearchIndex> */
+    private array $searchIndexes = [];
 
     public function __construct(private readonly Container $container, private readonly Journal $journal) {}
 
@@ -139,5 +143,15 @@ final class Scribe
     public function tokenConfig(): ?Tokens
     {
         return $this->tokens;
+    }
+
+    /** Adds (or replaces) an index of `POST /search-results` (ADR 0003). */
+    public function searchIndex(string $name, ?SearchIndex $index = null): ?SearchIndex
+    {
+        if ($index !== null) {
+            $this->searchIndexes[$name] = $index;
+        }
+
+        return $this->searchIndexes[$name] ?? null;
     }
 }

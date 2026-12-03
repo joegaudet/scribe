@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Scribe\Laravel\Facades\Scribe;
+use Scribe\Laravel\Search\SearchIndex;
 use Scribe\Laravel\Tokens;
 use Workbench\App\Commands\CreateNote;
 use Workbench\App\Commands\DeleteNote;
@@ -44,6 +45,13 @@ final class ConformanceServiceProvider extends ServiceProvider
             filter: fn ($user) => ['owner' => $user->getAuthIdentifier()],
             // The closure policy hook of ADR 0012: Bob may not get an Algolia token.
             allowed: fn ($user, string $provider) => ! ($user->getAuthIdentifier() === 'bob' && $provider === 'algolia'),
+        ));
+
+        // The books index of docs/protocol.md. Its table is only on Postgres (ConformanceApp::loadBooks).
+        $schema = ConformanceApp::books()['schema'];
+        Scribe::searchIndex('books', new SearchIndex(
+            table: 'books', searchable: $schema['searchable'], facets: $schema['facets'], sortable: $schema['sortable'],
+            strategy: 'hybrid', vector: $schema['vector'],
         ));
 
         $this->app->make(Kernel::class)->pushMiddleware(TestRoutes::class);
