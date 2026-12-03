@@ -1,0 +1,11 @@
+{
+  "uid": 147,
+  "indexUid": "books",
+  "status": "succeeded",
+  "type": "documentAdditionOrUpdate",
+  "error": null,
+  "duration": "PT1S",
+  "enqueuedAt": "2024-08-08T17:05:55.791772Z",
+  "startedAt": "2024-08-08T17:05:55.801772Z",
+  "finishedAt": "2024-08-08T17:05:56.801772Z"
+}
