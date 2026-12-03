@@ -178,6 +178,31 @@ INDEXES = {
 `tsvector_column_sql(table, fields)` gives the SQL of a stored tsvector column and its GIN
 index. Give its column as `tsvector="search"`, and the search uses it.
 
+### Indexers
+
+An indexer sends the documents of a model to a search engine (ADR 0072). The engines are
+`TypesenseEngine`, `MeilisearchEngine`, `AlgoliaEngine`, `ElasticsearchEngine` (also
+OpenSearch) and `PineconeEngine` (with your `embed(text)`). They use the REST API of the
+engine. Keep their admin keys on the server.
+
+```python
+from scribe_django import Indexer, TypesenseEngine
+from scribe_django.indexing import QuerySetSource, connect
+
+books = Indexer(
+    TypesenseEngine(url="http://localhost:8108", api_key="<admin key>", collection="books"),
+    map=lambda book: {"id": str(book.pk), "title": book.title},
+    batch_size=100,
+    source=lambda: QuerySetSource(Book.objects.all()),
+)
+connect(books, Book)  # post_save and post_delete, sent after the commit
+```
+
+Add `"INDEXERS": {"books": books}` to `SCRIBE`, and run `manage.py scribe_reindex books`.
+`books.reindex()` yields its progress, so it is also the job of a command:
+`return (yield from books.reindex())`. For Postgres, put the SQL of
+`tsvector_column_sql("books", ["title", "author"])` in a `RunSQL` migration.
+
 ## Tests
 
 `uv run pytest` runs the unit tests. The conformance app of `docs/protocol.md` is in
