@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use InvalidArgumentException;
+use Scribe\Laravel\Indexing\Indexer;
+use Scribe\Laravel\Search\SearchIndex;
 
 /**
  * The registry of a Scribe host: the commands, the policy hooks, the reverters and the token
@@ -30,6 +32,12 @@ final class Scribe
     private ?Closure $user = null;
 
     private ?Tokens $tokens = null;
+
+    /** @var array<string, SearchIndex> */
+    private array $searchIndexes = [];
+
+    /** @var array<string, Indexer> */
+    private array $indexers = [];
 
     public function __construct(private readonly Container $container, private readonly Journal $journal) {}
 
@@ -139,5 +147,28 @@ final class Scribe
     public function tokenConfig(): ?Tokens
     {
         return $this->tokens;
+    }
+
+    /** Adds (or replaces) an index of `POST /search-results` (ADR 0003). */
+    public function searchIndex(string $name, ?SearchIndex $index = null): ?SearchIndex
+    {
+        if ($index !== null) {
+            $this->searchIndexes[$name] = $index;
+        }
+
+        return $this->searchIndexes[$name] ?? null;
+    }
+
+    /** Adds an indexer, and its model hooks. `scribe:reindex` knows it by its name. */
+    public function indexer(string $name, Indexer $indexer): void
+    {
+        $this->indexers[$name] = $indexer;
+        $indexer->observe();
+    }
+
+    /** @return array<string, Indexer> */
+    public function indexers(): array
+    {
+        return $this->indexers;
     }
 }

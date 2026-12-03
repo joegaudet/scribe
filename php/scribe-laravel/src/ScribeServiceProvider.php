@@ -7,9 +7,11 @@ namespace Scribe\Laravel;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Scribe\Laravel\Console\ReindexCommand;
 use Scribe\Laravel\Http\Controllers\CommandController;
 use Scribe\Laravel\Http\Controllers\HistoryController;
 use Scribe\Laravel\Http\Controllers\RunController;
+use Scribe\Laravel\Http\Controllers\SearchController;
 use Scribe\Laravel\Http\Controllers\TokenController;
 use Scribe\Laravel\Http\Middleware\WriteCommand;
 
@@ -32,6 +34,9 @@ final class ScribeServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $router->aliasMiddleware('scribe.command', WriteCommand::class);
+        if ($this->app->runningInConsole()) {
+            $this->commands([ReindexCommand::class]);
+        }
 
         Route::prefix(config('scribe.path', 'scribe'))
             ->middleware(config('scribe.middleware', ['api']))
@@ -44,6 +49,7 @@ final class ScribeServiceProvider extends ServiceProvider
                 Route::get('history-entries', [HistoryController::class, 'index'])->name('history-entries.index');
                 Route::post('undos', [HistoryController::class, 'undo'])->name('undos.store');
                 Route::post('redos', [HistoryController::class, 'redo'])->name('redos.store');
+                Route::post('search-results', [SearchController::class, 'store'])->name('search-results.store');
                 Route::post('search-tokens', [TokenController::class, 'store'])->name('search-tokens.store');
             });
     }

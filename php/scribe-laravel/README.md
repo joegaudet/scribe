@@ -5,8 +5,7 @@ search keys and indexers.
 
 This is not `knuckleswtf/scribe`, the Laravel API documentation package.
 
-Part of [Scribe](https://joegaudet.com/scribe/). Not released yet. The search route and the
-indexers come in a later release.
+Part of [Scribe](https://joegaudet.com/scribe/). Not released yet.
 
 ## Install
 
@@ -119,6 +118,67 @@ A command is allowed when each of these allows the user (ADR 0012):
 with the status `queued`, and Scribe dispatches the job on the host queue. The job calls
 `$this->progress(0.5)` and `$this->finish($result)`. A failed job sets the run to `failed`.
 
+## Search on Postgres
+
+`POST /search-results` runs the SQL of ADR 0003 on the tables that the host registers. It needs
+Postgres with `pg_trgm`, and `vector` (pgvector) for the `vector` and `hybrid` strategies.
+
+```php
+use Scribe\Laravel\Search\SearchIndex;
+
+Scribe::searchIndex('books', new SearchIndex(
+    table: 'books',
+    searchable: ['title', 'author'],   // the most important field first
+    facets: ['genre', 'owner'],
+    sortable: ['year', 'pages'],
+    strategy: 'hybrid',                // fts, vector or hybrid
+    vector: 'embedding',               // the pgvector column
+    ability: 'search-books',           // a Gate ability, with the index name as its argument
+    allowed: fn ($user) => $user !== null,
+    filter: fn ($user) => ['field' => 'owner', 'op' => 'eq', 'value' => $user->getAuthIdentifier()],
+));
+```
+
+- `fts`: each word must match the weighted tsvector of the searchable fields. The last word
+  matches as a prefix. With `typo` on, a word of four or more letters also matches by pg_trgm
+  `word_similarity`. The order is `ts_rank_cd`.
+- `vector`: pgvector cosine distance to `semantic.vector`. The host makes the vector (ADR 0004).
+- `hybrid`: the `fts` list and the vector list, mixed with reciprocal rank fusion.
+- The policy filter of a user is joined to the query filter with "and". Its fields must be
+  fields of the index. A refusal of `allowed` or of the Gate ability gives 403.
+- `connection` sets the database connection of an index. The default is the default connection.
+- `SearchIndex::tsvectorColumnSql('books', ['title', 'author'])` gives the SQL of a stored
+  tsvector column with a GIN index. Give its name as `tsvector: 'search'`. Postgres keeps a
+  generated column up to date, so this indexer needs no observer.
+
+## Indexers
+
+An indexer sends the records of one model to a search engine (ADR 0082). It calls the engine
+REST API with the Laravel HTTP client.
+
+```php
+use Scribe\Laravel\Indexing\Indexer;
+use Scribe\Laravel\Indexing\TypesenseEngine;
+
+Scribe::indexer('books', new Indexer(
+    model: Book::class,
+    engine: new TypesenseEngine(url: env('TYPESENSE_URL'), apiKey: env('TYPESENSE_ADMIN_KEY'), collection: 'books'),
+    map: fn (Book $book) => ['id' => (string) $book->id, 'title' => $book->title, 'year' => $book->year],
+    batchSize: 100,
+));
+```
+
+- `Scribe::indexer()` adds model hooks: a save upserts the document, and a delete deletes it,
+  after the commit of the transaction.
+- The undo and redo of Scribe write through Eloquent, so they also update the index.
+- `php artisan scribe:reindex [books]` sends all records again, in batches.
+- `reindex()` gives its progress to a closure. In a queued job of a command (`TracksRun`), that
+  is the job hook: `$indexer->reindex(fn (float $p) => $this->progress($p))`.
+- The engines: `TypesenseEngine`, `MeilisearchEngine`, `AlgoliaEngine`, `ElasticsearchEngine`
+  (also for OpenSearch) and `PineconeEngine`. `PineconeEngine` takes an `embed` closure of the
+  host, because Scribe ships no model.
+- On Postgres, use `SearchIndex::tsvectorColumnSql()` (see above). It needs no indexer.
+
 ## Scoped search keys
 
 `POST /search-tokens` mints keys for Typesense, Meilisearch and Algolia (ADR 0002).
@@ -142,5 +202,10 @@ vendor/bin/pest
 ```
 
 The `workbench/` folder has the conformance app of `docs/protocol.md`. `sh workbench/serve.sh`
-starts it on port 4104. `pnpm conformance` at the repo root runs the suite against it. The
+starts it on port 4104. `pnpm conformance` at the repo root runs the suite against it.
+
+The search tests need Postgres. They exist only when `SCRIBE_LARAVEL_PG_URL` is set, for example
+`postgres://postgres:scribe@127.0.0.1:55433/scribe_laravel`. With this variable, `pnpm
+conformance` also runs `servers.d/laravel-postgres.json`: the same app on Postgres, on port 4114,
+with the search cases. The
 workbench and the tests are not in the Composer package (`.gitattributes`).

@@ -124,6 +124,16 @@ it('gives the options that match the typed text, with previews', function () {
     expect($option['attributes'])->toBe(['label' => 'Beta', 'value' => '2', 'kind' => 'Note', 'preview' => ['body' => 'two']]);
 });
 
+it('answers 404 for a run id that is not a UUID, with no query (a uuid column on Postgres refuses it)', function () {
+    $queries = 0;
+    Illuminate\Support\Facades\DB::listen(function ($query) use (&$queries) {
+        $queries += str_contains($query->sql, 'scribe_runs') ? 1 : 0;
+    });
+
+    $this->get('/scribe/command-runs/nope', api())->assertStatus(404)->assertJsonPath('errors.0.code', 'not-found');
+    expect($queries)->toBe(0);
+});
+
 it('refuses options of a command that does not exist', function () {
     $this->get('/scribe/commands/nope.nope/options?filter[step]=x', api())->assertStatus(404);
 });

@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Facade;
  * @method static void record(\Illuminate\Database\Eloquent\Model $model, ?array $before, ?array $after)
  * @method static void ifMatch(\Illuminate\Database\Eloquent\Model $model)
  * @method static void tokens(\Scribe\Laravel\Tokens $tokens)
+ * @method static \Scribe\Laravel\Search\SearchIndex|null searchIndex(string $name, ?\Scribe\Laravel\Search\SearchIndex $index = null)
+ * @method static void indexer(string $name, \Scribe\Laravel\Indexing\Indexer $indexer)
  *
  * @see \Scribe\Laravel\Scribe
  */
