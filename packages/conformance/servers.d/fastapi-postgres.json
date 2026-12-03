@@ -1,0 +1,11 @@
+{
+  "$comment": "scribe-fastapi: the conformance app of tests/conformance on Postgres, with the books index (hybrid strategy). Example: SCRIBE_FASTAPI_PG_URL=postgres://postgres:scribe@127.0.0.1:55433/scribe_fastapi.",
+  "name": "fastapi-postgres",
+  "kind": "http",
+  "url": "http://127.0.0.1:4113/scribe",
+  "start": "SCRIBE_DATABASE_URL=\"$SCRIBE_FASTAPI_PG_URL\" uv run --frozen uvicorn tests.conformance.app:app --host 127.0.0.1 --port 4113",
+  "cwd": "python/scribe-fastapi",
+  "requires": ["SCRIBE_FASTAPI_PG_URL"],
+  "search": { "features": ["text", "facets", "highlight", "typo", "sort", "filters", "vector"] },
+  "tokens": true
+}

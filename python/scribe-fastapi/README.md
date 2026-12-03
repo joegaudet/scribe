@@ -118,7 +118,63 @@ register_reverter(Note, MyNoteReverter())  # version(), revert(), reapply() with
 The log finds a model by `module:QualifiedName`, so do not move a logged model to another
 module.
 
+## Search on Postgres
+
+`POST /search-results` runs, on the database of `session_factory`, the search SQL of ADR 0003 on Postgres tables. The strategies are
+`fts` (tsvector, `ts_rank_cd` and pg_trgm for typos), `vector` (pgvector) and `hybrid`
+(reciprocal rank fusion). The database needs the extensions `pg_trgm` and, for vectors,
+`vector`. The driver is psycopg 3.
+
+```python
+from scribe_fastapi import Scribe, SearchIndex
+
+scribe = Scribe(session_factory=SessionLocal, get_user=current_user, search={
+    "books": SearchIndex(
+        table="books",
+        strategy="hybrid",
+        searchable=["title", "author"],
+        facets=["genre"],
+        sortable=["year"],
+        vector="embedding",
+        allowed=lambda user: user is not None,  # False gives 403
+        filter=lambda user: {"field": "owner", "op": "eq", "value": str(user.pk)},
+    )
+})
+```
+
+`filter(user)` gives a filter that the server joins to the query filter with `and`.
+`tsvector_column_sql(table, fields)` gives the SQL of a stored tsvector column and its GIN
+index. Give its column as `tsvector="search"`, and the search uses it.
+
+## Indexers
+
+An indexer sends the documents of a model to a search engine (ADR 0072). The engines are
+`TypesenseEngine`, `MeilisearchEngine`, `AlgoliaEngine`, `ElasticsearchEngine` (also
+OpenSearch) and `PineconeEngine` (with your `embed(text)`). They use the REST API of the
+engine. Keep their admin keys on the server.
+
+```python
+from sqlalchemy import select
+
+from scribe_fastapi import Indexer, TypesenseEngine
+from scribe_fastapi.indexing import SelectSource, reindex, watch
+
+books = Indexer(
+    TypesenseEngine(url="http://localhost:8108", api_key="<admin key>", collection="books"),
+    map=lambda book: {"id": str(book.id), "title": book.title},
+    batch_size=100,
+)
+watch(books, Book, SessionLocal)  # sent after each commit
+reindex(books, SelectSource(SessionLocal, select(Book).order_by(Book.id)))
+```
+
+`books.reindex(source)` yields its progress, so it is also the job of a command:
+`return (yield from books.reindex(source))`. For Postgres, run the SQL of
+`tsvector_column_sql("books", ["title", "author"])` in a migration.
+
 ## Tests
 
 `uv run pytest` runs the unit tests. The conformance app of `docs/protocol.md` is in
-`tests/conformance`. `pnpm conformance` starts it on port 4103.
+`tests/conformance`. `pnpm conformance` starts it on port 4103. With
+`SCRIBE_FASTAPI_PG_URL` set, it also starts it on Postgres on port 4113, with the `books`
+index.

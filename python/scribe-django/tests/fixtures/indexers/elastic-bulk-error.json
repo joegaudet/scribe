@@ -1,0 +1,15 @@
+{
+  "took": 3,
+  "errors": true,
+  "items": [
+    { "index": { "_index": "books", "_id": "1", "status": 201, "result": "created" } },
+    {
+      "index": {
+        "_index": "books",
+        "_id": "2",
+        "status": 400,
+        "error": { "type": "document_parsing_exception", "reason": "failed to parse field [year]" }
+      }
+    }
+  ]
+}

@@ -21,6 +21,7 @@ from sqlalchemy.orm import Session
 from ._core.commands import Registry, registry
 from ._core.log import OpenCommand, opened
 from ._core.protocol import HEADER_SEQ, MEDIA_TYPE, ScribeError, Stale, read_headers
+from ._core.search import SearchIndex
 from ._core.service import Config, Jobs, Reply, Service
 from ._core.tokens import TokenConfig
 from .jobs import SessionJobs
@@ -65,12 +66,23 @@ async def _body(request: Request) -> Any:
         return None
 
 
+def _execute(session: Session) -> Callable[[str, dict[str, Any]], list[dict[str, Any]]]:
+    """Runs one search statement with the driver (psycopg): the SQL has `%(name)s` parameters."""
+
+    def execute(sql: str, params: dict[str, Any]) -> list[dict[str, Any]]:
+        result = session.connection().exec_driver_sql(sql, params)
+        return [dict(row) for row in result.mappings()]
+
+    return execute
+
+
 class Scribe:
     """The command server of one host.
 
     `get_user` is a FastAPI dependency that gives the current user. `actor(user)` gives the id
     of the user in the log. `jobs` is a job backend; the default runs each job in a background
-    task of FastAPI.
+    task of FastAPI. `search` has the indexes of `POST /search-results`, on the Postgres
+    database of `session_factory`.
     """
 
     def __init__(
@@ -82,6 +94,7 @@ class Scribe:
         registry: Registry = registry,
         tokens: TokenConfig | None = None,
         jobs: Jobs | None = None,
+        search: dict[str, SearchIndex] | None = None,
     ):
         self.session_factory = session_factory
         self.config = Config(
@@ -89,6 +102,7 @@ class Scribe:
             actor=actor,
             tokens=tokens,
             jobs=jobs or SessionJobs(session_factory, registry),
+            search=search or {},
         )
         self.router = self._router(get_user)
         self.write = Depends(self._write_dependency(get_user), scope="function")
@@ -156,6 +170,11 @@ class Scribe:
         async def redos(request: Request, user: Any = user_dependency) -> Response:
             body = await _body(request)
             return await self._reply(lambda s: s.undo_or_redo(user, body, undo=False))
+
+        @router.post("/search-results")
+        async def search_results(request: Request, user: Any = user_dependency) -> Response:
+            body = await _body(request)
+            return await self._reply(lambda s: s.search(user, body, _execute(s.session)))
 
         @router.post("/search-tokens")
         async def search_tokens(request: Request, user: Any = user_dependency) -> Response:

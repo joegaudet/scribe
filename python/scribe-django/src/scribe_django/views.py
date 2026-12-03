@@ -9,7 +9,7 @@ from collections.abc import Callable
 from functools import wraps
 from typing import Any
 
-from django.db import transaction
+from django.db import connection, transaction
 from django.http import HttpRequest, HttpResponse
 from django.views.decorators.http import require_GET, require_POST
 
@@ -87,3 +87,17 @@ def redos(service: Service, request: HttpRequest) -> Reply:
 @_route
 def search_tokens(service: Service, request: HttpRequest) -> Reply:
     return service.token(_user(request), body(request))
+
+
+def execute(sql: str, params: dict[str, Any]) -> list[dict[str, Any]]:
+    """Runs one search statement on the default database (Postgres)."""
+    with connection.cursor() as cursor:
+        cursor.execute(sql, params)
+        columns = [column.name for column in cursor.description]
+        return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
+
+
+@require_POST
+@_route
+def search_results(service: Service, request: HttpRequest) -> Reply:
+    return service.search(_user(request), body(request), execute)
