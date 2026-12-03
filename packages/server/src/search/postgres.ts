@@ -43,6 +43,11 @@ export interface PostgresIndex {
     sortable?: readonly string[]
     /** The pgvector column, for `vector` and `hybrid`. */
     vector?: string
+    /**
+     * Columns that only a filter of the server uses, for example the `owner` of a policy filter.
+     * The search endpoint checks the query of the client without them.
+     */
+    filterable?: readonly string[]
   }
   /** The keyword strategy of `hybrid`. The default is `fts`. */
   keyword?: 'fts' | 'bm25-paradedb' | 'bm25-lakebase'
@@ -327,8 +332,8 @@ async function run(
   if (vector && !index.schema.vector)
     throw new SearchError('unsupported', 'The index has no vector column', { provider: NAME })
 
-  const { searchable, facets = [], sortable = [] } = index.schema
-  const known = new Set(['id', ...searchable, ...facets, ...sortable])
+  const { searchable, facets = [], sortable = [], filterable = [] } = index.schema
+  const known = new Set(['id', ...searchable, ...facets, ...sortable, ...filterable])
   const fields = (query.fields ?? searchable).filter(f => searchable.includes(f))
   const typo = query.typo ?? true
   const page = query.page ?? 1
