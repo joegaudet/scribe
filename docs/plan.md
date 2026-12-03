@@ -118,6 +118,7 @@ Every cell is in 1.0. "Conf." means the command conformance suite checks it.
 | Run                   | yes         | yes   | yes    | yes     | yes     | yes   |
 | Jobs and polling      | yes         | yes   | yes    | yes     | yes     | yes   |
 | Command log           | yes         | yes   | yes    | yes     | yes     | yes   |
+| Write wrapper + `record()` | middleware | concern | mixin | dependency | middleware | yes |
 | Undo and redo         | yes         | yes   | yes    | yes     | yes     | yes   |
 | History               | yes         | yes   | yes    | yes     | yes     | yes   |
 | Policy hooks          | fn          | Pundit, fn | perms, fn | fn  | Gate, fn | yes |
@@ -256,6 +257,16 @@ server, all checked by the conformance suites. The later milestones fan out.
 - The `workbench` CLI: find wheels under `python/*/pyproject.toml` and the Laravel package,
   next to the npm packages and gems. Show their versions in `workbench status`.
 - Add `joegaudet/scribe:~/dev/scribe` to `repos.txt` when the GitHub repo exists.
+
+## Toolchain checks
+
+Do each check at the start of the milestone that needs it.
+
+- M6: `docker info` (the daemon must run, not only the CLI).
+- M10: Python 3.11 or later through `uv python install`. The system `python3` is 3.9.6.
+- M11: update Composer. Its E_STRICT notice shows that it is older than PHP 8.4 expects.
+- M14: the `workbench` CLI gem support comes from Dovetail M10. If Dovetail M10 is not done,
+  Scribe M14 does that work too.
 
 ## The end state
 
