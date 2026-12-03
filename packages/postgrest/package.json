@@ -27,6 +27,7 @@
   },
   "files": [
     "dist",
+    "migrations",
     "CHANGELOG.md",
     "README.md",
     "LICENSE"

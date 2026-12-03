@@ -1,0 +1,9 @@
+{
+  "$comment": "The Node server (@scribe-ts/server) on the hono adapter. The conformance app is in packages/server/tests/conformance.",
+  "name": "node-hono",
+  "kind": "http",
+  "url": "http://127.0.0.1:4106/scribe",
+  "start": "node packages/server/tests/conformance/start.ts hono 4106",
+  "cwd": ".",
+  "tokens": true
+}

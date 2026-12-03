@@ -1,0 +1,11 @@
+{
+  "$comment": "The Node server with the log and the books index in Postgres with pgvector (hybrid strategy). Example: docker run -p 55433:5432 -e POSTGRES_PASSWORD=scribe pgvector/pgvector:pg17, then SCRIBE_PG_URL=postgres://postgres:scribe@127.0.0.1:55433/postgres.",
+  "name": "node-postgres",
+  "kind": "http",
+  "url": "http://127.0.0.1:4109/scribe",
+  "start": "node packages/server/tests/conformance/start.ts postgres 4109",
+  "cwd": ".",
+  "requires": ["SCRIBE_PG_URL"],
+  "search": { "features": ["text", "facets", "highlight", "typo", "sort", "filters", "vector"] },
+  "tokens": true
+}

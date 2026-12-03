@@ -1,0 +1,6 @@
+{
+  "code": "PT422",
+  "details": null,
+  "hint": "unsupported",
+  "message": "scribe_search does not support vector search"
+}

@@ -1,0 +1,9 @@
+{
+  "$comment": "The Node server (@scribe-ts/server) on the next adapter. The conformance app is in packages/server/tests/conformance.",
+  "name": "node-next",
+  "kind": "http",
+  "url": "http://127.0.0.1:4108/scribe",
+  "start": "node packages/server/tests/conformance/start.ts next 4108",
+  "cwd": ".",
+  "tokens": true
+}

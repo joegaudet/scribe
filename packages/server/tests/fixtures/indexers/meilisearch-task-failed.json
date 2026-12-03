@@ -1,0 +1,13 @@
+{
+  "uid": 147,
+  "indexUid": "books",
+  "status": "failed",
+  "type": "documentAdditionOrUpdate",
+  "error": {
+    "message": "The primary key inference failed.",
+    "code": "index_primary_key_no_candidate_found",
+    "type": "invalid_request",
+    "link": "https://docs.meilisearch.com/errors#index_primary_key_no_candidate_found"
+  },
+  "enqueuedAt": "2024-08-08T17:05:55.791772Z"
+}

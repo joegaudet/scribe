@@ -1,0 +1,9 @@
+{
+  "$comment": "The Node server (@scribe-ts/server) on the express adapter. The conformance app is in packages/server/tests/conformance.",
+  "name": "node-express",
+  "kind": "http",
+  "url": "http://127.0.0.1:4100/scribe",
+  "start": "node packages/server/tests/conformance/start.ts express 4100",
+  "cwd": ".",
+  "tokens": true
+}
