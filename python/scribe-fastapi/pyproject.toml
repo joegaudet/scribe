@@ -19,6 +19,7 @@ Source = "https://github.com/joegaudet/scribe/tree/main/python/scribe-fastapi"
 [dependency-groups]
 dev = [
     "httpx2>=2.17.1",
+    "psycopg[binary]>=3.2",
     "pytest>=8.3",
     "uvicorn>=0.30",
 ]

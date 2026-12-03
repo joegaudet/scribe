@@ -131,6 +131,7 @@ SCRIBE = {
     "ACTOR": "myapp.scribe.actor",  # actor(user) -> str, default str(user.pk)
     "TOKENS": "myapp.scribe.TOKENS",  # a TokenConfig, for POST /search-tokens
     "JOBS": "scribe_django.jobs.THREADS",  # THREADS (the default) or CELERY
+    "SEARCH": "myapp.scribe.INDEXES",  # {name: SearchIndex}, for POST /search-results
 }
 ```
 
@@ -149,7 +150,37 @@ TOKENS = TokenConfig(
 )
 ```
 
+### Search on Postgres
+
+`POST /search-results` runs the search SQL of ADR 0003 on Postgres tables. The strategies are
+`fts` (tsvector, `ts_rank_cd` and pg_trgm for typos), `vector` (pgvector) and `hybrid`
+(reciprocal rank fusion). The database needs the extensions `pg_trgm` and, for vectors,
+`vector`. The driver is psycopg 3.
+
+```python
+from scribe_django import SearchIndex
+
+INDEXES = {
+    "books": SearchIndex(
+        table="books",
+        strategy="hybrid",
+        searchable=["title", "author"],
+        facets=["genre"],
+        sortable=["year"],
+        vector="embedding",
+        allowed=lambda user: user.is_authenticated,  # False gives 403
+        filter=lambda user: {"field": "owner", "op": "eq", "value": str(user.pk)},
+    )
+}
+```
+
+`filter(user)` gives a filter that the server joins to the query filter with `and`.
+`tsvector_column_sql(table, fields)` gives the SQL of a stored tsvector column and its GIN
+index. Give its column as `tsvector="search"`, and the search uses it.
+
 ## Tests
 
 `uv run pytest` runs the unit tests. The conformance app of `docs/protocol.md` is in
-`tests/conformance`. `pnpm conformance` starts it on port 4102.
+`tests/conformance`. `pnpm conformance` starts it on port 4102. With
+`SCRIBE_DJANGO_PG_URL` set, it also starts it on Postgres on port 4112, with the `books` index.
+The tests in `tests/core/test_search_postgres.py` run only when that variable is set.

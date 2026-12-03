@@ -23,6 +23,7 @@ from .protocol import (
     read_headers,
 )
 from .schema import check_arguments
+from .search import Execute, SearchIndex, check_query, search
 from .tokens import PROVIDERS, TokenConfig, mint
 
 
@@ -50,13 +51,15 @@ class Jobs:
 class Config:
     """The configuration of a host.
 
-    `actor(user)` gives the id of the user in the log and in token ids.
+    `actor(user)` gives the id of the user in the log and in token ids. `search` has the
+    indexes of `POST /search-results`.
     """
 
     registry: Registry
     actor: Callable[[Any], str]
     tokens: TokenConfig | None = None
     jobs: Jobs | None = None
+    search: dict[str, SearchIndex] = field(default_factory=dict)
     now: Callable[[], datetime] = field(default=lambda: datetime.now(UTC))
 
 
@@ -352,3 +355,34 @@ class Service:
         }
         return Reply(201, {"data": data})
 
+
+    # --- search results -----------------------------------------------------------------------
+
+    def search(self, user: Any, body: Any, execute: Execute) -> Reply:
+        """`POST /search-results`. `execute` runs one SQL statement on the database of the
+        indexes. The checks of all searches come first, so a bad search runs no SQL.
+        """
+        items = body.get("data") if isinstance(body, dict) else None
+        if not isinstance(items, list) or not items:
+            raise invalid("data is a list of searches", source={"pointer": "/data"})
+        searches = []
+        for n, item in enumerate(items):
+            attributes = _attributes({"data": item})
+            name = str(attributes.get("index") or "")
+            index = self.config.search.get(name)
+            if index is None:
+                pointer = f"/data/{n}/attributes/index"
+                raise not_found(f"Index {name}", source={"pointer": pointer})
+            if index.allowed and not index.allowed(user):
+                raise forbidden()
+            query = check_query(index, attributes.get("query"), f"/data/{n}/attributes/query")
+            policy = index.filter(user) if index.filter else None
+            if policy:
+                given = query.get("filter")
+                query["filter"] = {"and": [policy, given]} if given else policy
+            searches.append((index, query))
+        data = [
+            {"type": "search-results", "id": str(n), "attributes": search(index, query, execute)}
+            for n, (index, query) in enumerate(searches)
+        ]
+        return Reply(200, {"data": data})

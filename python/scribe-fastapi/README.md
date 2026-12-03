@@ -118,7 +118,37 @@ register_reverter(Note, MyNoteReverter())  # version(), revert(), reapply() with
 The log finds a model by `module:QualifiedName`, so do not move a logged model to another
 module.
 
+## Search on Postgres
+
+`POST /search-results` runs, on the database of `session_factory`, the search SQL of ADR 0003 on Postgres tables. The strategies are
+`fts` (tsvector, `ts_rank_cd` and pg_trgm for typos), `vector` (pgvector) and `hybrid`
+(reciprocal rank fusion). The database needs the extensions `pg_trgm` and, for vectors,
+`vector`. The driver is psycopg 3.
+
+```python
+from scribe_fastapi import Scribe, SearchIndex
+
+scribe = Scribe(session_factory=SessionLocal, get_user=current_user, search={
+    "books": SearchIndex(
+        table="books",
+        strategy="hybrid",
+        searchable=["title", "author"],
+        facets=["genre"],
+        sortable=["year"],
+        vector="embedding",
+        allowed=lambda user: user is not None,  # False gives 403
+        filter=lambda user: {"field": "owner", "op": "eq", "value": str(user.pk)},
+    )
+})
+```
+
+`filter(user)` gives a filter that the server joins to the query filter with `and`.
+`tsvector_column_sql(table, fields)` gives the SQL of a stored tsvector column and its GIN
+index. Give its column as `tsvector="search"`, and the search uses it.
+
 ## Tests
 
 `uv run pytest` runs the unit tests. The conformance app of `docs/protocol.md` is in
-`tests/conformance`. `pnpm conformance` starts it on port 4103.
+`tests/conformance`. `pnpm conformance` starts it on port 4103. With
+`SCRIBE_FASTAPI_PG_URL` set, it also starts it on Postgres on port 4113, with the `books`
+index.

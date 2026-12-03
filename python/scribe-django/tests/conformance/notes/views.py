@@ -1,3 +1,4 @@
+from django.db import connection
 from django.http import HttpRequest, HttpResponse
 from django.views.decorators.http import require_POST
 
@@ -18,4 +19,8 @@ def reset(request: HttpRequest) -> HttpResponse:
     Note.objects.all().delete()
     Note.objects.bulk_create([Note(id=i, title=t, body=b, version=1) for i, t, b in START])
     JOBS.jobs.clear()
+    if connection.vendor == "postgresql":
+        from .search import load_books
+
+        load_books()
     return HttpResponse(status=204)

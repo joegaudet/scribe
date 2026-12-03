@@ -1,6 +1,7 @@
 """The conformance app of docs/protocol.md on FastAPI and SQLite. Tests only: not in the wheel.
 
-Start it with `uv run uvicorn tests.conformance.app:app --port 4103`.
+Start it with `uv run uvicorn tests.conformance.app:app --port 4103`. With
+`SCRIBE_DATABASE_URL=postgres://…`, it runs on Postgres with the `books` index.
 """
 
 from __future__ import annotations
@@ -16,11 +17,21 @@ from sqlalchemy import create_engine, delete, func, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from scribe_fastapi import Jobs, RunContext, Scribe, TokenConfig, command, registry
+from scribe_fastapi import (
+    Jobs,
+    RunContext,
+    Scribe,
+    SearchIndex,
+    TokenConfig,
+    command,
+    registry,
+)
 from scribe_fastapi._core.jobs import start, step
 from scribe_fastapi.models import CommandChange, CommandLog, CommandRun, metadata
 from scribe_fastapi.store import SqlStore
 from scribe_fastapi.writes import check_version, record, snapshot
+
+from .books import BOOKS_INDEXES, load_books
 
 TITLE = {"type": "string", "minLength": 1, "maxLength": 80}
 SCOPE = "notes:1"
@@ -177,12 +188,21 @@ def admin_purge(ctx: RunContext) -> None:
         record(note, before, None)
 
 
-def make_app(url: str) -> tuple[FastAPI, Scribe]:
-    """The app on the database at `url`. `sqlite://` is one database in memory."""
+def make_app(
+    url: str, search: dict[str, SearchIndex] | None = None
+) -> tuple[FastAPI, Scribe]:
+    """The app on the database at `url`. `sqlite://` is one database in memory.
+
+    On Postgres, the app also has the `books` index, and the reset loads the books.
+    """
     memory = url == "sqlite://"
+    postgres = url.startswith(("postgres://", "postgresql://"))
+    if postgres:
+        url = "postgresql+psycopg://" + url.split("://", 1)[1]
+        search = search or BOOKS_INDEXES
     engine = create_engine(
         url,
-        connect_args={"check_same_thread": False},
+        **({} if postgres else {"connect_args": {"check_same_thread": False}}),
         **({"poolclass": StaticPool} if memory else {}),
     )
     metadata.create_all(engine)
@@ -190,7 +210,12 @@ def make_app(url: str) -> tuple[FastAPI, Scribe]:
     sessions = sessionmaker(engine, expire_on_commit=False)
     jobs = StepJobs(sessions)
     scribe = Scribe(
-        session_factory=sessions, get_user=user, actor=str, tokens=TOKENS, jobs=jobs
+        session_factory=sessions,
+        get_user=user,
+        actor=str,
+        tokens=TOKENS,
+        jobs=jobs,
+        search=search,
     )
     app = FastAPI()
 
@@ -201,6 +226,8 @@ def make_app(url: str) -> tuple[FastAPI, Scribe]:
             for table in (CommandChange, CommandLog, CommandRun, Note):
                 session.execute(delete(table))
             session.add_all([Note(id=i, title=t, body=b, version=1) for i, t, b in START])
+            if postgres:
+                load_books(session)
         jobs.jobs.clear()
         return Response(status_code=204)
 

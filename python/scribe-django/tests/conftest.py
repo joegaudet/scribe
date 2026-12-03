@@ -1,4 +1,5 @@
 import json
+import os
 
 import pytest
 
@@ -47,3 +48,9 @@ def api(client, db):
     api = Api(client)
     assert api.post("/test/reset").status_code == 204
     return api
+
+
+# The tests that need Postgres are collected only when SCRIBE_DJANGO_PG_URL is set, so the
+# default run stays fast and has no skipped tests.
+if not os.environ.get("SCRIBE_DJANGO_PG_URL"):
+    collect_ignore_glob = ["core/test_search_postgres.py"]

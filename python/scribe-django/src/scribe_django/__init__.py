@@ -8,6 +8,7 @@ details.
 from ._core.commands import Command, Registry, RunContext, command, registry
 from ._core.log import current_command
 from ._core.protocol import ScribeError, Stale
+from ._core.search import SearchIndex, tsvector_column_sql
 from ._core.service import Jobs
 from ._core.tokens import TokenConfig
 
@@ -19,9 +20,11 @@ __all__ = [
     "Registry",
     "RunContext",
     "ScribeError",
+    "SearchIndex",
     "Stale",
     "TokenConfig",
     "command",
     "current_command",
     "registry",
+    "tsvector_column_sql",
 ]

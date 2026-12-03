@@ -6,6 +6,7 @@ SCRIBE = {
     "ACTOR": "myapp.scribe.actor",          # actor(user) -> str, default str(user.pk)
     "TOKENS": "myapp.scribe.TOKENS",        # a TokenConfig, for POST /search-tokens
     "JOBS": "scribe_django.jobs.THREADS",   # a Jobs object: THREADS or CELERY
+    "SEARCH": "myapp.scribe.INDEXES",       # {name: SearchIndex}, for POST /search-results
 }
 ```
 
@@ -40,4 +41,5 @@ def config() -> Config:
         actor=_load(options.get("ACTOR", default_actor)),
         tokens=_load(options.get("TOKENS")),
         jobs=_load(options.get("JOBS", THREADS)),
+        search=_load(options.get("SEARCH", {})),
     )
