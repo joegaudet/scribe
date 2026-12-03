@@ -48,6 +48,9 @@ export default tseslint.config(
       'packages/*/vitest.config.ts',
       'packages/*/tests/**/*.ts',
       'packages/*/suite/**/*.ts',
+      'demo/*/src/**/*.ts',
+      'demo/*/tests/**/*.ts',
+      'demo/*/load.ts',
     ],
     languageOptions: {
       parserOptions: {
@@ -69,7 +72,7 @@ export default tseslint.config(
   },
   {
     // The scripts are plain Node modules. No TypeScript project has them.
-    files: ['scripts/**/*.mjs', ...emberFiles.map(glob => `${glob}/*.mjs`)],
+    files: ['scripts/**/*.mjs', 'demo/*/*.mjs', ...emberFiles.map(glob => `${glob}/*.mjs`)],
     languageOptions: {
       parserOptions: { projectService: false, project: null },
       globals: globals.node,

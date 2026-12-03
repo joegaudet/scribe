@@ -12,7 +12,10 @@
     "packages/*/tsup.config.ts",
     "packages/*/vitest.config.ts",
     "packages/*/tests/**/*.ts",
-    "packages/*/suite/**/*.ts"
+    "packages/*/suite/**/*.ts",
+    "demo/*/src/**/*.ts",
+    "demo/*/tests/**/*.ts",
+    "demo/*/load.ts"
   ],
   // The Ember addons check their tests with ember-tsc (packages/<addon>/tests/tsconfig.json).
   "exclude": ["packages/ember/tests/**", "packages/palette/tests/**"]
