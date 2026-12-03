@@ -22,4 +22,6 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "railties", ">= 7.1", "< 9"
   spec.add_dependency "activerecord", ">= 7.1", "< 9"
+  spec.add_dependency "activejob", ">= 7.1", "< 9"
+  spec.add_dependency "json_schemer", "~> 2.3"
 end

@@ -1,0 +1,171 @@
+# frozen_string_literal: true
+
+module Scribe
+  # The command log beside the application tables (ADR 0010): open, record, commit, revert.
+  module Log
+    OpenCommand = Struct.new(:changes)
+    # Fields that an update does not keep as a change.
+    SKIP = %w[id version created_at updated_at].freeze
+
+    module_function
+
+    # Runs the block in one transaction, with an open command. When the block recorded a change,
+    # it writes one log row in the same transaction. Gives the result of the block and the seq
+    # of the log row (or nil).
+    def open(command_id:, scope:, actor:, group: nil, client_id: nil)
+      LogEntry.transaction do
+        previous = Current.command
+        Current.command = OpenCommand.new([])
+        begin
+          result = yield
+          changes = Current.command.changes
+        ensure
+          Current.command = previous
+        end
+        seq = changes.empty? ? nil : append(command_id, scope, actor, group, client_id, changes)
+        [result, seq]
+      end
+    end
+
+    def record(instance, before, after)
+      open = Current.command
+      return nil unless open
+
+      before = before&.as_json
+      after = after&.as_json
+      if before && after
+        keys = (before.keys | after.keys).reject { |key| SKIP.include?(key) || before[key] == after[key] }
+        before_kept = before.slice(*keys)
+        after_kept = after.slice(*keys)
+      end
+      open.changes << {
+        model: instance.class.model_name.singular,
+        record_type: instance.class.name,
+        record_id: instance.id.to_s,
+        op: if before.nil? then "create" elsif after.nil? then "delete" else "update" end,
+        before: before_kept || before,
+        after: after_kept || after,
+        version_before: before&.fetch("version", nil),
+        version_after: after&.fetch("version", nil)
+      }
+      nil
+    end
+
+    def append(command_id, scope, actor, group, client_id, changes)
+      # shortcut: max + 1 in the transaction, with a unique index on (scope, seq); a write that
+      # races another write in the same scope fails. Use a lock row per scope if that happens.
+      seq = LogEntry.where(scope: scope).maximum(:seq).to_i + 1
+      entry = LogEntry.create!(seq: seq, scope: scope, command_id: command_id, actor_id: actor,
+                               client_id: client_id, group_key: group, entry_key: group || SecureRandom.uuid)
+      changes.each_with_index { |change, position| entry.change_rows.create!(change.merge(position: position)) }
+      seq
+    end
+
+    # Raises `Stale` when `if_match` is set and the record is at another version.
+    def check_version!(instance, if_match)
+      return if if_match.nil? || instance.version == if_match
+
+      raise Stale.new(stale_meta(instance.class.model_name.singular, instance.id.to_s, instance.version))
+    end
+
+    def stale_meta(model, record_id, version)
+      actor, seq = Change.joins(:log_entry).where(model: model, record_id: record_id)
+                         .order("scribe_log_entries.id DESC").pick("scribe_log_entries.actor_id", "scribe_log_entries.seq")
+      { actor: actor && { id: actor }, seq: seq, version: version }
+    end
+
+    # One page of the history entries of a scope, newest first. Gives the entries and true when
+    # a next page exists.
+    def history(scope, start, size)
+      keys = LogEntry.where(scope: scope).group(:entry_key).order(Arel.sql("MAX(seq) DESC"))
+                     .offset(start).limit(size + 1).pluck(:entry_key)
+      [keys.first(size).map { |key| entry(key) }, keys.size > size]
+    end
+
+    def members(key) = LogEntry.where(entry_key: key).includes(:change_rows).order(:id).to_a
+
+    def entry(key, members = members(key))
+      last = members.last
+      changes = members.flat_map(&:change_rows)
+      {
+        type: "history-entries",
+        id: key,
+        attributes: {
+          seq: last.seq,
+          command: last.command_id,
+          scope: last.scope,
+          group: last.group_key,
+          actor: last.actor_id && { id: last.actor_id },
+          createdAt: last.created_at.utc.iso8601(3),
+          undone: last.undone,
+          undoable: last.undone ? false : moved(changes).nil?,
+          changes: changes.map(&:to_protocol)
+        }
+      }
+    end
+
+    # The last change of each record in a list of changes.
+    def latest(changes) = changes.reverse.uniq { |change| [change.model, change.record_id] }
+
+    # The first record that is not at the version that the log wrote, or nil.
+    def moved(changes)
+      latest(changes).find do |change|
+        version = Scribe.config.reverter_for(change).version(change.record_id)
+        change.op == "delete" ? !version.nil? : version != change.version_after
+      end
+    end
+
+    # Undoes (or redoes) the group of a history entry. Gives the entry after the change.
+    def undo(key, undo:)
+      LogEntry.transaction do
+        members = members(key)
+        raise HttpError.one(404, "not-found", "History entry #{key} does not exist") if members.empty?
+
+        last = members.last
+        if last.undone == undo
+          raise HttpError.one(409, "not-writable", undo ? "The entry is already undone" : "The entry is not undone")
+        end
+
+        changes = members.flat_map(&:change_rows)
+        versions = undo ? revert_all(changes) : redo_all(changes, last.undo_versions || {})
+        LogEntry.where(entry_key: key).update_all(undone: undo, undo_versions: versions)
+        entry(key)
+      end
+    end
+
+    def revert_all(changes)
+      stale!(moved(changes))
+      changes.reverse.each_with_object({}) do |change, versions|
+        reverter = Scribe.config.reverter_for(change)
+        case change.op
+        when "create" then reverter.destroy(change.record_id)
+        when "delete" then reverter.create(change.before.except("version").merge("version" => change.version_before))
+        else reverter.update(change.record_id, change.before)
+        end
+        versions["#{change.model}:#{change.record_id}"] = reverter.version(change.record_id)
+      end
+    end
+
+    def redo_all(changes, undo_versions)
+      stale!(latest(changes).find do |change|
+        Scribe.config.reverter_for(change).version(change.record_id) != undo_versions["#{change.model}:#{change.record_id}"]
+      end)
+      changes.each do |change|
+        reverter = Scribe.config.reverter_for(change)
+        case change.op
+        when "create" then reverter.create(change.after.except("version"))
+        when "delete" then reverter.destroy(change.record_id)
+        else reverter.update(change.record_id, change.after)
+        end
+      end
+      {}
+    end
+
+    def stale!(change)
+      return unless change
+
+      version = Scribe.config.reverter_for(change).version(change.record_id)
+      raise Stale.new(stale_meta(change.model, change.record_id, version), "A record changed after this entry")
+    end
+  end
+end

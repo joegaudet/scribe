@@ -1,14 +1,19 @@
 # frozen_string_literal: true
 
 require "rails"
+require "active_record"
+require "active_job"
+require "action_controller"
 require "scribe/rails/version"
-
-module Scribe
-  # Scribe for Rails. Milestone M9 adds the engine, the command classes, the command log, the
-  # search endpoint, key minting and the indexers.
-  module Rails
-    # Loads Scribe into a Rails app.
-    class Railtie < ::Rails::Railtie
-    end
-  end
-end
+require "scribe/errors"
+require "scribe/headers"
+require "scribe/schema"
+require "scribe/tokens"
+require "scribe/current"
+require "scribe/configuration"
+require "scribe/reverter"
+require "scribe/versioned"
+require "scribe/log"
+require "scribe/command"
+require "scribe/command_writes"
+require "scribe/rails/engine"

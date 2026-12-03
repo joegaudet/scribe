@@ -1,0 +1,80 @@
+# frozen_string_literal: true
+
+RSpec.describe "Runs", type: :request do
+  it "runs a command and answers 201 with the result" do
+    expect(run_command("nav.home").status).to eq(201)
+    expect(json.dig("data", "type")).to eq("command-runs")
+    expect(json.dig("data", "attributes")).to include("status" => "done", "result" => { "href" => "/" })
+  end
+
+  it "refuses a run of a command that does not exist" do
+    expect(run_command("nope.nope").status).to eq(404)
+    expect(error_codes).to eq(["not-found"])
+  end
+
+  it "refuses a run that the policy refuses" do
+    expect(run_command("admin.purge", {}, nil, user: "bob").status).to eq(403)
+    expect(error_codes).to eq(["forbidden"])
+    expect(titles.size).to eq(3)
+  end
+
+  it "refuses a run without the context that the command needs" do
+    expect(run_command("note.rename", { title: "X" }).status).to eq(422)
+    expect(json["errors"].first).to include("code" => "invalid-arguments",
+                                            "source" => { "pointer" => "/data/attributes/context" })
+  end
+
+  it "refuses arguments that do not match the schema, and points at the field" do
+    expect(run_command("note.create", {}).status).to eq(422)
+    expect(json["errors"].first.dig("source", "pointer")).to eq("/data/attributes/arguments/title")
+    expect(run_command("note.create", { title: "x" * 81 }).status).to eq(422)
+    expect(json["errors"].first.dig("source", "pointer")).to eq("/data/attributes/arguments/title")
+    expect(titles.size).to eq(3)
+  end
+
+  it "refuses a malformed header with 400" do
+    run_command("note.create", { title: "X" }, nil, headers: { "X-Command-Group" => "not-a-uuid" })
+    expect(last_response.status).to eq(400)
+    expect(json["errors"].first).to include("code" => "bad-header", "source" => { "header" => "X-Command-Group" })
+  end
+
+  it "applies a retry with the same client id only once" do
+    headers = { "X-Command-Client-Id" => uuid(1) }
+    first = run_command("note.create", { title: "Once" }, nil, headers: headers)
+    expect(first.status).to eq(201)
+    first_id = json.dig("data", "id")
+    first_seq = first.headers["X-Command-Seq"]
+    retry_response = run_command("note.create", { title: "Once" }, nil, headers: headers)
+    expect(retry_response.status).to eq(200)
+    expect(json.dig("data", "id")).to eq(first_id)
+    expect(retry_response.headers["X-Command-Seq"]).to eq(first_seq)
+    expect(titles.count("Once")).to eq(1)
+  end
+
+  it "does not share a retry between users" do
+    headers = { "X-Command-Client-Id" => uuid(1) }
+    run_command("note.create", { title: "Once" }, nil, headers: headers)
+    expect(run_command("note.create", { title: "Once" }, nil, headers: headers, user: "bob").status).to eq(201)
+  end
+
+  it "runs a long command as a job that the client polls" do
+    expect(run_command("note.export").status).to eq(202)
+    expect(json.dig("data", "attributes", "status")).to eq("queued")
+    id = json.dig("data", "id")
+    api(:get, "/command-runs/#{id}")
+    expect(json.dig("data", "attributes")).to include("status" => "running", "progress" => 0.5)
+    api(:get, "/command-runs/#{id}")
+    expect(json.dig("data", "attributes")).to include("status" => "done", "result" => { "count" => 3 })
+  end
+
+  it "answers 404 for a run that does not exist" do
+    expect(api(:get, "/command-runs/nope").status).to eq(404)
+    expect(error_codes).to eq(["not-found"])
+  end
+
+  it "keeps no change of a run that fails" do
+    run_command("note.rename", { title: "A2" }, { note: "99" })
+    expect(last_response.status).to eq(404)
+    expect(history).to eq([])
+  end
+end
