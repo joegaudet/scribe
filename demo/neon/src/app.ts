@@ -48,7 +48,7 @@ const VISITOR = /^\d{1,12}$/
 /** The `aud` claim of the Data API tokens. The Data API checks it. */
 export const DATA_API_AUDIENCE = 'scribe-demo'
 
-export function createApp(pool: pg.Pool, options: { jwk?: string } = {}) {
+export function createApp(pool: pg.Pool, options: { jwk?: string; origins?: string[] } = {}) {
   const books = postgresSearch({
     pool,
     indexes: {
@@ -287,7 +287,7 @@ export function createApp(pool: pg.Pool, options: { jwk?: string } = {}) {
   app.use(
     '*',
     cors({
-      origin: ORIGINS,
+      origin: [...ORIGINS, ...(options.origins ?? [])],
       allowHeaders: [
         'content-type',
         'accept',

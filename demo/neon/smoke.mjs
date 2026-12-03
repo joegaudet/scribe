@@ -27,7 +27,11 @@ async function call(method, path, body, extra = {}) {
     ...(body ? { body: JSON.stringify(body) } : {}),
   })
   const text = await response.text()
-  return { status: response.status, headers: response.headers, body: text ? JSON.parse(text) : null }
+  return {
+    status: response.status,
+    headers: response.headers,
+    body: text ? JSON.parse(text) : null,
+  }
 }
 
 const search = async (index, query) => {
@@ -42,7 +46,12 @@ const run = (command, args = {}, extra = {}) =>
   call(
     'POST',
     '/command-runs',
-    { data: { type: 'command-runs', attributes: { command, arguments: args, context: { visitor } } } },
+    {
+      data: {
+        type: 'command-runs',
+        attributes: { command, arguments: args, context: { visitor } },
+      },
+    },
     extra,
   )
 
@@ -66,14 +75,22 @@ const near = await search('books', { q: '', perPage: 3, semantic: { vector: moby
 check(titles(near)[0]?.startsWith('Moby'), `vector: ${titles(near).join(' | ')}`)
 
 const typo = await search('books-fts', { q: 'frankenstien', perPage: 3 })
-check(titles(typo).some(t => /frankenstein/i.test(t)), `fts with a typo: ${titles(typo).join(' | ')}`)
+check(
+  titles(typo).some(t => /frankenstein/i.test(t)),
+  `fts with a typo: ${titles(typo).join(' | ')}`,
+)
 
 const added = await run('shelf.add', { book: moby.id })
-check(added.status === 201 && added.headers.get('x-command-seq'), `shelf.add logs a write (${added.status})`)
+check(
+  added.status === 201 && added.headers.get('x-command-seq'),
+  `shelf.add logs a write (${added.status})`,
+)
 const history = await call('GET', `/history-entries?filter[scope]=visitor:${visitor}`)
 const entry = history.body.data[0]
 check(entry?.attributes.command === 'shelf.add', 'the history entry')
-const undo = await call('POST', '/undos', { data: { type: 'undos', attributes: { entry: entry.id } } })
+const undo = await call('POST', '/undos', {
+  data: { type: 'undos', attributes: { entry: entry.id } },
+})
 check(undo.status === 201 && undo.body.data.attributes.undone, 'the undo')
 const options = await call('GET', '/commands/shelf.remove/options?filter[step]=item')
 check(options.body.data.length === 0, 'the shelf is empty after the undo')
@@ -95,7 +112,10 @@ if (dataApi) {
     body: JSON.stringify({ request: { index: 'books', query: { q: 'dracula', perPage: 3 } } }),
   })
   const result = await rpc.json()
-  check(rpc.status === 200, `the Data API search (${rpc.status} ${rpc.status === 200 ? '' : JSON.stringify(result)})`)
+  check(
+    rpc.status === 200,
+    `the Data API search (${rpc.status} ${rpc.status === 200 ? '' : JSON.stringify(result)})`,
+  )
   const shelf = await fetch(`${dataApi.replace(/\/$/, '')}/shelf_items`, {
     headers: { authorization: `Bearer ${token.token}` },
   })

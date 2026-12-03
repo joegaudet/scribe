@@ -38,3 +38,21 @@ Typesense, Meilisearch, Algolia, Elasticsearch or Pinecone.
 ## Consequences
 
 - The site stays static on GitHub Pages.
+
+## Result (M12 and M13, 2026-12-03)
+
+- The project is `scribe-demo` (`green-butterfly-58406365`) in the free organization, in
+  `aws-us-east-2`, on Postgres 17. The data is 212 public-domain books from the Project
+  Gutenberg catalog (Gutendex), with `all-MiniLM-L6-v2` vectors.
+- The Data API refuses a request with no JWT (it answers 401 `PGRST302`). The "Manage" page
+  of the Neon docs was wrong for this case. The Function signs short ES256 tokens with no
+  `role` claim (`/demo/data-api-token`), and the Data API checks them with the JWKS of the
+  Function as a custom provider. So the page needs no Neon Auth SDK.
+- `bm25-lakebase` works on Neon: the hybrid index of the demo uses it, and the search suite
+  passes 16 of 16 cases on Neon (`SCRIBE_LAKEBASE_URL`).
+- The page does not replay recorded answers of the hosted engines. A replay can answer only
+  the recorded queries, so a visitor who types other words gets nothing. The page has four
+  live providers on the same books (Postgres hybrid, Postgres full text, the Data API, in the
+  browser), and code samples for the other providers.
+- Semantic search embeds the query in the browser with transformers.js 3.8.1 from jsDelivr.
+  The model loads only when the visitor turns on "Search by meaning".

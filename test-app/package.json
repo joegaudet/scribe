@@ -13,7 +13,8 @@
     "start": "vite",
     "typecheck": "ember-tsc --noEmit",
     "test": "NODE_ENV=development vite build --mode development && testem ci --port 0",
-    "build:jig": "JIG_BUILD=1 vite build"
+    "build:jig": "JIG_BUILD=1 vite build",
+    "build:demo": "VITE_SCRIBE_DEMO=1 vite build --base /scribe/demo/ --outDir ../docs/site/demo --emptyOutDir"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",

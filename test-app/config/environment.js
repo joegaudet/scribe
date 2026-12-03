@@ -14,6 +14,12 @@ module.exports = function (environment) {
     APP: {},
   }
 
+  // The landing page demo (`pnpm build:demo`) has no routes, and it lives below /scribe/demo/.
+  if (process.env.VITE_SCRIBE_DEMO === '1') {
+    ENV.locationType = 'none'
+    ENV.rootURL = '/scribe/demo/'
+  }
+
   if (environment === 'test') {
     ENV.locationType = 'none'
     ENV.APP.LOG_ACTIVE_GENERATION = false

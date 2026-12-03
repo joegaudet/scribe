@@ -1,0 +1,1910 @@
+[
+  {
+    "id": "1342",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genre": "romance",
+    "born": 1775,
+    "downloads": 208430,
+    "summary": "\"Pride and Prejudice\" by Jane Austen is a novel published in 1813. It follows Elizabeth Bennet, who must learn to see past first impressions and hasty judgments. With five daughters and an estate that can only pass to male heirs, the Bennet family faces financial pressure to marry well. When wealthy Mr. Darcy arrives in their countryside neighborhood, his pride and Elizabeth's prejudice set the stage for misunderstandings, hidden truths, and unexpected revelations about character and love."
+  },
+  {
+    "id": "84",
+    "title": "Frankenstein",
+    "author": "Mary Wollstonecraft Shelley",
+    "genre": "science-fiction",
+    "born": 1797,
+    "downloads": 182729,
+    "summary": "\"Frankenstein; Or, The Modern Prometheus\" by Mary Wollstonecraft Shelley is a Gothic novel published in 1818. It tells the story of Victor Frankenstein, a young scientist who creates a living creature from assembled body parts in an unorthodox experiment. When the creature awakens, Victor flees in horror, abandoning his creation. The conscious being must navigate a world that fears him, learning language and seeking connection, only to face repeated rejection. Embittered and alone, the creature confronts his creator with a desperate request that will set both on a dark path of vengeance and tr"
+  },
+  {
+    "id": "2701",
+    "title": "Moby Dick",
+    "author": "Herman Melville",
+    "genre": "adventure",
+    "born": 1819,
+    "downloads": 172569,
+    "summary": "\"Moby Dick; Or, The Whale\" by Herman Melville is an epic novel published in 1851. Sailor Ishmael narrates the obsessive quest of Captain Ahab, who commands the whaling ship Pequod in pursuit of Moby Dick, a giant white sperm whale that destroyed his leg. Ahab's monomaniacal hunt for vengeance drives the ship and its diverse crew across the world's oceans, blending realistic whaling details with profound explorations of good, evil, fate, and human nature in this cornerstone of American literature."
+  },
+  {
+    "id": "11",
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "genre": "fantasy",
+    "born": 1832,
+    "downloads": 121623,
+    "summary": "\"Alice's Adventures in Wonderland\" by Lewis Carroll is a children's novel published in 1865. When a curious girl named Alice spots a White Rabbit with a pocket watch, she tumbles down a rabbit hole into an extraordinary fantasy world filled with peculiar anthropomorphic creatures. This pioneering work of literary nonsense plays with logic and language, creating a whimsical tale that delights both children and adults. Illustrated by John Tenniel, it helped transform children's literature from didactic instruction to pure entertainment."
+  },
+  {
+    "id": "1661",
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "genre": "mystery",
+    "born": 1859,
+    "downloads": 96353,
+    "summary": "\"The Adventures of Sherlock Holmes\" by Arthur Conan Doyle is a collection of short stories first published in 1892. These twelve tales feature the legendary consulting detective Sherlock Holmes and his companion Dr. Watson, narrated from Watson's perspective. Each mystery explores social injustices while showcasing Holmes's brilliant deductive methods and unconventional approach to justice. The stories introduce memorable characters and cases that have captivated readers for over a century, establishing Holmes as one of literature's most enduring detectives."
+  },
+  {
+    "id": "1513",
+    "title": "Romeo and Juliet",
+    "author": "William Shakespeare",
+    "genre": "drama",
+    "born": 1564,
+    "downloads": 81893,
+    "summary": "\"Romeo and Juliet\" by William Shakespeare is a tragedy written between 1591 and 1595. Two young lovers from feuding Italian families meet and fall secretly in love in Verona. Their forbidden romance leads them to marry in secret with a friar's help, hoping to unite their warring households. But family hatred, violent duels, and tragic misunderstandings threaten to destroy their bond. This tale of star-crossed lovers has become the archetypal story of young love and remains one of Shakespeare's most frequently performed plays."
+  },
+  {
+    "id": "345",
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "genre": "fantasy",
+    "born": 1847,
+    "downloads": 78131,
+    "summary": "\"Dracula\" by Bram Stoker is a Gothic horror novel published in 1897. Told through letters, diary entries, and newspaper articles, the story follows solicitor Jonathan Harker's terrifying encounter with Count Dracula in Transylvania. When the vampire Count travels to England and begins preying on victims in Whitby, a small group led by Professor Abraham Van Helsing must hunt him down. This seminal work of Gothic fiction has become the centrepiece of vampire literature, profoundly shaping the popular conception of vampires for generations."
+  },
+  {
+    "id": "100",
+    "title": "The Complete Works of William Shakespeare",
+    "author": "William Shakespeare",
+    "genre": "poetry",
+    "born": 1564,
+    "downloads": 76146,
+    "summary": "\"The Complete Works of William Shakespeare\" by William Shakespeare is a comprehensive collection containing all of Shakespeare's plays and poems. This standard volume gathers the playwright's entire output, including histories, tragedies, and comedies that have shaped literature for centuries. Some editions feature collaborative works with other writers, though their authorship remains debated. Published by numerous academic presses and major publishers, these collected editions have become prized possessions for book collectors, often released in luxurious leather-bound formats that preserve "
+  },
+  {
+    "id": "43",
+    "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+    "author": "Robert Louis Stevenson",
+    "genre": "science-fiction",
+    "born": 1850,
+    "downloads": 71859,
+    "summary": "\"The Strange Case of Dr. Jekyll and Mr. Hyde\" by Robert Louis Stevenson is a Gothic horror novella published in 1886. When London lawyer Gabriel John Utterson investigates strange occurrences involving his old friend Dr. Henry Jekyll and a murderous criminal named Edward Hyde, he uncovers a disturbing mystery. This defining work of Gothic horror explores the duality of human nature and has profoundly influenced popular culture, making \"Jekyll and Hyde\" synonymous with hidden evil beneath respectable appearances."
+  },
+  {
+    "id": "145",
+    "title": "Middlemarch",
+    "author": "George Eliot",
+    "genre": "fiction",
+    "born": 1819,
+    "downloads": 70535,
+    "summary": "\"Middlemarch\" by George Eliot is a novel published in 1871-1872. Set in a fictional English Midlands town from 1829 to 1832, it weaves together multiple intersecting stories exploring the status of women, marriage, idealism, and political reform. The narrative follows Dorothea Brooke's search for purpose, Dr. Lydgate's medical ambitions, and several other inhabitants navigating love, debt, scandal, and social change against the backdrop of the approaching Reform Act of 1832."
+  },
+  {
+    "id": "49297",
+    "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+    "author": "William Shakespeare",
+    "genre": "drama",
+    "born": 1564,
+    "downloads": 67762,
+    "summary": "\"The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]\" by Shakespeare is a volume containing plays and poems from the complete works of William Shakespeare. This collection encompasses the playwright's diverse repertoire, traditionally organized into histories, tragedies, and comedies. The Cambridge edition represents one of several academic compilations that have preserved Shakespeare's literary legacy. Some editions include collaborative works with other playwrights, reflecting the complex authorship questions surrounding certain plays attributed to the Bard."
+  },
+  {
+    "id": "67979",
+    "title": "The Blue Castle: a novel",
+    "author": "L. M. (Lucy Maud) Montgomery",
+    "genre": "history",
+    "born": 1874,
+    "downloads": 62659,
+    "summary": "\"The Blue Castle: a novel by L. M. Montgomery\" is a novel published in 1926. Twenty-nine-year-old Valancy Stirling has spent her entire life suffocated by her controlling family's expectations. When she receives a shocking medical diagnosis, she decides to finally break free and live on her own terms. She scandalizes her relatives by speaking her mind, moving out, and eventually proposing marriage to the mysterious and supposedly disreputable Barney Snaith. Together they build a new life on a remote island\u2014but secrets still linger."
+  },
+  {
+    "id": "2554",
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoyevsky",
+    "genre": "mystery",
+    "born": 1821,
+    "downloads": 62172,
+    "summary": "\"Crime and Punishment\" by Fyodor Dostoevsky is a novel published in 1866. It follows Rodion Raskolnikov, an impoverished former law student in Saint Petersburg who plans to murder an unscrupulous pawnbroker. He convinces himself that certain crimes are justifiable if committed by \"extraordinary\" men pursuing higher goals. Once the deed is done, however, he is consumed by confusion, paranoia, and guilt as his theoretical justifications crumble and he faces the internal and external consequences of his actions."
+  },
+  {
+    "id": "1260",
+    "title": "Jane Eyre: An Autobiography",
+    "author": "Charlotte Bront\u00eb",
+    "genre": "romance",
+    "born": 1816,
+    "downloads": 57519,
+    "summary": "\"Jane Eyre: An Autobiography\" by Charlotte Bront\u00eb is a novel published in 1847. It follows the life of Jane Eyre from her oppressed childhood through her education and into adulthood, where she becomes governess at Thornfield Hall and falls in love with the mysterious Mr. Rochester. Told through intimate first-person narrative, this groundbreaking bildungsroman explores moral and spiritual development while addressing class, religion, sexuality, and feminism. The story unfolds across five distinct stages, each shaping Jane's journey toward independence and belonging."
+  },
+  {
+    "id": "5200",
+    "title": "Metamorphosis",
+    "author": "Franz Kafka",
+    "genre": "horror",
+    "born": 1883,
+    "downloads": 53906,
+    "summary": "\"Metamorphosis\" by Franz Kafka is a novella published in 1915. It tells the story of Gregor Samsa, a traveling salesman who wakes one morning to find himself inexplicably transformed into a monstrous insect. Trapped in his room and unable to work, Gregor struggles to adjust to his new body while his horrified family grapples with the burden of his existence. As Gregor adapts to his condition, the relationships within his household shift in unexpected and devastating ways."
+  },
+  {
+    "id": "2680",
+    "title": "Meditations",
+    "author": "Emperor of Rome Marcus Aurelius",
+    "genre": "philosophy",
+    "born": 121,
+    "downloads": 53383,
+    "summary": "\"Meditations\" by Emperor of Rome Marcus Aurelius is a series of personal writings composed between 170-180 CE. Written in Greek as private notes to himself, this work captures the Roman Emperor's reflections on Stoic philosophy and self-improvement during military campaigns. Never intended for publication, these intimate musings explore finding one's place in the universe, maintaining ethical principles, and achieving inner harmony through reason. The twelve books reveal how one of history's most powerful rulers sought to guide his own character and judgment."
+  },
+  {
+    "id": "1184",
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "genre": "adventure",
+    "born": 1802,
+    "downloads": 53145,
+    "summary": "\"The Count of Monte Cristo\" by Alexandre Dumas and Auguste Maquet is an adventure novel serialized from 1844 to 1846. When sailor Edmond Dant\u00e8s is falsely accused and imprisoned on his wedding day, he spends fourteen years in solitary confinement. After a daring escape and the discovery of a vast hidden treasure, he reinvents himself as the wealthy Count of Monte Cristo. Returning to Paris, he methodically infiltrates high society to confront the three men who destroyed his life, exploring themes of justice, vengeance, mercy, and forgiveness."
+  },
+  {
+    "id": "2641",
+    "title": "A Room with a View",
+    "author": "E. M. (Edward Morgan) Forster",
+    "genre": "romance",
+    "born": 1879,
+    "downloads": 52959,
+    "summary": "\"A Room with a View\" by E. M. Forster is a novel published in 1908. Young Lucy Honeychurch travels to Italy with her uptight cousin as chaperone, where an unexpected encounter with the unconventional George Emerson stirs confusing emotions. Back in England, Lucy becomes engaged to the sophisticated but pompous Cecil Vyse. When the Emersons move nearby, Lucy must confront her true feelings and decide between societal expectations and genuine passion in Edwardian England's restrained culture."
+  },
+  {
+    "id": "174",
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "genre": "horror",
+    "born": 1854,
+    "downloads": 52851,
+    "summary": "\"The Picture of Dorian Gray\" by Oscar Wilde is a philosophical fiction and Gothic horror novel published in 1890. When a beautiful young man wishes that his portrait would age instead of himself, his desire becomes terrifyingly real. As Dorian pursues a life of pleasure and moral corruption, he remains eternally youthful while his painted image transforms into a horrifying record of his sins. Wilde explores beauty, morality, and the dangerous influence of hedonistic philosophy in this tale of vanity and its consequences."
+  },
+  {
+    "id": "37106",
+    "title": "Little Women",
+    "author": "Louisa May Alcott",
+    "genre": "children",
+    "born": 1832,
+    "downloads": 51164,
+    "summary": "\"Little Women; Or, Meg, Jo, Beth, and Amy\" by Louisa May Alcott is a coming-of-age novel published in 1868-1869. The story follows four sisters\u2014Meg, Jo, Beth, and Amy March\u2014as they navigate the passage from childhood to womanhood in Civil War-era Massachusetts. Loosely based on Alcott's own family, the novel explores themes of domesticity, work, and love while depicting the joys and struggles of nineteenth-century women's lives. Through their adventures and challenges, the March sisters embody different aspects of young American womanhood."
+  },
+  {
+    "id": "98",
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "genre": "history",
+    "born": 1812,
+    "downloads": 50704,
+    "summary": "\"A Tale of Two Cities\" by Charles Dickens is a historical novel published in 1859. Set in London and Paris during the tumultuous French Revolution, it follows Dr. Alexandre Manette after his mysterious 18-year imprisonment in the Bastille and his reunion with his daughter Lucie. Their lives become entangled with a French aristocrat fleeing his heritage and a dissolute English lawyer who harbors secret devotion. Against the backdrop of revolutionary terror and violence, personal sacrifices and hidden connections shape their intertwined fates."
+  },
+  {
+    "id": "64317",
+    "title": "The Great Gatsby",
+    "author": "F. Scott (Francis Scott) Fitzgerald",
+    "genre": "fiction",
+    "born": 1896,
+    "downloads": 50662,
+    "summary": "\"The Great Gatsby\" by F. Scott Fitzgerald is a novel published in 1925. Set in the Jazz Age on Long Island, it follows narrator Nick Carraway as he becomes drawn into the world of his mysterious neighbor, Jay Gatsby, a wealthy millionaire who throws extravagant parties. Gatsby harbors an obsession with reuniting with Daisy Buchanan, a woman from his past now married to the affluent Tom. The story captures the glamour, excess, and moral complexities of 1920s America."
+  },
+  {
+    "id": "65238",
+    "title": "The Secret of Chimneys",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 50307,
+    "summary": "\"The Secret of Chimneys\" by Agatha Christie is a suspenseful detective novel written in the early 20th century. The story introduces the charming Anthony Cade, who finds himself embroiled in a web of intrigue involving royal secrets and political machinations in a fictional Balkan nation known as Herzoslovakia. As he sets off on a journey to deliver a manuscript of memoirs, he stumbles into a world of blackmail, missing persons, and a potential restoration of a monarchy.  At the start of the novel, we meet Anthony Cade while he is working as a tour guide in Africa, where he encounters an old f"
+  },
+  {
+    "id": "2600",
+    "title": "War and Peace",
+    "author": "Leo, graf Tolstoy",
+    "genre": "history",
+    "born": 1828,
+    "downloads": 48773,
+    "summary": "\"War and Peace\" by graf Leo Tolstoy is a literary work published in 1869. Set during the Napoleonic Wars, it chronicles the French invasion of Russia through five interlocking narratives following different Russian aristocratic families. The work blends fictional storytelling with philosophical discussions about history, war, and power. Tolstoy himself hesitated to classify it, saying it is \"not a novel, even less is it a poem, and still less a historical chronicle.\" It remains one of the most praised classics of world literature."
+  },
+  {
+    "id": "1952",
+    "title": "The Yellow Wallpaper",
+    "author": "Charlotte Perkins Gilman",
+    "genre": "horror",
+    "born": 1860,
+    "downloads": 46806,
+    "summary": "\"The Yellow Wallpaper\" by Charlotte Perkins Gilman is a short story published in January 1892. This landmark work of feminist literature and horror fiction follows a woman confined to a nursery by her physician husband as treatment for \"temporary nervous depression.\" Forbidden from working or writing, she documents her experience through secret journal entries. With nothing to occupy her mind but the room's disturbing yellow wallpaper, she descends into madness, becoming obsessed with its strange patterns and the figures she perceives within it."
+  },
+  {
+    "id": "1259",
+    "title": "Twenty years after",
+    "author": "Alexandre Dumas",
+    "genre": "adventure",
+    "born": 1802,
+    "downloads": 46606,
+    "summary": "\"Twenty years after\" by Alexandre Dumas and Auguste Maquet is a novel serialized from January to August 1845. D'Artagnan, still a lowly lieutenant after two decades, is summoned by the despised Cardinal Mazarin during France's brewing rebellion. Tasked with reuniting the legendary musketeers, he tracks down his old friends\u2014now scattered across vastly different lives. As political turmoil engulfs both France and England during the English Civil War, the four heroes must navigate their conflicting loyalties and set aside their differences for one last mission."
+  },
+  {
+    "id": "1727",
+    "title": "The Odyssey: Rendered into English prose for the use of those who cannot read the original",
+    "author": "Homer",
+    "genre": "poetry",
+    "born": -750,
+    "downloads": 46518,
+    "summary": "\"The Odyssey\" by Homer is an ancient Greek epic composed around the 8th or 7th century BC. It follows Odysseus, king of Ithaca, on his perilous ten-year journey home after the Trojan War. While he battles monsters and loses all his crewmates, his wife Penelope and son Telemachus face aggressive suitors at home who presume him dead. This foundational work of Western literature explores themes of homecoming, wandering, and loyalty through a tale of extraordinary adventure and perseverance."
+  },
+  {
+    "id": "1232",
+    "title": "The Prince",
+    "author": "Niccol\u00f2 Machiavelli",
+    "genre": "philosophy",
+    "born": 1469,
+    "downloads": 45102,
+    "summary": "\"The Prince\" by Niccol\u00f2 Machiavelli is a political treatise written in 1513 and published in 1532. Presented as an instruction guide for new rulers, this controversial work suggests that immoral acts may be necessary to achieve political power and glory. Written in vernacular Italian rather than Latin, it breaks from traditional advice literature by focusing on practical effectiveness over abstract ideals. Its worldview challenged dominant Catholic doctrines of the time, making \"Machiavellian\" synonymous with political cunning and contributing to modern negative connotations of politics itself"
+  },
+  {
+    "id": "394",
+    "title": "Cranford",
+    "author": "Elizabeth Cleghorn Gaskell",
+    "genre": "fiction",
+    "born": 1810,
+    "downloads": 44534,
+    "summary": "\"Cranford\" by Elizabeth Cleghorn Gaskell is an episodic novel published in 1853. Set in a small English country town, the work affectionately portrays a society of elderly women navigating genteel poverty and rigid social codes in a world slowly changing around them. Through the eyes of visitor Mary Smith, readers encounter the \"Amazons\" of Cranford\u2014widows and spinsters maintaining appearances through \"elegant economy\" while resisting the industrial age creeping beyond their boundaries. This gentle chronicle explores class, tradition, and the gradual shift from rank-based society toward human "
+  },
+  {
+    "id": "2160",
+    "title": "The Expedition of Humphry Clinker",
+    "author": "T. (Tobias) Smollett",
+    "genre": "fiction",
+    "born": 1721,
+    "downloads": 43773,
+    "summary": "\"The Expedition of Humphry Clinker\" by Tobias Smollett is an epistolary novel published in 1771. Six correspondents\u2014including a gouty Welsh squire, his husband-hunting sister, and their servants\u2014chronicle a journey through England and Scotland's fashionable spa towns and resorts. Through wildly contrasting letters describing the same events, Smollett satirizes eighteenth-century British society, class pretensions, and urban life. The mysterious ostler Humphry Clinker joins their travels, bringing comic misadventures, romantic entanglements, and surprising revelations that transform the expedit"
+  },
+  {
+    "id": "16389",
+    "title": "The Enchanted April",
+    "author": "Elizabeth Von Arnim",
+    "genre": "fiction",
+    "born": 1866,
+    "downloads": 42814,
+    "summary": "\"The Enchanted April\" by Elizabeth von Arnim is a novel published in 1922. Four dissimilar women escape their dreary lives in 1920s England for a month-long holiday at a medieval Italian castle. Mrs. Arbuthnot and Mrs. Wilkins struggle with unhappy marriages, Lady Caroline seeks refuge from shallow London society, and elderly Mrs. Fisher clings to her Victorian past. Despite initial tensions, the tranquil Mediterranean setting begins to work its magic on each woman, offering possibilities for transformation and renewal."
+  },
+  {
+    "id": "74",
+    "title": "The Adventures of Tom Sawyer, Complete",
+    "author": "Mark Twain",
+    "genre": "adventure",
+    "born": 1835,
+    "downloads": 42779,
+    "summary": "\"The Adventures of Tom Sawyer, Complete\" by Mark Twain is a novel published in 1876 about a mischievous boy growing up along the Mississippi River in the 1830s-1840s. Tom Sawyer and his friend Huckleberry Finn navigate childhood adventures that take increasingly dangerous turns when they witness a murder in a graveyard. Sworn to secrecy and living in fear, the boys must decide whether to speak the truth as an innocent man faces trial, while a vengeful killer remains free."
+  },
+  {
+    "id": "3207",
+    "title": "Leviathan",
+    "author": "Thomas Hobbes",
+    "genre": "philosophy",
+    "born": 1588,
+    "downloads": 42218,
+    "summary": "\"Leviathan\" by Thomas Hobbes is a philosophical treatise published in 1651. Written during the English Civil War, it explores the structure of society and legitimate government through social contract theory. Hobbes argues that humanity's natural state is a brutal \"war of all against all,\" driven by individual appetites and the fear of violent death. Only a strong, absolute sovereign can prevent civil war and chaos by uniting both secular and spiritual power. This influential work presents a materialistic view of human nature and political order."
+  },
+  {
+    "id": "23",
+    "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+    "author": "Frederick Douglass",
+    "genre": "history",
+    "born": 1818,
+    "downloads": 42092,
+    "summary": "\"Narrative of the Life of Frederick Douglass, an American Slave\" by Frederick Douglass is a memoir written in 1845. This powerful firsthand account chronicles Douglass's experiences in bondage and his determination to gain freedom. From his early separation from his mother to brutal physical abuse under various masters, Douglass recounts the dehumanizing realities of slavery. His secret pursuit of literacy becomes a turning point, opening his mind to the possibility of escape and fueling his journey toward liberation and self-determination."
+  },
+  {
+    "id": "49008",
+    "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]",
+    "author": "William Shakespeare",
+    "genre": "drama",
+    "born": 1564,
+    "downloads": 40595,
+    "summary": "\"The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9]\" by Shakespeare is a historical and literary collection of theatrical works written in the early 17th century. This volume specifically includes iconic plays such as \"Hamlet,\" \"King Lear,\" and \"Othello,\" among others. The works explore themes of ambition, power struggles, love, and betrayal, with complex characters that resonate across time, such as the troubled Hamlet and the tragic King Lear.  At the start of the volume, the section from \"Hamlet\" unfolds with a dark, atmospheric setting in Elsinore, where guards, including F"
+  },
+  {
+    "id": "59828",
+    "title": "The String of Pearls",
+    "author": "Thomas Peckett Prest",
+    "genre": "mystery",
+    "born": 1810,
+    "downloads": 40572,
+    "summary": "\"The String of Pearls; Or, The Barber of Fleet Street. A Domestic Romance.\" by Rymer et al. is a penny dreadful serial published from 1846 to 1847. This tale introduces Sweeney Todd, the murderous barber of Fleet Street who kills his customers and delivers their corpses to Mrs. Lovett, who bakes the flesh into meat pies. When a sailor mysteriously disappears after visiting Todd's shop, friends and loved ones investigate, uncovering a horrifying secret beneath St. Dunstan's church that reveals the true scale of Todd's crimes."
+  },
+  {
+    "id": "25344",
+    "title": "The Scarlet Letter",
+    "author": "Nathaniel Hawthorne",
+    "genre": "history",
+    "born": 1804,
+    "downloads": 40057,
+    "summary": "\"The Scarlet Letter\" by Nathaniel Hawthorne is a historical novel published in 1850. Set in Puritan Massachusetts during the 1640s, it follows Hester Prynne, who bears a child out of wedlock and must wear a scarlet \"A\" as punishment for adultery. While she refuses to name the father, her long-lost husband arrives in town seeking revenge. The story explores themes of sin, guilt, and redemption as secrets threaten to destroy lives in this unforgiving community."
+  },
+  {
+    "id": "6593",
+    "title": "History of Tom Jones, a Foundling",
+    "author": "Henry Fielding",
+    "genre": "humor",
+    "born": 1707,
+    "downloads": 39679,
+    "summary": "\"History of Tom Jones, a Foundling\" by Henry Fielding is a comic novel published in 1749. This picaresque tale follows Tom, an abandoned baby raised by the wealthy Squire Allworthy, as he grows into a spirited youth who falls in love with his neighbor's daughter, Sophia Western. When jealous schemes and his status as a foundling threaten their romance, Tom is banished and embarks on adventurous travels across Britain. Mysteries of birth, cases of mistaken identity, and unexpected revelations converge in this intricately plotted story of love and fortune."
+  },
+  {
+    "id": "6761",
+    "title": "The Adventures of Ferdinand Count Fathom \u2014 Complete",
+    "author": "T. (Tobias) Smollett",
+    "genre": "horror",
+    "born": 1721,
+    "downloads": 38602,
+    "summary": "\"The Adventures of Ferdinand Count Fathom\" by Tobias Smollett is a satirical novel written in the mid-18th century. The narrative follows the cunning and morally ambiguous character of Ferdinand Count Fathom, a man of mysterious parentage armed with an extraordinary talent for deception and manipulation. The story sets the stage for themes of vice and virtue, exploring Fathom\u2019s escapades and schemes as he navigates a world ripe for exploitation.  The opening of the novel introduces Fathom in an unusual light\u2014born under strange circumstances to a mother who flitted between roles in military enc"
+  },
+  {
+    "id": "55",
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank (Lyman Frank) Baum",
+    "genre": "fantasy",
+    "born": 1856,
+    "downloads": 38574,
+    "summary": "\"The Wonderful Wizard of Oz\" by L. Frank Baum is a children's novel written in 1900. When a cyclone sweeps young Dorothy and her dog Toto from Kansas to the magical Land of Oz, she discovers only one way home: she must destroy the Wicked Witch of the West. Joined by a Scarecrow seeking brains, a Tin Woodman wanting a heart, and a Cowardly Lion desiring courage, Dorothy follows the yellow brick road to seek help from the mysterious Wizard of Oz."
+  },
+  {
+    "id": "1400",
+    "title": "Great Expectations",
+    "author": "Charles Dickens",
+    "genre": "fiction",
+    "born": 1812,
+    "downloads": 38268,
+    "summary": "\"Great Expectations\" by Charles Dickens is a novel first published serially from 1860 to 1861. The story follows Pip, a young orphan living with his sister and her blacksmith husband on England's coastal marshes. After a terrifying encounter with an escaped convict and strange visits to the bitter Miss Havisham and her cold adopted daughter Estella, Pip's life transforms when he mysteriously receives a fortune from an unknown benefactor. This bildungsroman explores wealth and poverty, love and rejection, through vivid characters and dramatic scenes that have captivated readers for generations."
+  },
+  {
+    "id": "4085",
+    "title": "The Adventures of Roderick Random",
+    "author": "T. (Tobias) Smollett",
+    "genre": "fiction",
+    "born": 1721,
+    "downloads": 37646,
+    "summary": "\"The Adventures of Roderick Random\" by T. Smollett is a picaresque novel published in 1748. Born to a Scottish gentleman and cast out by his family, young Roderick Random must survive by his wits alone in eighteenth-century Britain. From London to the West Indies, he encounters malice, deception, and hypocrisy at every turn while pursuing wealthy women and seeking his rightful place as a gentleman. Drawing on Smollett's own naval experience, this satirical tale exposes the brutality and corruption of its age."
+  },
+  {
+    "id": "4300",
+    "title": "Ulysses",
+    "author": "James Joyce",
+    "genre": "fiction",
+    "born": 1882,
+    "downloads": 37607,
+    "summary": "\"Ulysses\" by James Joyce is a modernist novel published in 1922. It chronicles one day in Dublin\u2014June 16, 1904\u2014following three characters whose experiences mirror Homer's Odyssey. Leopold Bloom parallels Odysseus, his wife Molly echoes Penelope, and Stephen Dedalus reflects Telemachus. Through experimental prose styles and stream of consciousness technique, Joyce explores themes of identity, Irish life, and human consciousness. The novel's complexity, literary allusions, and revolutionary approach to depicting thought have made it one of modernism's most celebrated and debated works."
+  },
+  {
+    "id": "2591",
+    "title": "Grimms' Fairy Tales",
+    "author": "Jacob Grimm",
+    "genre": "children",
+    "born": 1785,
+    "downloads": 37383,
+    "summary": "\"Grimms' Fairy Tales\" by Jacob Grimm and Wilhelm Grimm is a German collection of fairy tales first published in 1812. Beginning with 86 stories and eventually expanding to 210 tales across seven editions, this seminal work transformed oral folklore into written literature. The brothers collected stories from friends, acquaintances, and old books to preserve German cultural history. What started as a scholarly project evolved through decades of revisions, with tales added and removed, content adjusted for young readers, and illustrations incorporated to become a cornerstone of Western children'"
+  },
+  {
+    "id": "1080",
+    "title": "A Modest Proposal",
+    "author": "Jonathan Swift",
+    "genre": "humor",
+    "born": 1667,
+    "downloads": 37350,
+    "summary": "\"A Modest Proposal\" by Jonathan Swift is a satirical essay written and published in 1729. The work shockingly suggests that Ireland's poor could solve their economic troubles by selling their children as food to the wealthy. Through sustained irony and deadpan humor, Swift uses this outrageous premise to mock hostile attitudes toward the poor and expose the dehumanizing policies of British colonial rule. The essay remains celebrated for its dark wit and biting social commentary."
+  },
+  {
+    "id": "78033",
+    "title": "The silent Baltic: or, Detained near Kiel",
+    "author": "Marcus Knox",
+    "genre": "nonfiction",
+    "born": null,
+    "downloads": 37335,
+    "summary": "The silent Baltic by Marcus Knox is a first-person wartime memoir and travel narrative written in the early 20th century. It follows an English visitor stranded in Holstein near Kiel at the outbreak of World War I, tracing her detention amid mobilization and suspicion, and her effort to reach safety.\n\nThe book opens with idyllic summer scenes in a small Baltic town that are abruptly replaced by mobilization, censorship, and fear. Staying at a vicarage, the narrator watches soldiers depart, hears patriotic songs and propaganda, endures anti-British sentiment, and lives under restrictions that f"
+  },
+  {
+    "id": "5197",
+    "title": "My Life \u2014 Volume 1",
+    "author": "Richard Wagner",
+    "genre": "nonfiction",
+    "born": 1813,
+    "downloads": 37306,
+    "summary": "\"My Life \u2014 Volume 1\" by Richard Wagner is an autobiography written between 1865 and 1880, covering his life from birth in 1813 to 1864. Dictated to his mistress Cosima von B\u00fclow at the request of King Ludwig II of Bavaria, Wagner recounts his tempestuous career, friendships, and controversies in surprisingly frank detail. Originally printed in limited editions for private circulation, the memoir sparked rumors due to its restricted availability. The work offers a racy, readable account of Wagner's development and the musical world of his era, though his subjective perspective reveals condescen"
+  },
+  {
+    "id": "161",
+    "title": "Sense and Sensibility",
+    "author": "Jane Austen",
+    "genre": "romance",
+    "born": 1775,
+    "downloads": 37222,
+    "summary": "\"Sense and Sensibility\" by Jane Austen is a novel published in 1811. When the Dashwood sisters are forced from their family estate into reduced circumstances, they face romantic trials that test their contrasting natures. Sensible Elinor guards her feelings while passionate Marianne wears her heart openly. Both encounter love, disappointment, and betrayal as suitors prove honorable or false. Through heartbreak and revelation, the sisters must navigate society's demands while discovering what truly matters in matters of the heart."
+  },
+  {
+    "id": "244",
+    "title": "A Study in Scarlet",
+    "author": "Arthur Conan Doyle",
+    "genre": "mystery",
+    "born": 1859,
+    "downloads": 37075,
+    "summary": "\"A Study in Scarlet\" by Arthur Conan Doyle is a detective novel published in 1887. This groundbreaking work introduces Sherlock Holmes and Dr. Watson as they investigate a mysterious murder in London. When a man is found dead with the word \"RACHE\" written in blood, Holmes must unravel the scarlet thread of murder running through the case. The investigation leads to a dramatic tale of revenge spanning two continents, connecting a London crime scene to events in Utah's Salt Lake Valley decades earlier."
+  },
+  {
+    "id": "76",
+    "title": "Adventures of Huckleberry Finn",
+    "author": "Mark Twain",
+    "genre": "adventure",
+    "born": 1835,
+    "downloads": 36044,
+    "summary": "\"Adventures of Huckleberry Finn\" by Mark Twain is a picaresque novel published in 1884-1885. Told in vernacular English, it follows young Huck Finn as he escapes his abusive father and flees down the Mississippi River with Jim, an enslaved man seeking freedom. Their journey brings encounters with feuding families, con artists, and moral dilemmas that challenge Huck's conscience. Set in the antebellum South, this sequel to \"Tom Sawyer\" is celebrated for its portrayal of boyhood and its satirical examination of racism and society."
+  },
+  {
+    "id": "768",
+    "title": "Wuthering Heights",
+    "author": "Emily Bront\u00eb",
+    "genre": "horror",
+    "born": 1818,
+    "downloads": 35636,
+    "summary": "\"Wuthering Heights\" by Emily Bront\u00eb is a novel published in 1847. Set on the Yorkshire moors, it follows two landowning families and their turbulent relationships with Heathcliff, a mysterious foster son. Driven by obsessive love, possession, and revenge that spans generations, the story unfolds through dark passion and cruelty. This Gothic tale challenged Victorian morality with its depictions of abuse and class conflict, ultimately becoming a cornerstone of English literature despite its initially polarized reception."
+  },
+  {
+    "id": "3296",
+    "title": "The Confessions of St. Augustine",
+    "author": "of Hippo, Saint Augustine",
+    "genre": "philosophy",
+    "born": 354,
+    "downloads": 35174,
+    "summary": "\"The Confessions of St. Augustine\" by Bishop of Hippo Saint Augustine is an autobiographical work written between AD 397 and 400. In thirteen books composed as prayers to God, Augustine recounts his turbulent journey from a sinful youth to Christian conversion. He reflects on his immoral past, his time following Manichaeism, and the influential figures who guided him toward faith. Considered the first Western autobiography, this intimate spiritual memoir explores themes of sin, redemption, and humanity's restless search for divine truth."
+  },
+  {
+    "id": "78118",
+    "title": "Barry Locke, half-back",
+    "author": "Ralph Henry Barbour",
+    "genre": "fiction",
+    "born": 1870,
+    "downloads": 33952,
+    "summary": "\"Barry Locke, half-back\" by Ralph Henry Barbour is a school sports novel written in the early 20th century. It follows Barry Locke, a new boy at Broadmoor School, as he navigates housing mishaps, shifting friendships, and the pull between football, baseball, and school cliques; key figures include his status\u2011minded friend Clyde Allen, the wry and grounded Crawford \u201cPeaches\u201d Jones, and sensitive violinist Alonzo \u201cZo\u201d Fessenden.\n\nThe opening of the book traces Barry\u2019s arrival in the Connecticut village of Wessex, where a promised dorm room falls through and he instead boards with kindly Mrs. Lyl"
+  },
+  {
+    "id": "28054",
+    "title": "The Brothers Karamazov",
+    "author": "Fyodor Dostoyevsky",
+    "genre": "fiction",
+    "born": 1821,
+    "downloads": 33928,
+    "summary": "\"The Brothers Karamazov\" by Fyodor Dostoevsky is a novel published between 1879 and 1880. Set in 19th-century Russia, this passionate philosophical work explores profound questions of God, free will, and morality. The story revolves around the volatile Karamazov family: a disreputable father and his three sons\u2014sensual Dmitri, intellectual Ivan, and idealistic Alyosha. As tensions escalate over inheritance and romantic entanglements, the novel delves into faith, doubt, and reason, with patricide at the heart of its dramatic plot."
+  },
+  {
+    "id": "205",
+    "title": "Walden, and On The Duty Of Civil Disobedience",
+    "author": "Henry David Thoreau",
+    "genre": "philosophy",
+    "born": 1817,
+    "downloads": 33667,
+    "summary": "\"Walden, and On The Duty Of Civil Disobedience\" by Henry David Thoreau is a philosophical essay and social critique written in the mid-19th century. This work reflects Thoreau's reflections on simple living in natural surroundings, drawing from his personal experiment of living alone in the woods near Walden Pond. Thoreau emphasizes themes of self-sufficiency, the critique of materialism, and the importance of individual conscience and civil disobedience in the face of unjust laws.  The opening of \"Walden\" begins with Thoreau recounting his two years of solitude in a self-built house by Walden"
+  },
+  {
+    "id": "8492",
+    "title": "The King in Yellow",
+    "author": "Robert W. (Robert William) Chambers",
+    "genre": "fantasy",
+    "born": 1865,
+    "downloads": 33392,
+    "summary": "\"The King in Yellow\" by Robert W. Chambers is a collection of short stories published in 1895. The book opens with supernatural horror tales connected by a forbidden play that drives readers to madness. A mysterious entity called the King in Yellow, an eerie Yellow Sign, and the cursed play itself haunt the first four stories, set in a future 1920s America and Paris. The collection gradually shifts tone, ending with romantic tales, but the opening horror stories have earned acclaim as classics of weird fiction."
+  },
+  {
+    "id": "2542",
+    "title": "A Doll's House : a play",
+    "author": "Henrik Ibsen",
+    "genre": "drama",
+    "born": 1828,
+    "downloads": 32656,
+    "summary": "\"A Doll's House : a play by Henrik Ibsen\" is a three-act play written in 1879. Set in a Norwegian town, it follows Nora Helmer, a married woman navigating life in a male-dominated society where opportunities for self-fulfillment are scarce. When a figure from her past threatens to expose a secret financial transgression, Nora faces a crisis that challenges everything she knows about her marriage and identity. The play sparked outraged controversy upon its premiere and remains one of the most performed works in theater history."
+  },
+  {
+    "id": "7370",
+    "title": "Second Treatise of Government",
+    "author": "John Locke",
+    "genre": "philosophy",
+    "born": 1632,
+    "downloads": 32127,
+    "summary": "\"Second Treatise of Government\" by John Locke is a political philosophy work published in 1689. Writing anonymously during England's turbulent revolution, Locke outlines a radical vision of society founded on natural rights and government by consent rather than divine authority. His ideas challenge the established order, arguing that legitimate power flows from the people, not kings claiming God-given rule. This foundational text of liberal political theory emerged from dangerous conspiracies and exile, so controversial that Locke never acknowledged authorship during his lifetime."
+  },
+  {
+    "id": "41",
+    "title": "The Legend of Sleepy Hollow",
+    "author": "Washington Irving",
+    "genre": "history",
+    "born": 1783,
+    "downloads": 31979,
+    "summary": "\"The Legend of Sleepy Hollow\" by Washington Irving is a short story written in 1820. Set in 1790 in a secluded glen near Tarrytown, it follows Ichabod Crane, a superstitious schoolmaster who competes with local rowdy Brom Bones for the affections of wealthy Katrina Van Tassel. After a harvest party filled with ghost stories about a Headless Horseman, Ichabod encounters a terrifying cloaked rider on his journey home. The next morning, he has vanished, leaving only mysterious clues behind."
+  },
+  {
+    "id": "844",
+    "title": "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+    "author": "Oscar Wilde",
+    "genre": "drama",
+    "born": 1854,
+    "downloads": 31888,
+    "summary": "\"The Importance of Being Earnest: A Trivial Comedy for Serious People\" by Oscar Wilde is a play first performed in 1895. Two young gentlemen lead double lives, each pretending to be named Ernest to escape social duties and win the hearts of their beloveds. Filled with sharp wit and clever wordplay, the farcical comedy gently mocks Victorian society through memorable characters including the formidable Lady Bracknell. The play parodies theatrical conventions while exploring themes of identity, deception, and the absurdities of proper society."
+  },
+  {
+    "id": "120",
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "genre": "adventure",
+    "born": 1850,
+    "downloads": 31688,
+    "summary": "\"Treasure Island\" by Robert Louis Stevenson is an adventure novel published in 1883. When young Jim Hawkins discovers a mysterious treasure map in a dead pirate's sea chest, he sets sail with a crew to find Captain Flint's legendary buried gold. But aboard the ship Hispaniola lurks danger: the charming one-legged cook Long John Silver leads a band of mutinous pirates with their own deadly plans. On a remote island filled with treachery and violence, Jim must navigate shifting alliances and mortal threats to survive this perilous quest for fortune."
+  },
+  {
+    "id": "45",
+    "title": "Anne of Green Gables",
+    "author": "L. M. (Lucy Maud) Montgomery",
+    "genre": "history",
+    "born": 1874,
+    "downloads": 31124,
+    "summary": "\"Anne of Green Gables\" by L. M. Montgomery is a novel published in 1908. When eleven-year-old orphan Anne Shirley arrives at Green Gables farm by mistake, the Cuthbert siblings had requested a boy to help with farmwork. Imaginative, talkative, and eager to belong, Anne must prove herself worthy of staying. The story follows her adventures in the village of Avonlea\u2014making friends, excelling at school, clashing with rival Gilbert Blythe, and transforming the lives of everyone around her."
+  },
+  {
+    "id": "2148",
+    "title": "The Works of Edgar Allan Poe \u2014 Volume 2",
+    "author": "Edgar Allan Poe",
+    "genre": "fantasy",
+    "born": 1809,
+    "downloads": 30902,
+    "summary": "\"The Works of Edgar Allan Poe \u2014 Volume 2\" by Edgar Allan Poe is a collection of literary works, including short stories and essays, written during the early to mid-19th century. This volume contains a range of tales that delve into themes of mystery, horror, and the uncanny, showcasing Poe's mastery of suspenseful and psychological storytelling. Notable pieces include \"The Purloined Letter,\" which features the brilliant detective C. Auguste Dupin as he solves a complex crime involving a stolen letter of great importance, highlighting both the ingenuity of the detective and the folly of the aut"
+  },
+  {
+    "id": "34901",
+    "title": "On Liberty",
+    "author": "John Stuart Mill",
+    "genre": "philosophy",
+    "born": 1806,
+    "downloads": 30813,
+    "summary": "\"On Liberty\" by John Stuart Mill is an essay published in 1859. Mill applies utilitarian ethics to explore the relationship between individual freedom and governmental authority. He warns against the \"tyranny of the majority\" in democracies and argues that personal liberty should only be restricted to prevent harm to others. Mill outlines three basic freedoms and champions individuality as essential to human flourishing. This influential work, shaped significantly by his collaboration with his wife Harriet Taylor Mill, remains a cornerstone of liberal political thought."
+  },
+  {
+    "id": "69087",
+    "title": "The murder of Roger Ackroyd",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 30771,
+    "summary": "\"The Murder of Roger Ackroyd\" by Agatha Christie is a detective novel published in 1926. When wealthy Roger Ackroyd is found stabbed in his study, the recently retired Hercule Poirot is called to investigate. The victim had recently learned the identity of a blackmailer from his fianc\u00e9e, a widow who poisoned her husband. As Poirot unravels a complex web of secrets among the household guests and staff, the novel's narrator, local doctor James Sheppard, chronicles the investigation that leads to one of detective fiction's most controversial and groundbreaking conclusions."
+  },
+  {
+    "id": "4363",
+    "title": "Beyond Good and Evil",
+    "author": "Friedrich Wilhelm Nietzsche",
+    "genre": "philosophy",
+    "born": 1844,
+    "downloads": 30201,
+    "summary": "\"Beyond Good and Evil\" by Friedrich Wilhelm Nietzsche is a philosophical work published in 1886. Nietzsche launches a fierce attack on traditional philosophy, accusing past thinkers of disguising moral prejudices as objective truth. He challenges fundamental concepts like good versus evil, knowledge, and free will, proposing instead his theory of \"will to power.\" The book calls for new philosophers who will move beyond conventional morality to embrace a more dangerous, perspectival understanding of existence and create new values for the future."
+  },
+  {
+    "id": "68283",
+    "title": "The call of Cthulhu",
+    "author": "H. P. (Howard Phillips) Lovecraft",
+    "genre": "fantasy",
+    "born": 1890,
+    "downloads": 29992,
+    "summary": "\"The Call of Cthulhu\" by H. P. Lovecraft is a cosmic horror short story written in 1926 and published in 1928. After inheriting his grand-uncle's mysterious notes, Francis Wayland Thurston pieces together a terrifying puzzle involving disturbing dreams, ancient cults, and a monstrous entity called Cthulhu. His investigation leads him across continents, from New Orleans rituals to a nightmare city on an uncharted island, where something immense and ancient awaits. As Thurston uncovers the truth, he realizes he may become the next target."
+  },
+  {
+    "id": "408",
+    "title": "The Souls of Black Folk",
+    "author": "W. E. B. (William Edward Burghardt) Du Bois",
+    "genre": "history",
+    "born": 1868,
+    "downloads": 29969,
+    "summary": "\"The Souls of Black Folk\" by W. E. B. Du Bois is a collection of essays published in 1903. This groundbreaking work explores the African-American experience through personal observations and social analysis. Du Bois introduces influential concepts like \"double consciousness\"\u2014the experience of viewing oneself through both one's own eyes and those of a prejudiced society\u2014and \"the veil\" that separates black and white Americans. Through essays on education, freedom, and justice, he examines the color line dividing races and argues for voting rights, quality education, and equal treatment."
+  },
+  {
+    "id": "61262",
+    "title": "Poirot Investigates",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 29928,
+    "summary": "\"Poirot Investigates\" by Agatha Christie is a short story collection first published in 1924. The eleven tales follow the eccentric Belgian detective Hercule Poirot as he unravels mysteries driven by greed, jealousy, and revenge. From stolen diamonds and suspicious deaths to international espionage, each case challenges Poirot's brilliant deductive mind. With his friend Hastings by his side, Poirot employs psychological insight and theatrical flair to expose criminals and reveal the truth behind seemingly impossible crimes."
+  },
+  {
+    "id": "58866",
+    "title": "The Murder on the Links",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 29614,
+    "summary": "\"The Murder on the Links\" by Agatha Christie is a detective novel published in 1923. Hercule Poirot and Captain Hastings travel to northern France to meet a client, only to discover he's been murdered and buried beside a golf course. Facing a hostile rival from the Paris S\u00fbret\u00e9, Poirot must untangle a web of blackmail, false identities, and a decades-old crime. As Hastings falls unexpectedly in love, the case reveals that nothing is as it seems."
+  },
+  {
+    "id": "209",
+    "title": "The Turn of the Screw",
+    "author": "Henry James",
+    "genre": "mystery",
+    "born": 1843,
+    "downloads": 29238,
+    "summary": "\"The Turn of the Screw\" by Henry James is a gothic horror novella published in 1898. A young governess arrives at a remote country estate to care for two children, only to become convinced that supernatural forces haunt the grounds. As she witnesses mysterious figures and grows increasingly alarmed by the children's behavior, the line between reality and imagination blurs. This unsettling tale has captivated readers for over a century with its deliberate ambiguity, leaving the true nature of the horror chillingly uncertain."
+  },
+  {
+    "id": "61168",
+    "title": "The Man in the Brown Suit",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 29124,
+    "summary": "\"The Man in the Brown Suit\" by Agatha Christie is a detective novel published in 1924. When Anne Beddingfeld witnesses a man's death at a London tube station, she picks up a mysterious note that launches her into a dangerous adventure. Following clues across continents to South Africa, Anne pursues the truth about murder, stolen diamonds, and a shadowy international criminal known only as \"the Colonel.\" With danger at every turn, she must uncover the real identity of the elusive man in the brown suit."
+  },
+  {
+    "id": "46",
+    "title": "A Christmas Carol in Prose",
+    "author": "Charles Dickens",
+    "genre": "children",
+    "born": 1812,
+    "downloads": 28618,
+    "summary": "\"A Christmas Carol in Prose; Being a Ghost Story of Christmas\" by Charles Dickens is a novella published in 1843. It tells the story of Ebenezer Scrooge, a greedy miser who despises Christmas. Through supernatural visits from four ghosts\u2014Jacob Marley and the spirits of Christmas Past, Present, and Future\u2014Scrooge undergoes a profound transformation. This beloved tale has become one of Dickens's most famous works, adapted countless times across virtually every medium and performance genre since its publication."
+  },
+  {
+    "id": "1998",
+    "title": "Thus Spake Zarathustra: A Book for All and None",
+    "author": "Friedrich Wilhelm Nietzsche",
+    "genre": "philosophy",
+    "born": 1844,
+    "downloads": 28518,
+    "summary": "\"Thus Spake Zarathustra: A Book for All and None\" by Friedrich Wilhelm Nietzsche is a work of philosophical fiction published between 1883 and 1885. Through the voice of the ancient prophet Zarathustra, Nietzsche delivers discourses on subjects ranging from the mundane to the metaphysical. The work introduces core Nietzschean concepts including the \u00dcbermensch, the death of God, the will to power, and eternal recurrence. Written in analogical and figurative language, it emerged from decades of accumulated insight during solitary mountain walks."
+  },
+  {
+    "id": "57669",
+    "title": "The problem of Cell 13",
+    "author": "Jacques Futrelle",
+    "genre": "mystery",
+    "born": 1875,
+    "downloads": 28419,
+    "summary": "\"The Problem of Cell 13\" by Jacques Futrelle is a short story first published in 1905. The tale features Augustus S. F. X. Van Dusen, \"The Thinking Machine,\" who claims nothing is impossible when the human mind is properly applied. To prove his theory, he accepts an extraordinary challenge: escape from a prison cell within one week. This acclaimed mystery has been adapted multiple times for television, radio, and stage, and appears in numerous collections of greatest detective stories."
+  },
+  {
+    "id": "35",
+    "title": "The Time Machine",
+    "author": "H. G. (Herbert George) Wells",
+    "genre": "science-fiction",
+    "born": 1866,
+    "downloads": 27738,
+    "summary": "\"The Time Machine\" by H. G. Wells is a science fiction novella published in 1895. A Victorian scientist known as the Time Traveller journeys to the year 802,701, where he discovers humanity has evolved into two distinct species: the childlike Eloi and the savage Morlocks. This groundbreaking work popularized the concept of time travel and coined the term \"time machine.\" Wells crafts a haunting vision of the future that explores class divisions and social inequality, taking readers on an unforgettable adventure through time's darkest possibilities."
+  },
+  {
+    "id": "2465",
+    "title": "Carmen",
+    "author": "Prosper M\u00e9rim\u00e9e",
+    "genre": "mystery",
+    "born": 1803,
+    "downloads": 27559,
+    "summary": "\"Carmen\" by Prosper M\u00e9rim\u00e9e is a novella written and first published in 1845. In the lonely hills of Andalusia, a scholar meets a notorious outlaw named Don Jos\u00e9, who tells the tale of his tragic downfall. His story revolves around Carmen, a captivating Romani woman whose fierce independence and refusal to be tamed leads to jealousy, violence, and death. This dark narrative of passion and fate later inspired Bizet's famous opera."
+  },
+  {
+    "id": "58820",
+    "title": "Whose Body? A Lord Peter Wimsey Novel",
+    "author": "Dorothy L. (Dorothy Leigh) Sayers",
+    "genre": "mystery",
+    "born": 1893,
+    "downloads": 27392,
+    "summary": "\"Whose Body? A Lord Peter Wimsey Novel\" by Dorothy L. Sayers is a mystery novel published in 1923. When an architect discovers a naked corpse wearing only pince-nez spectacles in his London bathtub, the amateur detective Lord Peter Wimsey takes on the puzzling case. The body appears connected to the mysterious disappearance of financier Sir Reuben Levy, but evidence suggests otherwise. As Wimsey investigates alongside Inspector Parker, the trail leads to a teaching hospital and a respected surgeon, where secrets darker than anyone imagined await discovery."
+  },
+  {
+    "id": "3300",
+    "title": "An Inquiry into the Nature and Causes of the Wealth of Nations",
+    "author": "Adam Smith",
+    "genre": "history",
+    "born": 1723,
+    "downloads": 27367,
+    "summary": "\"An Inquiry into the Nature and Causes of the Wealth of Nations\" by Adam Smith is a treatise published in 1776. This foundational work of classical economics examines what builds nations' wealth at the dawn of the Industrial Revolution. Smith introduces revolutionary concepts like division of labor, free markets, and the \"invisible hand\" of self-interest guiding economic activity. Challenging the mercantilist policies of his era, he argues that supply and demand should determine commerce rather than government regulation, establishing theoretical foundations that would shape economic thought f"
+  },
+  {
+    "id": "1497",
+    "title": "The Republic",
+    "author": "Plato",
+    "genre": "philosophy",
+    "born": -428,
+    "downloads": 26842,
+    "summary": "\"The Republic\" by Plato is a Socratic dialogue written around 375 BC. Through conversations between Socrates and various Athenians, the work explores the meaning of justice and whether the just person is happier than the unjust. Socrates examines existing forms of government and proposes an ideal city-state ruled by philosopher-kings. The dialogue ranges across profound questions: the nature of the soul, the role of poetry, love, aging, and the purpose of political power itself."
+  },
+  {
+    "id": "59892",
+    "title": "Changeling, and Other Stories",
+    "author": "Donn Byrne",
+    "genre": "mystery",
+    "born": 1889,
+    "downloads": 26601,
+    "summary": "\"Changeling and Other Stories\" by Donn Byrne is a collection of short stories written in the early 20th century. The title story, \"Changeling,\" introduces readers to Anna Janssen, a chorus girl on trial for the murder of her former lover, Alastair de Vries, as the courtroom drama unfolds with a backdrop of public scrutiny and personal transformation. The collection blends themes of crime, justice, and human relationships, and it appears to delve into deeper issues of identity and redemption.  The opening of \"Changeling\" establishes a tense courtroom atmosphere where the prosecution builds its "
+  },
+  {
+    "id": "63469",
+    "title": "Washington Confidential",
+    "author": "Jack Lait",
+    "genre": "mystery",
+    "born": 1882,
+    "downloads": 26580,
+    "summary": "\"Washington Confidential\" by Jack Lait and Lee Mortimer is a revealing and controversial expos\u00e9 written in the early 1950s. This book offers a gritty look at the underbelly of Washington, D.C., exploring issues of corruption, vice, and the peculiarities of life in the nation\u2019s capital. Through their journalistic lens, the authors promise an unfiltered narrative that challenges the sanitized image of Washington as the seat of political power.  The opening of \"Washington Confidential\" sets the stage for this exploration by framing the city as a paradox. Lait and Mortimer share their intent to di"
+  },
+  {
+    "id": "20203",
+    "title": "Autobiography of Benjamin Franklin",
+    "author": "Benjamin Franklin",
+    "genre": "history",
+    "born": 1706,
+    "downloads": 26238,
+    "summary": "\"Autobiography of Benjamin Franklin\" by Benjamin Franklin is an unfinished memoir written between 1771 and 1790. Franklin recounts his journey from a young apprentice fleeing Boston to becoming a successful printer and civic leader in Philadelphia. The work famously details his \"Project of arriving at moral Perfection\" through thirteen virtues, revealing his struggles and philosophies. Written across four parts over nearly two decades, this influential autobiography ends when Franklin was 52, leaving three decades of his remarkable life unrecorded."
+  },
+  {
+    "id": "36034",
+    "title": "White nights, and other stories",
+    "author": "Fyodor Dostoyevsky",
+    "genre": "fiction",
+    "born": 1821,
+    "downloads": 26093,
+    "summary": "\"White Nights and Other Stories\" by Fyodor Dostoyevsky is a collection of short stories written in the mid-19th century. The title story, \"White Nights,\" revolves around an unnamed narrator who leads a solitary life in St. Petersburg and unexpectedly finds connection with a mysterious young woman named Nastenka. The collection explores themes of loneliness, longing, and the complexities of human relationships through the lens of Dostoyevsky's profound psychological insight.  At the start of \"White Nights,\" the narrator describes his feelings of desolation as he wanders through St. Petersburg, "
+  },
+  {
+    "id": "1695",
+    "title": "The Man Who Was Thursday: A Nightmare",
+    "author": "G. K. (Gilbert Keith) Chesterton",
+    "genre": "fantasy",
+    "born": 1874,
+    "downloads": 26053,
+    "summary": "\"The Man Who Was Thursday: A Nightmare\" by G. K. Chesterton is a philosophical novel with elements of adventure and satire, written in the late 19th century. The story revolves around the enigmatic character Gabriel Syme, a police detective who infiltrates a group of anarchists in London to uncover their plans and identities. As the narrative unfolds, it explores complex themes of order, chaos, and the nature of evil, often through witty dialogue and absurd situations that challenge conventional thinking.  At the start of the novel, readers are introduced to the suburb of Saffron Park, with it"
+  },
+  {
+    "id": "78102",
+    "title": "The wheel of earth",
+    "author": "Helga Sandburg",
+    "genre": "fiction",
+    "born": 1918,
+    "downloads": 25951,
+    "summary": "\"The wheel of earth\" by Helga Sandburg is a novel written in the mid-20th century. Set on a hardscrabble Kentucky farm, it follows sixteen-year-old Ellen Gaddy as she comes of age amid the cycles of work, nature, faith, and desire, caught between a stern father, a withdrawn mother, a favored younger sister, and the disruptive pull of a charming outsider, Christian Ay. Lyrical, sensuous descriptions of land and animals frame a story about longing, constraint, and the costs of awakening.\n\nThe opening of the novel immerses us in Ellen\u2019s daily farm life: gathering June apples, tending a beloved go"
+  },
+  {
+    "id": "78084",
+    "title": "The mysterious Mr. Quin",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 25718,
+    "summary": "The Mysterious Mr Quin is a short story collection by British writer Agatha Christie, first published in the UK by William Collins & Sons on 14 April 1930 and in the US by Dodd, Mead and Company later in the same year. The UK edition retailed at seven shillings and sixpence (7/6) and the US edition at $2.00.\nEach chapter or story involves a separate mystery that is solved through the interaction between the characters of Mr Satterthwaite, an elderly socialite, and the eponymous Mr Quin who appears almost magically at the most opportune moments and disappears just as mysteriously.\nIn her forewo"
+  },
+  {
+    "id": "16",
+    "title": "Peter Pan: [Peter and Wendy]",
+    "author": "J. M. (James Matthew) Barrie",
+    "genre": "fantasy",
+    "born": 1860,
+    "downloads": 25701,
+    "summary": "\"Peter Pan: [Peter and Wendy]\" by J. M. Barrie is a work that began as a play in 1904 and became a novel in 1911. It tells the story of Peter Pan, a mischievous boy who can fly and never grows up. He whisks Wendy Darling and her brothers away to Neverland, a magical island inhabited by mermaids, fairies, and pirates. There, they encounter the Lost Boys and face off against the villainous Captain Hook, all while navigating adventures that blur the line between childhood wonder and danger."
+  },
+  {
+    "id": "33283",
+    "title": "Calculus Made Easy",
+    "author": "Silvanus P. (Silvanus Phillips) Thompson",
+    "genre": "nonfiction",
+    "born": 1851,
+    "downloads": 25575,
+    "summary": "\"Calculus Made Easy\" by Silvanus P. Thompson is a book on infinitesimal calculus originally published in 1910. Rather than relying on the traditional epsilon-delta definition of limits, Thompson takes a revolutionary approach by using direct approximation methods in the spirit of Leibniz. The book aims to demystify what are often considered terrifying mathematical concepts, making differential and integral calculus accessible through simplified explanations. Its enduring popularity is evidenced by multiple editions and numerous reprints spanning over half a century."
+  },
+  {
+    "id": "2852",
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "genre": "mystery",
+    "born": 1859,
+    "downloads": 25500,
+    "summary": "\"The Hound of the Baskervilles\" by Arthur Conan Doyle is a crime novel serialized from 1901 to 1902. Sherlock Holmes and Watson investigate a centuries-old legend of a demonic hound haunting the Baskerville family on the desolate moors of Dartmoor. When Sir Charles Baskerville dies under mysterious circumstances, his heir Sir Henry arrives from Canada to claim his inheritance\u2014only to face strange threats and supernatural dangers. Holmes must determine whether the curse is real or if a cunning murderer lurks behind the legend."
+  },
+  {
+    "id": "78016",
+    "title": "Herman Melville",
+    "author": "Lewis Mumford",
+    "genre": "nonfiction",
+    "born": 1895,
+    "downloads": 25410,
+    "summary": "Herman Melville is a biography of the American author Herman Melville by Lewis Mumford, first published in 1929. Mumford, who felt a close affinity with Melville, gives both an account of the author's life and an interpretation of his works in the book, devoting particular attention to Moby-Dick and the later works published thereafter. The book played a role in the Melville revival of the 1920s, helping to affirm the author's reputation and to indicate connections between his work and later literature. The book was later republished under the title Herman Melville: A Study of His Life and Vis"
+  },
+  {
+    "id": "204",
+    "title": "The innocence of Father Brown",
+    "author": "G. K. (Gilbert Keith) Chesterton",
+    "genre": "mystery",
+    "born": 1874,
+    "downloads": 25386,
+    "summary": "\"The Innocence of Father Brown\" by G. K. Chesterton is a collection of detective stories written in the early 20th century. The book features Father Brown, a humble English priest with a remarkable talent for solving mysteries, as he navigates a series of crime-filled situations that often reveal deeper moral lessons and human complexities.  At the start of the first story, \"The Blue Cross,\" we are introduced to Father Brown through the perspective of a formidable French detective, Aristide Valentin, who is on the hunt for the notorious criminal Flambeau. As Valentin boards a train to London, "
+  },
+  {
+    "id": "78009",
+    "title": "A guide to the history of physical education",
+    "author": "Fred Eugene Leonard",
+    "genre": "history",
+    "born": 1866,
+    "downloads": 25383,
+    "summary": "\"A guide to the history of physical education\" by Fred Eugene Leonard is a scholarly historical survey written in the early 20th century. It traces how organized physical training developed from antiquity through European national systems to American movements, profiling key figures, institutions, practices, and ideas. Aimed at teachers and students, it synthesizes international scholarship and offers direction to authoritative sources.\n\nThe opening of the volume frames its purpose and scope through a dedication to Edward Mussey Hartwell, the author\u2019s preface recounting three decades of resear"
+  },
+  {
+    "id": "78017",
+    "title": "The Swiss family Robinson",
+    "author": "Johann David Wyss",
+    "genre": "fiction",
+    "born": 1743,
+    "downloads": 25237,
+    "summary": "The Swiss Family Robinson (German: Der Schweizerische Robinson, \"The Swiss Robinson\") is a novel by the Swiss author Johann David Wyss, first published in 1812, about a Swiss family of immigrants whose ship en route to Port Jackson, Australia goes off course and is shipwrecked in the East Indies.  The ship's crew is lost, but the family and several domestic animals survive.  They make their way to shore, where they build a settlement, undergoing several adventures before being rescued; some refuse rescue and remain on the island.\nThe book is the most successful of a large number of \"Robinsonad"
+  },
+  {
+    "id": "78065",
+    "title": "The anatomy of revolution",
+    "author": "Crane Brinton",
+    "genre": "nonfiction",
+    "born": 1898,
+    "downloads": 25201,
+    "summary": "The Anatomy of Revolution is a 1938 book by Crane Brinton outlining the \"uniformities\" of four major political revolutions: the English Revolution of the 1640s, the American, the French, and the Russian revolutions. Brinton notes how the revolutions followed a life-cycle from the Old Order to a moderate regime to a radical regime, to Thermidorian reaction. \nThe book has been called \"classic, \"famous\", and a \"watershed in the study of revolution\" and has been influential enough to have inspired advice given to US President Jimmy Carter by his National Security Advisor Zbigniew Brzezinski during"
+  },
+  {
+    "id": "78122",
+    "title": "The history of the Norman conquest of England, its causes and its results, Volume 3 (of 6)",
+    "author": "Edward A. (Edward Augustus) Freeman",
+    "genre": "history",
+    "born": 1823,
+    "downloads": 25028,
+    "summary": "The History of the Norman Conquest of England: Its Causes and Its Results is a six-volume study of the Conquest by Edward A. Freeman, published between 1867 and 1879.  Recognised by critics as a major work of scholarship on its first publication, it has since proved unpopular with readers, many of whom were put off by its enormous length and copious detail.  Academics have often criticized it for its heavily Whig treatment of the subject, and its glorification of Anglo-Saxon political and social institutions at the expense of their feudal successors, but its influence has nevertheless been pro"
+  },
+  {
+    "id": "78105",
+    "title": "Tales grotesque and curious",
+    "author": "Ry\u016bnosuke Akutagawa",
+    "genre": "fiction",
+    "born": 1892,
+    "downloads": 25025,
+    "summary": "Tales grotesque and curious by Ry\u016bnosuke Akutagawa is a collection of short stories written in the early 20th century. The volume gathers darkly comic fables, historical reimaginings, and moral parables that probe vanity, faith, survival, and hypocrisy, often ending in ironic reversals. Its cast ranges from monks, professors, and servants to thieves and devils, moving between medieval Kyoto, early modern Japan, and China with a refined yet unsettling tone.\n\nThe opening of the collection begins with a translator\u2019s introduction that sketches Akutagawa\u2019s life in Tokyo, his meticulous craft, major"
+  },
+  {
+    "id": "78025",
+    "title": "Main currents in American thought",
+    "author": "Vernon Louis Parrington",
+    "genre": "philosophy",
+    "born": 1871,
+    "downloads": 25000,
+    "summary": "\"Main currents in American thought\" by Vernon Louis Parrington is a critical history of American literature and ideas written in the early 20th century. The study interprets American writing through the lenses of political, economic, and social change, tracing how European doctrines took root and reshaped themselves in the New World. It centers on the long contest between liberal-democratic impulses and conservative-theocratic or capitalistic systems, with Volume One probing the clash of Puritan theocracy and emerging Yankee individualism in colonial New England.\n\nThe opening of the work lays "
+  },
+  {
+    "id": "863",
+    "title": "The Mysterious Affair at Styles",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 24963,
+    "summary": "\"The Mysterious Affair at Styles\" by Agatha Christie is a detective novel written in the early 20th century. The story centers around the mysterious death of an elderly matriarch, Mrs. Inglethorp, at Styles Court, her estate in Essex, and the subsequent investigation into the incident. The main character is Captain Arthur Hastings, who narrates the tale and has a close association with the famed Belgian detective Hercule Poirot, who takes on the role of sleuthing to uncover the truth surrounding Mrs. Inglethorp's demise.  The beginning of the novel introduces Captain Hastings, who has returned"
+  },
+  {
+    "id": "78022",
+    "title": "Pr\u00e6raphaelite diaries and letters",
+    "author": "Dante Gabriel Rossetti",
+    "genre": "nonfiction",
+    "born": 1828,
+    "downloads": 24920,
+    "summary": "\"Pr\u00e6raphaelite diaries and letters\" by Brown, Rossetti, and Rossetti is a collection of diaries and correspondence written in the late 19th century. It gathers primary documents\u2014letters, journals, and working notes\u2014from leading figures of the Pre-Raphaelite circle, illuminating their methods, friendships, travels, and the inner mechanics of the movement. Editorial headnotes provide context while preserving the immediacy of the original voices.\n\nThe opening of the collection sets out the editor\u2019s aim and the book\u2019s three parts: early correspondence (mostly from a young poet-painter), letters an"
+  },
+  {
+    "id": "78013",
+    "title": "Arrian on coursing",
+    "author": "Arrian",
+    "genre": "nonfiction",
+    "born": 85,
+    "downloads": 24899,
+    "summary": "Arrian on coursing by Arrian is a translated treatise with annotations written in the early 19th century. It presents an English rendering of the ancient Cynegeticus on greyhound hare-coursing, pairing practical instruction on breeding, training, slipping, and kennel management with classical scholarship and an appendix on the hunting dogs of antiquity. Addressed to dedicated coursers rather than general readers, it also argues for the legitimacy and measured enjoyment of the sport.\n\nThe opening of the volume dedicates the work to \u201camateurs of the leash,\u201d then uses a long preface to set its ai"
+  },
+  {
+    "id": "78124",
+    "title": "1066 and all that",
+    "author": "Walter Carruthers Sellar",
+    "genre": "history",
+    "born": 1898,
+    "downloads": 24874,
+    "summary": "1066 and All That: A Memorable History of England, Comprising All the Parts You Can Remember, Including 103 Good Things, 5 Bad Kings and 2 Genuine Dates is a tongue-in-cheek reworking of the history of England. Written by W. C. Sellar and R. J. Yeatman and illustrated by John Reynolds, it first appeared serially in Punch magazine, and was published in book form by Methuen & Co. Ltd. in 1930.\n\n (This summary is from Wikipedia.)"
+  },
+  {
+    "id": "78120",
+    "title": "The marvellous land of Snergs",
+    "author": "E. A. (Edward Augustine) Wyke-Smith",
+    "genre": "fantasy",
+    "born": 1871,
+    "downloads": 24859,
+    "summary": "The Marvellous Land of Snergs is a children's fantasy, written by Edward Wyke-Smith and illustrated by the Punch cartoonist George Morrow. It was originally published in Britain by Ernest Benn in September 1927, and later published in the U.S. in 1928 by Harper & Brothers. It is notable as an inspiration source for J. R. R. Tolkien's The Hobbit. (This summary is from Wikipedia.)"
+  },
+  {
+    "id": "78047",
+    "title": "The dogaressas of Venice (the wives of the doges)",
+    "author": "Edgcumbe Staley",
+    "genre": "nonfiction",
+    "born": 1845,
+    "downloads": 24851,
+    "summary": "\"The dogaressas of Venice (the wives of the doges)\" by Edgcumbe Staley is a historical account written in the early 20th century. It explores the roles, influence, ceremonies, and legends of Venice\u2019s first ladies within the broader story of the Republic\u2019s politics, religion, crafts, fashions, and pageantry.\n\nThe opening of the book sets out the author\u2019s aim to tell, in English, the untold story of the Dogaressas, citing scholarly sources and noting how women shaped Venetian society and patronized its crafts. An introduction evokes Venice as \u201cCity of Venus,\u201d \u201cCity of Saints,\u201d and \u201cCity of Fair "
+  },
+  {
+    "id": "78029",
+    "title": "The dangerous game",
+    "author": "William Le Queux",
+    "genre": "mystery",
+    "born": 1864,
+    "downloads": 24835,
+    "summary": "The dangerous game by William Le Queux is a novel written in the early 20th century. It\u2019s a cosmopolitan espionage thriller following Seton Darville, a bestselling novelist who secretly directs a powerful British intelligence network, as he shadows the elusive Joan and George Caborn. Deception, coded messages, and political undercurrents propel a chase from Corfu to Trieste, Paris, and London.\n\nThe opening of the novel introduces Darville at a sunlit Corfu hotel, befriending Joan Caborn while suspecting her and her Anglo-Greek husband of hidden designs. After George departs abruptly, Darville "
+  },
+  {
+    "id": "78011",
+    "title": "Three sevens: A detective story",
+    "author": "Perley Poore Sheehan",
+    "genre": "mystery",
+    "born": 1875,
+    "downloads": 24815,
+    "summary": "\"Three Sevens\" by Perley Poore Sheehan is a detective novel written in the early 20th century. It follows Daniel Craig, a wrongly convicted inmate who stages a calculated prison takeover to correct injustices and then pledges to recapture the worst criminals set loose, while forging a fraught alliance with reformer Joan Gracie. Mixing prison-break tension with manhunt and moral inquiry, it sets up a high-stakes redemption quest on both sides of the law.\n\nThe opening of the novel plunges into San Pedro Prison, where Craig, isolated in \u201csolitary,\u201d receives a cat wearing a collar of hidden saws\u2014C"
+  },
+  {
+    "id": "78039",
+    "title": "Boston: a novel",
+    "author": "Upton Sinclair",
+    "genre": "fiction",
+    "born": 1878,
+    "downloads": 24810,
+    "summary": "Boston is a novel by Upton Sinclair. It is a \"documentary novel\" that combines the facts of the case with journalistic depictions of actual participants and fictional characters and events. Sinclair mixed his fictional characters into the prosecution and execution of Sacco and Vanzetti.\n\n (This summary is from Wikipedia.)"
+  },
+  {
+    "id": "78053",
+    "title": "Field Artillery Training. 1914",
+    "author": "Great Britain. War Office",
+    "genre": "nonfiction",
+    "born": null,
+    "downloads": 24808,
+    "summary": "\"Field Artillery Training. 1914\" by Great Britain. War Office is a military training manual written in the early 20th century. It codifies the principles, drills, and tactics for training and employing horse, field, mountain, and heavy artillery in peace and war, ensuring uniform methods across the British Army. The manual covers everything from recruit instruction and dismounted drill to gunnery, fire control, logistics, and cooperation with other arms, including aircraft.\n\nThe opening of the manual establishes its official authority, scope, and intent: commanders are to adhere strictly to th"
+  },
+  {
+    "id": "78020",
+    "title": "The cruise of the Nona",
+    "author": "Hilaire Belloc",
+    "genre": "nonfiction",
+    "born": 1870,
+    "downloads": 24750,
+    "summary": "\"The cruise of the Nona\" by Hilaire Belloc is a travel memoir and reflective essay collection written in the early 20th century. Framed by a small-boat voyage around the Welsh and English coasts, it uses day-to-day seamanship and landfalls as springboards for meditations on history, language, politics, faith, and manners. The narrator-skipper and his beloved cutter Nona, with a minimal crew, shape an intimate, digressive, and wryly opinionated journey that blends sea adventure with literary rumination.\n\nThe opening of this work moves from a playful, wandering dedication into the decision to ca"
+  },
+  {
+    "id": "78077",
+    "title": "Cartels: challenge to a free world",
+    "author": "Wendell Berge",
+    "genre": "nonfiction",
+    "born": 1903,
+    "downloads": 24745,
+    "summary": "\"Cartels\" by Wendell Berge is a legal-economic treatise written in the mid-20th century. It argues that international industrial cartels operate as \u201cprivate governments\u201d that suppress competition, slow technological progress, inflate prices, and even endanger democratic institutions and national security. Drawing on antitrust cases and congressional records, it contends that cartel power\u2014often organized around patent controls and market-sharing pacts, notably with German combines\u2014has warped foreign trade and public policy. The work promises detailed case studies across key sectors to advocate "
+  },
+  {
+    "id": "78044",
+    "title": "Claribel: or, Rest at last",
+    "author": "Lucy Ellen Guernsey",
+    "genre": "fiction",
+    "born": 1826,
+    "downloads": 24739,
+    "summary": "\"Claribel\" by Lucy Ellen Guernsey is a novel written in the late 19th century. It centers on Claribel Woodworth, a physically disabled and embittered heiress sent to a girls\u2019 boarding school, where kindness, Christian teaching, and everyday acts of service challenge her suspicion and self-absorption. Early friendships\u2014especially with the warm but scatterbrained Fanny Morey\u2014and tensions with a vain cousin, Priscilla, test whether Claribel can grow in grace and usefulness.\n\nThe opening of this novel introduces a new arrival at the Hausen school: Claribel, in deep mourning and walking with a crut"
+  },
+  {
+    "id": "78090",
+    "title": "Blackwood's Edinburgh magazine, volume 456, no. 10, October 1853",
+    "author": "Various",
+    "genre": "nonfiction",
+    "born": null,
+    "downloads": 24724,
+    "summary": "\"Blackwood's Edinburgh magazine, volume 456, no. 10, October 1853\" by Various is a literary periodical written in the mid-19th century. This issue gathers criticism, serialized fiction, travel writing, and cultural commentary, featuring pieces on Shakespeare, a Spanish travel sketch, a lecture on Swift, and an installment of Lady Lee\u2019s Widowhood. Its lead article offers an extensive critical examination of Uncle Tom\u2019s Cabin, framing the transatlantic debate over slavery, literature, and Christian ethics.\n\nThe opening of the magazine presents a long, vivid review of Uncle Tom\u2019s Cabin that imagi"
+  },
+  {
+    "id": "78092",
+    "title": "Records of Captain Clapperton's last expedition to Africa, Vol. 2 (of 2)",
+    "author": "Richard Lander",
+    "genre": "nonfiction",
+    "born": 1804,
+    "downloads": 24674,
+    "summary": "\"Records of Captain Clapperton's last expedition to Africa, Vol. 2 (of 2)\" by Lander is a travel narrative and historical account written in the early 19th century. It follows British explorer Hugh Clapperton through the eyes of his attendant Richard Lander, interweaving ethnographic sketches, natural history notes, and reports of regional wars with a stark, first-person chronicle of Clapperton\u2019s decline, death, and Lander\u2019s struggle to get home.\n\nThe opening of the volume sets out the contents, then launches into Lander\u2019s sweeping survey of central West Africa: quick character portraits, stor"
+  },
+  {
+    "id": "78087",
+    "title": "The black pearl",
+    "author": "Marie Lion",
+    "genre": "fiction",
+    "born": 1855,
+    "downloads": 24659,
+    "summary": "\"The black pearl\" by Marie Lion is a novel written in the early 20th century. It follows Jeanne, a Parisienne orphan transplanted to a South Australian sheep station, whose inherited black pearl ties her to a legendary Indian ancestress and sets off a story of colonial life, romance, and spiritual searching. Drawn between her devoted cousin, the Anglican missioner Hector, and the unsettling allure of Allan Russell, she confronts questions of love, conscience, and destiny against the vivid backdrop of the Australian bush.\n\nThe opening of the novel presents Jeanne\u2019s arrival at Gwylata, her brisk"
+  },
+  {
+    "id": "42",
+    "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+    "author": "Robert Louis Stevenson",
+    "genre": "science-fiction",
+    "born": 1850,
+    "downloads": 24650,
+    "summary": "\"The Strange Case of Dr. Jekyll and Mr. Hyde\" by Robert Louis Stevenson is a Gothic horror novella published in 1886. When London lawyer Gabriel John Utterson investigates strange occurrences involving his old friend Dr. Henry Jekyll and a murderous criminal named Edward Hyde, he uncovers a disturbing mystery. This defining work of Gothic horror explores the duality of human nature, examining how good and evil can intertwine within a single person. The story's impact endures today, with \"Jekyll and Hyde\" becoming synonymous with those who possess hidden, shocking darkness."
+  },
+  {
+    "id": "78078",
+    "title": "The adventures of an ensign",
+    "author": "Valentine Williams",
+    "genre": "nonfiction",
+    "born": 1883,
+    "downloads": 24633,
+    "summary": "The adventures of an ensign by Valentine Williams is a novel written in the early 20th century. It follows a young Guards subaltern\u2014referred to as \u201cour Ensign\u201d\u2014through his first experiences of World War I, from departure at Waterloo Station and the Channel crossing to training at the Guards\u2019 Base, service in the Ypres Salient, and movement toward the Somme, blending camaraderie, routine duty, and the stark reality of trench warfare.\n\nThe opening of this novel traces the Ensign\u2019s journey from London to France in the summer of the Somme offensive, his wait at the Guards\u2019 Base with vast parade-gr"
+  },
+  {
+    "id": "78046",
+    "title": "Joan and Co.",
+    "author": "Frederick Orin Bartlett",
+    "genre": "children",
+    "born": 1876,
+    "downloads": 24630,
+    "summary": "\"Joan and Co.\" by Frederick Orin Bartlett is a novel written in the early 20th century. It centers on Joan Fairburne, a wealthy young debutante restless with society\u2019s rituals, Dicky Burnett, an amiable heir just awakening to real feeling, and Mark Devons, a hungry inventor, whose lives intersect after a snowstorm accident. The story explores class, purpose, and the tension between comfort and conviction as romance, ambition, and business loyalties collide.\n\nThe opening of the novel introduces Dicky\u2019s growing seriousness about Joan amid New York society and his affectionate but candid bond wit"
+  },
+  {
+    "id": "78107",
+    "title": "Body-build and its inheritance",
+    "author": "Charles Benedict Davenport",
+    "genre": "nonfiction",
+    "born": 1866,
+    "downloads": 24615,
+    "summary": "\"Body-build and its inheritance\" by Charles Benedict Davenport is a scientific publication written in the early 20th century. It investigates how human body-build\u2014especially the contrast between slender and fleshy types\u2014varies through growth and across populations, and to what extent these differences arise from heredity rather than environment. Drawing on large family records, statistical analyses, and standardized measurements, it develops indices of build and examines patterns across sex, race, geography, and age. The work is a data-rich treatise for readers interested in anthropometry, gro"
+  },
+  {
+    "id": "27827",
+    "title": "The Kama Sutra of Vatsyayana",
+    "author": "Vatsyayana",
+    "genre": "philosophy",
+    "born": null,
+    "downloads": 24613,
+    "summary": "\"The Kama Sutra of Vatsyayana\" by Vatsyayana is an ancient Sanskrit text composed between the 3rd and 5th century CE. Rather than simply a manual on sexual positions, this Hindu work explores the art of living well, encompassing courtship, emotional fulfillment, maintaining relationships, and the philosophy of desire. Part of the broader Hindu concept of life's proper goals, it addresses when desire sustains happiness and how pleasure fits within a meaningful existence. The text combines terse aphoristic verses with prose, offering guidance on love's nature and the pursuit of satisfaction."
+  },
+  {
+    "id": "78028",
+    "title": "The loot of the Lazy A",
+    "author": "W. C. (Wilbur C.) Tuttle",
+    "genre": "fiction",
+    "born": 1883,
+    "downloads": 24606,
+    "summary": "The loot of the Lazy A by W. C. Tuttle is a Western novel written in the early 20th century. It centers on Cultus Collins, a laconic range sleuth, who\u2019s drawn into a tangle of rustling rumors, a bitter ranch feud, and a dubious inheritance at the Lazy A. A destitute young woman swept into an assumed identity becomes the wild card in a power play that pits tough cowhands, a slick lawyer, and the rival Star X outfit against each other. Expect fast talk, faster gunplay, and a mystery threaded through cattle-country humor.\n\nThe opening of the novel begins on a rain-soaked San Francisco night, wher"
+  },
+  {
+    "id": "78040",
+    "title": "Kate Mulhall: A romance of the Oregon Trail",
+    "author": "Ezra Meeker",
+    "genre": "fiction",
+    "born": 1830,
+    "downloads": 24597,
+    "summary": "\"Kate Mulhall\" by Ezra Meeker is a historical romance novel written in the early 20th century. The story follows a strong-willed Missouri farm girl who joins her family\u2019s overland migration to the Oregon Country, mixing frontier hardships with questions of conscience. As Kate proves her mettle on the trail, she balances affection for steadfast Ben Hardy and a complicated attraction to Isaac Pelton, a gentleman slaveholder whose convictions collide with hers.\n\nThe opening of the novel frames Meeker\u2019s authority as a nonagenarian pioneer and trail-marker, then launches into Kate\u2019s frontier childh"
+  },
+  {
+    "id": "78075",
+    "title": "The eclipse of Russia",
+    "author": "Emile Joseph Dillon",
+    "genre": "nonfiction",
+    "born": 1855,
+    "downloads": 24586,
+    "summary": "\"The eclipse of Russia\" by Emile Joseph Dillon is a historical and political analysis written in the early 20th century. The work examines the Tsardom\u2019s predatory structure, the complexities of Russia\u2019s national character, and the policy errors of Russian leaders and the Entente that paved the way to the 1917 revolution and imperial collapse. Drawing on firsthand experience and figures like Count Witte, it critiques the bureaucracy, liberal parties, and intelligentsia while tracing how ethnic diversity and flawed institutions undermined national cohesion.\n\nThe opening of this study portrays Ru"
+  },
+  {
+    "id": "78005",
+    "title": "The Green Dolphin",
+    "author": "Sara Ware Bassett",
+    "genre": "fiction",
+    "born": 1872,
+    "downloads": 24555,
+    "summary": "The Green Dolphin by Sara Ware Bassett is a novel written in the early 20th century. Set on Cape Cod, it follows shy, orderly bachelor Asaph Holmes, whose marriage to the lively Althea Morton disrupts his comfortable routines and tests his bond with his guileless friend Lemuel Gill, all while a seaside tea-room called the Green Dolphin becomes their new venture. Blending humor and heart, it paints a small-town portrait of friendship, marriage, and community chatter.\n\nThe opening of the novel introduces Asaph\u2019s eccentric, paper\u2011strewn bachelor life (rescued at intervals by stern housecleaner Ha"
+  },
+  {
+    "id": "78117",
+    "title": "Democracy\u2014false or true?: A prologue and a dream",
+    "author": "W. B. (William Blake), Sir Richmond",
+    "genre": "nonfiction",
+    "born": 1842,
+    "downloads": 24551,
+    "summary": "\"Democracy\u2014false or true?\" by Sir W. B. Richmond is a political and philosophical treatise written in the early 20th century. It probes whether modern democracy can be genuine when severed from spiritual principle, honest workmanship, and a living rural culture. Blending myth, biblical parable, history, and post-war reflection, it argues against materialism and coercive industrial unionism while urging a humane, educated, duty-based commonwealth rooted in agriculture and craft.\n\nThe opening of the treatise finds the author \u201cplaying the prophet\u201d as he affirms free will, the endurance of the sou"
+  },
+  {
+    "id": "78126",
+    "title": "The weird of the wanderer",
+    "author": "Frederick Rolfe",
+    "genre": "fantasy",
+    "born": 1860,
+    "downloads": 24530,
+    "summary": "The weird of the wanderer by Frederick Rolfe and C. H. C. Pirie-Gordon is a novel written in the early 20th century. Framed as \u201cpapyrus records\u201d discovered in a rock-tomb, it blends occult fantasy with classical and archaeological intrigue, following Nicholas Crabbe\u2014presented as the reincarnation of Odysseus\u2014whose magical rites propel him back into antiquity to live as King Balthazar. Expect a heady mix of time-slip, reincarnation, and esoteric ritual, all mediated by scholarly notes and letters that heighten the tale\u2019s found-manuscript verisimilitude.\n\nThe opening of The weird of the wanderer"
+  },
+  {
+    "id": "78083",
+    "title": "Fawn in the wood",
+    "author": "Unknown",
+    "genre": "nonfiction",
+    "born": null,
+    "downloads": 24519,
+    "summary": "Fawn in the wood by Unknown is an illustrated children\u2019s fairy tale written in the late 19th century. It follows a princess cursed to become a white fawn if she sees daylight before turning fifteen, and traces how love, loyalty, and fairy intervention strive to undo the enchantment.\n\nA childless queen gains a daughter, Desired, thanks to fairies, but an offended crab-fairy warns that daylight before fifteen will doom the girl. Kept in a windowless palace, Desired and Prince Warrior fall in love by portraits. As she travels in a sealed coach to him, a jealous lady-in-waiting, Long-Nails, slashe"
+  },
+  {
+    "id": "78111",
+    "title": "How they loved him, Vol. 2 (of 3): A novel",
+    "author": "Florence Marryat",
+    "genre": "fiction",
+    "born": 1833,
+    "downloads": 24519,
+    "summary": "\"How they loved him, Vol. 2 (of 3) by Florence Marryat is a novel written in the late 19th century. It is a romantic and social drama about a young woman\u2019s first love colliding with duty, vanity, and public reputation. The story centers on Fenella Barrington\u2019s devoted love for the charming but weak Geoffrey Doyne, the calculating pressure of Jessie Robertson\u2019s family, and the self-serving ambitions of Fenella\u2019s mother.\n\nThe opening of the book follows Fenella at Ines-cedwyn, where she idolizes Geoffrey and meets him secretly on the sands until he is called to London. There, pushed by his lawye"
+  },
+  {
+    "id": "78103",
+    "title": "The trouble at Pinelands: A detective story",
+    "author": "Ernest M. Poate",
+    "genre": "mystery",
+    "born": 1884,
+    "downloads": 24507,
+    "summary": "The Trouble at Pinelands by Ernest M. Poate is a detective novel written in the early 20th century. Set in a small North Carolina town, it follows elderly bachelor George Uhlman as he keeps watch over Dorothy McGregor, her exacting invalid aunt Mary, and their sleepy nurse in a gloomy, possibly haunted house. Rumors of a mischievous \u201cpoltergeist,\u201d simmering feuds, and town rivalries quickly give way to a sudden death that throws suspicion on Dorothy\u2019s fianc\u00e9, young Dr. Lewis Parker. The mystery promises a blend of ghostly mischief, family tensions, and a hard-nosed investigation.\n\nThe opening "
+  },
+  {
+    "id": "78106",
+    "title": "Things near & far",
+    "author": "Arthur Machen",
+    "genre": "fantasy",
+    "born": 1863,
+    "downloads": 24505,
+    "summary": "Things near & far by Arthur Machen is a memoir written in the early 20th century. It blends luminous recollections of his Welsh childhood and family with frank accounts of his literary apprenticeship in London, digressions on occult literature and aesthetics, and wry reflections on poverty, pleasure, and the making of art. Expect a meandering, eloquent life-portrait in which place, reading, and wonder matter as much as plot.\n\nThe opening of the memoir sets a dream-bright vision of Caerleon-on-Usk, then imagines two aunts walking the white road to meet the young \u201cJohn\u201d returning from Oxford, on"
+  },
+  {
+    "id": "78032",
+    "title": "Twelve years in the army: or, The incidents of a soldier's life",
+    "author": "John G. Gollan",
+    "genre": "nonfiction",
+    "born": null,
+    "downloads": 24501,
+    "summary": "\"Twelve years in the army\" by John G. Gollan is a military memoir written in the mid-19th century. It recounts a Scottish Highlander\u2019s service with the 79th Cameron Highlanders across the Crimean War and the Indian Rebellion, blending frontline action, camp hardships, and plainspoken reflections. The focus is on battles such as Alma, Balaclava, Inkerman, and the siege of Sebastopol, followed by operations around Cawnpore and Lucknow, and ends with his return voyage. The voice is direct and patriotic, often advocating for recognition of the rank-and-file soldier.\n\nThe opening of the memoir trac"
+  },
+  {
+    "id": "78012",
+    "title": "Success",
+    "author": "Una L. Silberrad",
+    "genre": "fiction",
+    "born": 1872,
+    "downloads": 24493,
+    "summary": "\"Success\" by Una L. Silberrad is a novel written in the early 20th century. It centers on the price of ambition and the ethics of ownership within a powerful armaments firm, following gifted engineer Michael Annarly as his crowning invention meets corporate jealousy and manipulation. Lady Sibyl Carson\u2019s admiring glamour and Nan Barmister\u2019s grounded sympathy frame his rise and sudden crisis, casting light on class, power, and the uses of influence.\n\nThe opening of the novel introduces Annarly revealing his completed aerial-torpedo design to Lady Sibyl at a country-house gathering, where admirer"
+  },
+  {
+    "id": "78112",
+    "title": "Astronomy for beginners",
+    "author": "Hereward Carrington",
+    "genre": "nonfiction",
+    "born": 1880,
+    "downloads": 24489,
+    "summary": "Astronomy for beginners by Hereward Carrington is a compact popular-science primer written in the early 20th century. It offers a clear, accessible introduction to astronomy for lay readers, outlining how the cosmos works and how we study it.\n\nThe book opens by separating astronomy from astrology, then tours the solar system: the Sun (its layers, spots, and influence), each planet from Mercury to Neptune (with notes on moons, rings, atmospheres, and habitability), the minor planets, and the Moon\u2019s features, phases, and origin. It surveys theories of solar-system formation (from Laplace to the "
+  },
+  {
+    "id": "78015",
+    "title": "Khartoum, and the Blue and White Niles, Vol. 2 (of 2)",
+    "author": "George Melly",
+    "genre": "nonfiction",
+    "born": 1830,
+    "downloads": 24480,
+    "summary": "\"Khartoum, and the Blue and White Niles, Vol. 2 (of 2)\" by George Melly is a travel narrative written in the mid-19th century. It chronicles an overland and river journey through Nubia and the Bayuda Desert to Khartoum, mixing day-to-day travel scenes with notes on antiquities, wildlife, local customs, and the Egyptian administration in the Sudan. The party\u2014family members, a dragoman, servants, and Bedouin camel-drivers\u2014cross rivers and deserts by boat and camel, observing villages, markets, missions, and the meeting of the Blue and White Niles.\n\nThe opening of the work follows preparations an"
+  },
+  {
+    "id": "78094",
+    "title": "The haunting hand",
+    "author": "Walter Adolphe Roberts",
+    "genre": "mystery",
+    "born": 1886,
+    "downloads": 24472,
+    "summary": "The Haunting Hand by Walter Adolphe Roberts is a mystery novel written in the early 20th century. It follows Margot Anstruther, a rising film actress in New York, whose lively studio life collides with an unnerving, seemingly supernatural threat: a disembodied hand that appears in her room. Caught between an ardent cameraman ally and a domineering director, she is drawn into a puzzle that blends show-business intrigue with creeping suspense. Expect a sharp, modern heroine using cool reason to probe a chilling mystery.\n\nThe opening of the novel introduces Margot\u2019s world: a roof-garden party wit"
+  },
+  {
+    "id": "78024",
+    "title": "The woman of Andros",
+    "author": "Thornton Wilder",
+    "genre": "fiction",
+    "born": 1897,
+    "downloads": 24470,
+    "summary": "The Woman of Andros is a 1930 novel by Thornton Wilder.   Inspired by Andria, a comedy by Terence, it was the third-best selling book in the United States in 1930.\nThe novel is set on the fictional Greek island of Brynos in the pre-Christian era, probably around 200 B.C. (i.e., in the decline of Greece's golden age though the novel does not give an explicit date)  The book examines conflicts between Christian and pre-Christian morality.\nThough some reviews considered the novel a masterpiece, others were more critical.  This was the first time that Wilder's work received any significant negativ"
+  },
+  {
+    "id": "78010",
+    "title": "The unknown seven: A detective story",
+    "author": "Herman Landon",
+    "genre": "mystery",
+    "born": 1882,
+    "downloads": 24458,
+    "summary": "\"The unknown seven\" by Herman Landon is a detective novel written in the early 20th century. It centers on criminologist Kingdon Cole, who is drawn into a shadowy conspiracy tied to a missing man, Malcolm Reeves, an enigmatic scientist named Professor Carmody, and a secret council of seven masked figures. Expect urban intrigue, psychological pressure, and high-stakes cat-and-mouse play set against a clandestine New York backdrop.\n\nThe opening of the novel finds Kingdon Cole staking out Professor Carmody when a mysterious woman in a limousine\u2014calling herself Miss Brown\u2014whisks him to a hidden su"
+  },
+  {
+    "id": "78060",
+    "title": "A young man's story",
+    "author": "Sarah Doudney",
+    "genre": "fiction",
+    "born": 1843,
+    "downloads": 24452,
+    "summary": "A young man's story by Sarah Doudney is a romantic supernatural short story written in the late 19th century, during the Victorian era. It centers on a broken engagement, a mysterious vision that averts disaster, and the healing power of love and fate.\n\nA young man, Horace, recalls his engagement to gentle May Newton in the quiet seaside village of Longbeach. Sour from City work, he returns in winter, their happiness collapses, and they part. Months later, en route to Monksbury, he passes through Longbeach and sees May on the platform, pale and wrapped in a white shawl, urgently beckoning him "
+  },
+  {
+    "id": "78043",
+    "title": "Bushy: a romance founded on fact",
+    "author": "Cynthia May Westover Alden",
+    "genre": "fiction",
+    "born": 1862,
+    "downloads": 24426,
+    "summary": "\"Bushy\" by Cynthia May Westover Alden is a novel written in the late 19th century. It follows Bushy Sukolt, a miner\u2019s daughter growing up in a Rocky Mountain camp, whose courage and practical sense are tested by frontier dangers, mining hazards, and encounters with wildlife and hostile forces. With her father, and aided by loyal companions like Tom, Shanks, the dog Rover, and the cat Pete, Bushy\u2019s adventures blend peril with warmth and frontier humor.\n\nThe opening of the story frames Bushy as a real child shaped by rugged surroundings, then traces her move from Iowa to a remote mining camp aft"
+  },
+  {
+    "id": "78121",
+    "title": "The servant's behaviour book",
+    "author": "Emily A. (Emily Augusta) Patmore",
+    "genre": "nonfiction",
+    "born": 1824,
+    "downloads": 24421,
+    "summary": "The servant's behaviour book by Emily A. Patmore is a conduct manual for maid servants written in the mid-19th century. It offers practical, step-by-step guidance on manners, speech, deportment, waiting at table, and dress, aimed at helping young women in small households appear well-bred and advance in service.\n\nThe opening of the book adopts a warm, instructive tone, explaining that good manners are as vital as skill and can raise a servant\u2019s prospects. It first lays down a central rule about voice and speech: do not speak unless necessary, be brief, avoid chat or \u201cprefacing,\u201d and apologize "
+  },
+  {
+    "id": "78114",
+    "title": "Miniatures of French history",
+    "author": "Hilaire Belloc",
+    "genre": "history",
+    "born": 1870,
+    "downloads": 24420,
+    "summary": "\"Miniatures of French history\" by Hilaire Belloc is a collection of historical vignettes written in the early 20th century. It presents vivid, tightly focused scenes from antiquity to the medieval formation of the French state, highlighting moments of colonization, conversion, warfare, and kingship that shaped a national identity.\n\nThe opening of this collection moves briskly from myth-tinged origins to state-building: Greeks found Marseilles through a Ligurian princess\u2019s choice; C\u00e6sar crushes the seafaring Veneti in a decisive naval gambit; St. Martin dies amid visionary memories that anchor "
+  },
+  {
+    "id": "78076",
+    "title": "Robert Frost: A study in sensibility and good sense",
+    "author": "Gorham Bert Munson",
+    "genre": "nonfiction",
+    "born": 1896,
+    "downloads": 24414,
+    "summary": "\"Robert Frost\" by Gorham Bert Munson is a literary biography and critical study written in the early 20th century. It traces the poet\u2019s New England lineage and life, his road to publication at home and abroad, and the principles behind his verse, blending narrative portraiture with close readings that highlight his \u201csensibility and good sense.\u201d\n\nThe opening of the book moves from Frost\u2019s deep ancestral roots in Maine and New Hampshire to his parents\u2019 stories, his San Francisco childhood, and the family\u2019s return East after his father\u2019s death. It follows his schooling and courtship of Elinor Whi"
+  },
+  {
+    "id": "78048",
+    "title": "Sandhills sketches",
+    "author": "Williams Haynes",
+    "genre": "nonfiction",
+    "born": 1886,
+    "downloads": 24412,
+    "summary": "\u201cSandhills Sketches\u201d by Williams Haynes is a collection of regional sketches written in the early 20th century. Drawn from a winter spent in North Carolina\u2019s Sandhills, it blends travel writing, local color, and sporting pieces with portraits of country folk and their work. Expect vivid scenes of longleaf-pine country, quail hunting and trap shooting, tar burning, small-town superstition, and a canoe descent of the Lumbee into the old plantation belt. It will appeal to readers who enjoy Southern landscapes, field sports, and character-rich vignettes.\n\nThe opening of the collection sets the sce"
+  },
+  {
+    "id": "78091",
+    "title": "Records of Captain Clapperton's last expedition to Africa, Vol. 1 (of 2)",
+    "author": "Richard Lander",
+    "genre": "nonfiction",
+    "born": 1804,
+    "downloads": 24402,
+    "summary": "\"Records of Captain Clapperton's last expedition to Africa, Vol. 1 (of 2)\" by Lander is a historical travel account written in the early 19th century. It offers a firsthand chronicle of an overland expedition from the West African coast into the interior, blending day\u2011to\u2011day travel hardships with close observations of local customs, politics, and the slave trade. The narrative centers on Captain Hugh Clapperton\u2019s push toward Yoruba and Hausaland as seen through the eyes of his attendant Richard Lander, who records both the journey and the fates of the small party.\n\nThe opening of the work sets"
+  },
+  {
+    "id": "78109",
+    "title": "Grateful Peter's new year's gift",
+    "author": "Ruth Lamb",
+    "genre": "fiction",
+    "born": 1829,
+    "downloads": 24399,
+    "summary": "Grateful Peter's new year's gift by Ruth Lamb is a children's moral tale written in the late 19th century. The book follows a poor street boy whose misfortune on New Year\u2019s Eve draws him into the care of kind adults and, through gentle Christian teaching, sets him on a new path; its likely topic is gratitude, providence, and the transforming power of faith and kindness.\n\nPeter Grant, a twelve-year-old baked-potato seller living with his guardian, old Sally, is knocked down by a cab on New Year\u2019s Eve and taken to the hospital by Mr. Russell. There, a nurse tends him, and Dr. Turner\u2014who once urg"
+  },
+  {
+    "id": "78031",
+    "title": "How they loved him, Vol. 1 (of 3): A novel",
+    "author": "Florence Marryat",
+    "genre": "fiction",
+    "born": 1833,
+    "downloads": 24398,
+    "summary": "\"How they loved him, Vol. 1 (of 3)\" by Florence Marryat is a novel written in the late 19th century. It appears to be a coming\u2011of\u2011age society drama centered on Fenella Barrington, a convent\u2011bred, sensitive, and impulsive girl suddenly recalled to London and confronted with a vain, scheming mother and a world for which she is unprepared. Themes of innocence versus worldliness, maternal neglect, and perilous first attractions emerge early, with compassionate M\u00e8re Josephine and devoted servant Eliza Bennett as counterweights to Mrs. Barrington\u2019s self\u2011interest.\n\nThe opening of the novel unfolds in"
+  },
+  {
+    "id": "108",
+    "title": "The Return of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "genre": "mystery",
+    "born": 1859,
+    "downloads": 24396,
+    "summary": "\"The Return of Sherlock Holmes\" by Arthur Conan Doyle is a collection of 13 stories published in 1905. After Holmes's apparent death in 1893's \"The Final Problem,\" Doyle faced intense pressure to revive his famous detective. This collection marks Holmes's dramatic return to London, explaining his mysterious absence from 1891 to 1894. The stories follow Holmes and Watson through new cases involving cryptic codes, missing persons, and dangerous criminals across Victorian England."
+  },
+  {
+    "id": "78085",
+    "title": "The Catholic Church and history",
+    "author": "Hilaire Belloc",
+    "genre": "history",
+    "born": 1870,
+    "downloads": 24395,
+    "summary": "\"The Catholic Church and history\" by Hilaire Belloc is an apologetic treatise written in the early 20th century. It argues that historical study does not disprove the Catholic Church\u2019s claim to divine and infallible authority, and it sets out to rebut, rather than to prove, that claim. The work classifies and answers moral and intellectual objections, from alleged factual errors and deceit to the charge that the Church is merely a man\u2011made religion.\n\nThe opening of the work establishes its defensive purpose, defines \u201cthe Church,\u201d and lays down premises: apologetics removes obstacles rather tha"
+  },
+  {
+    "id": "78067",
+    "title": "Joe Strong and his wings of steel: or, A young acrobat in the clouds",
+    "author": "Vance Barnum",
+    "genre": "fiction",
+    "born": null,
+    "downloads": 24373,
+    "summary": "\"Joe Strong and his wings of steel\" by Vance Barnum is a novel written in the early 20th century. It follows a daring young circus performer and inventor, Joe Strong, as he attempts to perfect mechanical wings for true birdlike flight while navigating life under the big top, risky aerial feats, and a close friendship-turned-romance with rider Helen Morton. With help and concern from clown Bill Watson and \u201chuman fish\u201d Benny Turton, Joe pursues spectacle through ingenuity and nerve.\n\nThe opening of the novel introduces Joe\u2019s bat-like \u201cwings of steel,\u201d powered by storage batteries and motors, and"
+  },
+  {
+    "id": "78108",
+    "title": "The bitter tea of General Yen",
+    "author": "Grace Zaring Stone",
+    "genre": "history",
+    "born": 1891,
+    "downloads": 24372,
+    "summary": "\"The bitter tea of General Yen\" by Grace Zaring Stone is a novel written in the early 20th century. It follows Megan Davis, an idealistic American bound for missionary work in China, whose path crosses an influential warlord amid Shanghai\u2019s turmoil, challenging her convictions and drawing her into a fraught cultural and moral encounter. The story foregrounds civil conflict, faith, and the tension between duty and desire.\n\nThe opening of the novel places Megan in rain-soaked Shanghai beside the French Concession, where she witnesses a car crash involving a poised Chinese gentleman and an injure"
+  },
+  {
+    "id": "78127",
+    "title": "The golden journey of Mr. Paradyne",
+    "author": "William John Locke",
+    "genre": "fiction",
+    "born": 1863,
+    "downloads": 24359,
+    "summary": "The golden journey of Mr. Paradyne by William John Locke is a literary novella written in the early 20th century. It explores a brilliant but spiritually numb London barrister who slips out of suburban respectability and, under the spell of a haunting flageolet melody, stumbles into a vagrant life on the French roads. The likely topic is a transformation from duty-bound convention to an awakened pursuit of beauty, freedom, and desire.\n\nCosmo Paradyne, K.C., wakes before dawn in a hawker\u2019s caravan near Chartres with no clear memory of how he got there, a silver flageolet in his pocket, and mont"
+  },
+  {
+    "id": "78014",
+    "title": "Khartoum, and the Blue and White Niles, Vol. 1 (of 2)",
+    "author": "George Melly",
+    "genre": "nonfiction",
+    "born": 1830,
+    "downloads": 24348,
+    "summary": "\"Khartoum, and the Blue and White Niles, Vol. 1 (of 2)\" by George Melly is a travelogue written in the mid-19th century. Drawn from a family journal, it follows an English party as they journey from Alexandria and Cairo up the Nile toward Nubia and Khartoum, blending landscape description with close, often candid, observations of Egyptian society under the Pasha. Expect antiquities, river craft, court ritual, and everyday scenes\u2014bazaars, baths, harems, slave markets, and local justice\u2014filtered through the outlook of a curious Victorian traveler.\n\nThe opening of the narrative sets out the autho"
+  },
+  {
+    "id": "78110",
+    "title": "Verses",
+    "author": "Violet Jacob",
+    "genre": "poetry",
+    "born": 1863,
+    "downloads": 24321,
+    "summary": "Verses by Violet Jacob is a collection of lyric and narrative poems written in the early 20th century. The book ranges across love, nature, memory, death, and travel, often shifting between northern landscapes and the sensuous \u201cEast.\u201d Its likely topic is the transience of life and feeling, seen through seasons, journeys, and haunting recollections.\n\nThe poems move from intimate love songs and moonlit serenades to ballads of fatal passion and revenant lovers, as in the medieval drama of The Mill-house and the ghostly The Ballad of Hakon. Nature pieces linger over spring light, owls and nightjar"
+  },
+  {
+    "id": "41445",
+    "title": "Frankenstein",
+    "author": "Mary Wollstonecraft Shelley",
+    "genre": "science-fiction",
+    "born": 1797,
+    "downloads": 24320,
+    "summary": "\"Frankenstein; Or, The Modern Prometheus\" by Mary Wollstonecraft Shelley is a Gothic novel written in 1818. It tells the story of Victor Frankenstein, a young scientist who creates a living creature from assembled body parts in an unorthodox experiment. When the creature awakens, Victor flees in horror, setting in motion a tragic tale of creation, abandonment, and revenge. This pioneering work has become one of English literature's most influential stories, spawning an entire genre of horror and forever changing popular culture."
+  },
+  {
+    "id": "78051",
+    "title": "Borrowed feathers",
+    "author": "Ruth Lamb",
+    "genre": "fiction",
+    "born": 1829,
+    "downloads": 24310,
+    "summary": "Borrowed feathers by Ruth Lamb is a domestic romantic short story written in the late 19th century. It explores the tension between showy appearances and honest simplicity, following a young woman who resists pretence and ultimately finds true love.\n\nAnnette \u201cNettie\u201d Clifford is left to manage a shabby-genteel home with only a hopeless servant while her status-conscious mother and sister enjoy the seaside with a maid. Her warm-hearted godmother, Mrs. Worsley, arrives, sees Nettie\u2019s quiet burdens, and whisks her away to Broadlands, thoughtfully outfitting her so she need not \u201cborrow feathers.\u201d "
+  },
+  {
+    "id": "78073",
+    "title": "The winner and new...",
+    "author": "Ib Melchior",
+    "genre": "science-fiction",
+    "born": 1917,
+    "downloads": 24308,
+    "summary": "The winner and new... by Ib Melchior is a science fiction short story written in the mid-20th century. It satirizes mass media, consumerism, and politics through a high-stakes television quiz show where knowledge becomes spectacle and the ultimate prize is national power.\n\nA flamboyant emcee hosts a colossal live quiz in a stadium and before a vast TV audience, complete with glamorous ads and a computer that selects questions. The long-reigning champion, a timid philatelist named Monroe, faces a confident challenger, James Burton, who chooses Mars as his category. Sealed in force-fields to pre"
+  },
+  {
+    "id": "78023",
+    "title": "Ash-Wednesday",
+    "author": "T. S. (Thomas Stearns) Eliot",
+    "genre": "poetry",
+    "born": 1888,
+    "downloads": 24304,
+    "summary": "Ash Wednesday (sometimes Ash-Wednesday) is a long poem written by T. S. Eliot during his 1927 conversion to Anglicanism.  Published in  1930, the poem deals with the struggle that ensues when one who has lacked faith in the past strives to move towards God.\nSometimes referred to as Eliot's \"conversion poem\", Ash-Wednesday, with a base of Dante's Purgatorio, is richly but ambiguously allusive and deals with the move from spiritual barrenness to hope for human salvation.  The style is different from his poetry which predates his conversion.  \"Ash-Wednesday\" and the poems that followed had a more"
+  },
+  {
+    "id": "78088",
+    "title": "The hand of God",
+    "author": "Murray Leinster",
+    "genre": "fiction",
+    "born": 1896,
+    "downloads": 24281,
+    "summary": "The hand of God by Murray Leinster is a crime-mystery short story written in the early 20th century. It centers on a small-town sheriff confronting a lynch mob while sifting clues to uncover the true killer, probing the tension between mob justice, lawful procedure, and what people call \u201cthe hand of God.\u201d\n\nOn a sweltering night, a mob gathers to hang Sam Blake for shooting Kittinger outside a country store, where \u201copen-and-shut\u201d evidence seems to damn him: he\u2019s found unconscious in a nearby blacksmith shop with a recently fired rifle and a clear motive. Determined to uphold the law, the sherif"
+  },
+  {
+    "id": "78066",
+    "title": "How to write Little Blue Books",
+    "author": "Lloyd E. (Lloyd Edwin) Smith",
+    "genre": "nonfiction",
+    "born": 1902,
+    "downloads": 24255,
+    "summary": "How to write Little Blue Books by Lloyd E. Smith is a practical guidebook for aspiring contributors to the Haldeman-Julius five-cent series, written in the late 1920s. The book explains how to propose and prepare manuscripts that fit the series\u2019 mission, outlining acceptable subjects, editorial expectations, and the mechanics of submission and style.\n\nThe book opens with Smith\u2019s role and the series\u2019 aims, then lays down core principles: seek broad, self-educational topics; avoid narrow scholarship, original fiction or poetry, vanity projects, and oversupplied fields like religion, philosophy, "
+  },
+  {
+    "id": "2147",
+    "title": "The Works of Edgar Allan Poe \u2014 Volume 1",
+    "author": "Edgar Allan Poe",
+    "genre": "fantasy",
+    "born": 1809,
+    "downloads": 24243,
+    "summary": "\"The Works of Edgar Allan Poe \u2014 Volume 1\" by Edgar Allan Poe is a collection of various literary works, likely written in the mid-19th century. This volume presents a comprehensive look at Poe\u2019s contributions to the genres of horror, mystery, and poetry, showcasing his unique ability to navigate themes of melancholy and the supernatural. This collection includes not only the celebrated tales such as \"The Murders in the Rue Morgue\" and \"The Tell-Tale Heart,\" but also illuminating prefaces and analyses of his life and works, inviting readers to delve into the mind of one of America's most iconic"
+  },
+  {
+    "id": "78045",
+    "title": "The happiness of Hazelbrook",
+    "author": "Charlotte Grace O'Brien",
+    "genre": "fiction",
+    "born": 1845,
+    "downloads": 24214,
+    "summary": "The happiness of Hazelbrook by Charlotte Grace O'Brien is a didactic Christian domestic novella from the Victorian era. It centers on village life and the moral themes of duty before pleasure, repentance, and compassionate charity, showing how faith and steadfast goodness shape a family and their neighbors.\n\nWidow Lawrence struggles to raise her children, including industrious Ben, lively Katie, and bedridden Nelly. Tempted by idle friends, Katie slips into disobedience, sneaks to a fair, and is nearly killed in a thunderstorm, which leads to confession and reform. A smallpox outbreak followin"
+  },
+  {
+    "id": "78055",
+    "title": "The white rain came",
+    "author": "Sam, Jr. Merwin",
+    "genre": "science-fiction",
+    "born": 1910,
+    "downloads": 24200,
+    "summary": "The white rain came by Jr. Sam Merwin. It is a science fiction novelette written in the mid-20th century. Set on a colonized Mars, the story explores telepathy, frontier society, and a mysterious cosmic intelligence, centering on how settlers might harness an alien force to solve the planet\u2019s desperate water crisis.\n\nLynne Fenlay, a gifted telepath from Earth, chafes at Mars\u2019s rough customs while working at a telepathic research depot. After a colleague is killed and another left comatose during contact with an unknown mind, Lynne and her reckless partner Rolf Marcein trace the source to Calli"
+  },
+  {
+    "id": "78115",
+    "title": "The story of Nelson",
+    "author": "Edmund Francis Sellar",
+    "genre": "nonfiction",
+    "born": 1872,
+    "downloads": 24200,
+    "summary": "\"The story of Nelson\" by Edmund Francis Sellar is a children's historical biography written in the early 20th century. It presents the life and character of Admiral Horatio Nelson, tracing his rise from sickly Norfolk boy to Britain\u2019s iconic naval leader, with emphasis on courage, duty, and seamanship. Aimed at young readers, it highlights his major campaigns and battles while celebrating the ideals of honour and leadership at sea.\n\nThe opening of this book follows Nelson from his boyhood at Burnham Thorpe\u2014fearless, honour-bound, and eager for the sea\u2014through hardening early service as a merch"
+  },
+  {
+    "id": "78116",
+    "title": "The bar act",
+    "author": "Bud La Mar",
+    "genre": "fiction",
+    "born": null,
+    "downloads": 24190,
+    "summary": "The bar act by Bud La Mar is a Western short story written in the late 1920s. The tale explores a rodeo trick-riding contest upended by a mysterious new stunt dubbed \u201cthe Bar Act,\u201d focusing on rivalry, ingenuity, and showmanship among hard-pressed cowboys.\n\nLeonard Carter, a celebrated trick rider known for unveiling last-minute stunts, alarms his rivals when the program lists his new \u201cBar Act.\u201d They attempt to spy on him, only to be decoyed on a grueling night chase to a graveyard. At the show, Carter dazzles with standard tricks, then bolts a Ford axle to his saddle and spins on it at full g"
+  },
+  {
+    "id": "78072",
+    "title": "Preview",
+    "author": "Frank Belknap Long",
+    "genre": "science-fiction",
+    "born": 1903,
+    "downloads": 24189,
+    "summary": "Preview by Frank Belknap Long is a science fiction short story written in the mid-20th century. It centers on a film preview that turns into an alien intrusion, exploring how perception can be hijacked and how memory and culture can be stripped away by watchers beyond Earth.\n\nAt a private screening, the smooth-talking Mr. Scanlon promises critics a new, brutally realistic experience and showcases Stella, a \u201cstripped\u201d actress. A grand Western unspools, then ruptures: a tentacled being rides into the Black Hills, the landscape mutates, Stella grotesquely transforms, and Scanlon abruptly vanishes"
+  },
+  {
+    "id": "158",
+    "title": "Emma",
+    "author": "Jane Austen",
+    "genre": "humor",
+    "born": 1775,
+    "downloads": 24182,
+    "summary": "\"Emma\" by Jane Austen is a novel published in December 1815. Set in the village of Highbury, it follows Emma Woodhouse, a privileged young woman who fancies herself a matchmaker. Confident in her abilities, Emma meddles in the romantic lives of those around her, particularly her new friend Harriet Smith. But her misguided interventions lead to misunderstandings, hurt feelings, and unexpected revelations. Through a series of social missteps and romantic entanglements, Emma must confront her own blindness about matters of the heart."
+  },
+  {
+    "id": "78057",
+    "title": "The vidiot",
+    "author": "Ib Melchior",
+    "genre": "science-fiction",
+    "born": 1917,
+    "downloads": 24144,
+    "summary": "The vidiot by Ib Melchior is a science fiction short story written in the mid-20th century. It centers on a television technician who accidentally discovers a way to see through walls, raising questions about surveillance, power, and moral responsibility.\n\nAn ambitious TV \u201cvidiot,\u201d Don Hartley, is testing special-effects gear during a space-opera rehearsal when a shorted circuit turns a matte into a window that peers through the studio\u2019s backdrop, walls, and out to the street. Mapping the effect, he realizes he can build a single camera\u2014the \u201cHartleycam\u201d\u2014that could penetrate any barrier. Tempte"
+  },
+  {
+    "id": "78086",
+    "title": "A municipal feud",
+    "author": "Ernest Haycox",
+    "genre": "fiction",
+    "born": 1899,
+    "downloads": 24005,
+    "summary": "A municipal feud by Ernest Haycox is a Western short story written in the early 20th century. It follows a bitter rivalry between two neighboring desert towns and the doomed attempt to create civic harmony once the real instigators of the feud are unmasked.\n\nDrifters Joe Breedlove and Indigo Bowers split up near Joe\u2019s old home ground, where Indigo wanders into Jingle Bell and, after a scuffle, helps repel a raid from rival Big Elk and leads a measured skirmish that turns the attackers back. Pursuing a flanker, Indigo discovers it is Joe, and the partners compare notes: the feud began when Big "
+  },
+  {
+    "id": "175",
+    "title": "The Phantom of the Opera",
+    "author": "Gaston Leroux",
+    "genre": "mystery",
+    "born": 1868,
+    "downloads": 23966,
+    "summary": "\"The Phantom of the Opera\" by Gaston Leroux is a Gothic horror novel first published in 1909-1910. Set beneath the grand Paris Opera House, the story follows a mysterious, disfigured figure known as the Phantom who haunts the theater's depths. When he becomes obsessed with a young soprano named Christine Daa\u00e9, a dangerous love triangle emerges involving her childhood friend Raoul. As the Phantom's demands grow more violent and his jealousy intensifies, Christine finds herself trapped between two worlds\u2014one above ground, one in the shadows below."
+  },
+  {
+    "id": "78228",
+    "title": "Two happy years in Ceylon",
+    "author": "C. F. (Constance Frederica) Gordon Cumming",
+    "genre": "nonfiction",
+    "born": 1837,
+    "downloads": 23949,
+    "summary": "\"Two happy years in Ceylon\" by C. F. Gordon Cumming is a travelogue written in the late 19th century. It offers a vivid, first-hand portrait of colonial Ceylon\u2019s landscapes, people, religions, wildlife, and monuments, as well as its shifting economy and infrastructure from coffee to tea and from Galle to Colombo. Observant and painterly, it blends natural history, archaeology, and everyday life with the impressions of an energetic traveler.\n\nThe opening of the work moves from glowing press notices and a preface into an introduction that explains the author\u2019s family ties to empire and sport, th"
+  },
+  {
+    "id": "1063",
+    "title": "The Cask of Amontillado",
+    "author": "Edgar Allan Poe",
+    "genre": "mystery",
+    "born": 1809,
+    "downloads": 23906,
+    "summary": "\"The Cask of Amontillado\" by Edgar Allan Poe is a short story first published in November 1846. Set during Carnival in an Italian city, it follows nobleman Montresor as he enacts revenge against fellow noble Fortunato for perceived insults and injuries. Told from the murderer's perspective, the tale lures Fortunato into the catacombs beneath Montresor's home with the promise of rare amontillado wine. What awaits is a carefully planned trap that ends in live burial. The story's central mystery lies not in detection, but in understanding Montresor's true motives for such extreme vengeance."
+  },
+  {
+    "id": "70175",
+    "title": "The secret of Father Brown",
+    "author": "G. K. (Gilbert Keith) Chesterton",
+    "genre": "mystery",
+    "born": 1874,
+    "downloads": 23842,
+    "summary": "\"The Secret of Father Brown\" by G. K. Chesterton is a collection of detective stories written in the early 20th century. The book features Father Brown, a humble priest with a keen insight into human nature, who solves various mysteries with profound understanding and unconventional methods. Through his encounters with criminals and fellow detectives, Father Brown's character reveals the complexities of morality and the nature of evil.  The opening of the book introduces us to Flambeau, a former criminal turned detective, who is restlessly anticipating a visit from Father Brown. As they meet i"
+  },
+  {
+    "id": "78035",
+    "title": "The Old Lady flies",
+    "author": "Raoul Whitfield",
+    "genre": "fiction",
+    "born": 1896,
+    "downloads": 23824,
+    "summary": "The Old Lady flies by Raoul Whitfield is a pulp aviation short story written in the early 20th century. It follows a loyal stunt pilot and his aging \u201cJenny\u201d biplane as tensions in a flying circus lead to a risky movie-job gambit, testing pride, friendship, and the value of an old aircraft.\n\nWhen the Brooks\u2019 Flying Circus downsizes, boss Bob Brooks tries to drop pilot Russ Healy\u2019s battered Jenny. Russ quits on the spot, vowing to prove the \u201cOld Lady\u201d still has life by doing hazardous film work for a war picture director named Conant. Brooks and the crew race to stop him, but Russ and Conant out"
+  },
+  {
+    "id": "70652",
+    "title": "At the mountains of madness",
+    "author": "H. P. (Howard Phillips) Lovecraft",
+    "genre": "fantasy",
+    "born": 1890,
+    "downloads": 23727,
+    "summary": "\"At the mountains of madness\" by H. P. Lovecraft is a science-fiction and cosmic horror novella written in 1931 and published in 1936. The story follows Dr. William Dyer as he recounts a catastrophic Antarctic expedition in 1930, hoping to prevent future explorers from returning. His team discovers an ancient alien civilization predating humanity, preserved ruins beyond towering mountains, and prehistoric creatures that defy classification. As they uncover the terrifying history of Earth's original inhabitants through ancient murals, they encounter something far more dangerous lurking in the f"
+  },
+  {
+    "id": "514",
+    "title": "Little Women",
+    "author": "Louisa May Alcott",
+    "genre": "children",
+    "born": 1832,
+    "downloads": 23413,
+    "summary": "\"Little Women\" by Louisa May Alcott is a coming-of-age novel published in 1868-1869. The story follows the four March sisters\u2014Meg, Jo, Beth, and Amy\u2014as they navigate their passage from childhood to womanhood in Civil War-era Massachusetts. Loosely based on Alcott's own family, the novel explores themes of domesticity, work, and true love while depicting the sisters' struggles with genteel poverty, their father's absence as a Union Army chaplain, and their journey toward individual identity in nineteenth-century America."
+  },
+  {
+    "id": "10007",
+    "title": "Carmilla",
+    "author": "Joseph Sheridan Le Fanu",
+    "genre": "fantasy",
+    "born": 1814,
+    "downloads": 23320,
+    "summary": "\"Carmilla\" by Joseph Sheridan Le Fanu is a Gothic novella published in 1872. A foundational work of vampire literature that predated \"Dracula\" by 25 years, it tells the story of young Laura, who lives in an isolated Austrian castle. When the enigmatic Carmilla arrives after a carriage accident, the two girls form an intense friendship marked by romantic advances and unsettling mysteries. As young women in nearby towns begin dying from an unknown illness, Laura experiences disturbing nightmares and her health mysteriously declines."
+  },
+  {
+    "id": "57342",
+    "title": "The Lives and Opinions of Eminent Philosophers",
+    "author": "Diogenes Laertius",
+    "genre": "philosophy",
+    "born": null,
+    "downloads": 23266,
+    "summary": "\"The Lives and Opinions of Eminent Philosophers\" by Diogenes Laertius is a compilation of historical accounts and biographical sketches written in the late 2nd century AD. This extensive work chronicles the lives and philosophies of various notable Greek philosophers, providing insights into their thoughts, contributions, and contexts. The text serves as a crucial source of information about the history of Greek philosophy, linking the emergence of philosophical thought to prominent figures like Thales, Solon, and Socrates.  At the start of this work, the author presents an introduction outlin"
+  },
+  {
+    "id": "834",
+    "title": "The Memoirs of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "genre": "mystery",
+    "born": 1859,
+    "downloads": 23182,
+    "summary": "\"The Memoirs of Sherlock Holmes\" by Arthur Conan Doyle is a collection of short stories first published in 1893. This second collection features twelve cases of the consulting detective, originally appearing in The Strand Magazine. Doyle intended these to be Holmes's final adventures, culminating in \"The Final Problem,\" where he planned to kill off his famous detective. However, overwhelming reader demand eventually prompted the character's return. The stories showcase Holmes at work solving mysteries ranging from missing racehorses to naval treaties, cementing his place in literary history."
+  },
+  {
+    "id": "8800",
+    "title": "The divine comedy",
+    "author": "Dante Alighieri",
+    "genre": "poetry",
+    "born": 1265,
+    "downloads": 23074,
+    "summary": "\"The divine comedy\" by Dante Alighieri is an Italian narrative poem written between 1308 and 1321. The work follows Dante's journey through the three realms of the afterlife: Hell, Purgatory, and Heaven. Guided by the poet Virgil and his idealized woman Beatrice, Dante encounters souls receiving divine justice based on their earthly actions. The poem allegorically represents the soul's journey toward God through recognition of sin, penance, and spiritual ascent, drawing on medieval Catholic theology and philosophy."
+  },
+  {
+    "id": "219",
+    "title": "Heart of Darkness",
+    "author": "Joseph Conrad",
+    "genre": "fiction",
+    "born": 1857,
+    "downloads": 23064,
+    "summary": "\"Heart of Darkness\" by Joseph Conrad is a novella published in 1899. Sailor Charles Marlow recounts his journey as a steamer captain for a Belgian company deep into the African interior. His assignment: to find Kurtz, an ivory trader who has mysteriously \"gone native\" at a remote station upriver. Conrad's tale explores European colonialism, power, and morality while questioning the boundary between civilization and savagery. The novella provides a dark meditation on imperialism, drawing unsettling parallels between London and Africa as places shrouded in darkness."
+  },
+  {
+    "id": "69700",
+    "title": "The case-book of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "genre": "mystery",
+    "born": 1859,
+    "downloads": 23043,
+    "summary": "\"The Case-Book of Sherlock Holmes\" by Arthur Conan Doyle is a collection of twelve short stories published between 1921 and 1927. This final set of Holmes mysteries marks the detective's last adventures, featuring cases narrated by Watson, Holmes himself, and even a third-person perspective. Set against the changing world of the 1920s, these stories experiment with new narrative styles as Doyle returned one final time to his legendary creation, though some critics consider them a lesser entry in the Holmes canon."
+  },
+  {
+    "id": "564",
+    "title": "The Mystery of Edwin Drood",
+    "author": "Charles Dickens",
+    "genre": "mystery",
+    "born": 1812,
+    "downloads": 22977,
+    "summary": "\"The Mystery of Edwin Drood\" by Charles Dickens is a novel published in 1870. Dickens's final and unfinished work centers on John Jasper, a cathedral choirmaster and opium addict who desires his pupil Rosa Bud\u2014the fianc\u00e9e of his nephew Edwin Drood. When Edwin vanishes mysteriously after a tense reconciliation dinner with his rival Neville Landless, suspicion falls on Neville while Jasper's dark obsessions deepen. Set in the cathedral town of Cloisterham, this mystery remains unsolved, as Dickens died before revealing its conclusion."
+  },
+  {
+    "id": "601",
+    "title": "The Monk: A Romance",
+    "author": "M. G. (Matthew Gregory) Lewis",
+    "genre": "horror",
+    "born": 1775,
+    "downloads": 22918,
+    "summary": "\"The Monk: A Romance\" by M. G. Lewis is a Gothic novel published in 1796. It follows Ambrosio, a virtuous monk who succumbs to forbidden desires when a mysterious figure infiltrates his monastery. His fall from grace spirals into a dark tale of lust, murder, and demonic pacts. Scandalous for its sexually explicit content and themes of rape and incest, it became the most controversial Gothic novel of the 18th century, shocking readers while achieving immense popularity and influencing the horror genre."
+  },
+  {
+    "id": "223",
+    "title": "The wisdom of Father Brown",
+    "author": "G. K. (Gilbert Keith) Chesterton",
+    "genre": "mystery",
+    "born": 1874,
+    "downloads": 22630,
+    "summary": "\"The Wisdom of Father Brown\" by G. K. Chesterton is a collection of mystery stories written in the early 20th century. The book introduces Father Brown, an unconventional priest with a knack for solving crimes that baffle the authorities, using his keen insight into human nature rather than traditional detective methods. The stories often weave themes of morality and the interplay between innocence and guilt, all set against a backdrop of quaint English settings and broader philosophical discussions.  At the start of the collection, we meet Father Brown as he finds himself embroiled in a pecul"
+  },
+  {
+    "id": "67173",
+    "title": "The Missing Will",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 22611,
+    "summary": "\"The Missing Will\" by Agatha Christie is a short detective story featuring the famous Belgian detective Hercule Poirot, written during the early 20th century. The narrative explores themes of intellect and determination as it follows Poirot as he investigates the unusual terms of a will left by a wealthy uncle to his niece. The story presents a delightful puzzle infused with Christie's trademark wit and clever plotting.  In this tale, Poirot is approached by Miss Violet Marsh, the niece of the late Andrew Marsh, who challenges her intellect with a will that promises her inheritance only if she"
+  },
+  {
+    "id": "70854",
+    "title": "The Countess of Pembroke's Arcadia",
+    "author": "Philip Sidney",
+    "genre": "adventure",
+    "born": 1554,
+    "downloads": 22540,
+    "summary": "\"The Countess of Pembroke's Arcadia\" by Philip Sidney is a prose pastoral romance written towards the end of the 16th century. This ambitious work blends idealized shepherd life with dramatic tales of jousts, political intrigue, kidnappings, and battles. When a duke receives an ominous oracle predicting stolen daughters and a usurped throne, he retreats to a pastoral lodge\u2014hoping to escape fate. Sidney significantly revised and expanded his original version before his death, creating two major texts that scholars call the Old and New Arcadia."
+  },
+  {
+    "id": "26471",
+    "title": "Spoon River Anthology",
+    "author": "Edgar Lee Masters",
+    "genre": "poetry",
+    "born": 1868,
+    "downloads": 22449,
+    "summary": ""
+  },
+  {
+    "id": "66446",
+    "title": "The Plymouth Express Affair",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 22264,
+    "summary": "\"The Plymouth Express Affair\" by Agatha Christie is a crime fiction narrative written during the early 20th century. The story revolves around the famous Belgian detective Hercule Poirot as he investigates the mysterious murder of a young woman found dead in a train compartment. The narrative delves into the complexities of human relationships and the dark motives that can lead to crime.  In this gripping mystery, Lieutenant Alec Simpson inadvertently discovers the body of the Honorable Mrs. Rupert Carrington on the Plymouth Express train. After learning the shocking news, Poirot is drawn into"
+  },
+  {
+    "id": "12342",
+    "title": "The Nuttall encyclop\u00e6dia",
+    "author": "P. Austin Nuttall",
+    "genre": "nonfiction",
+    "born": 1792,
+    "downloads": 22242,
+    "summary": "\"The Nuttall Encyclop\u00e6dia\" by P. Austin Nuttall is a concise encyclopedia first published in 1900. Named for Dr. Peter Austin Nuttall, this reference work contains over 16,000 brief articles covering history, biography, geography, literature, philosophy, religion, science, and art. The entries are notably short and often reflect a distinct British perspective on world events. While it includes fictional characters from Dickens, it curiously lacks entries for common subjects like fruit, revealing the editor's selective worldview."
+  },
+  {
+    "id": "67160",
+    "title": "The Hunter's Lodge Case",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 22239,
+    "summary": "\"The Hunter's Lodge Case\" by Agatha Christie is a crime fiction novella written in the early 20th century. This work is a captivating example of Christie's mastery in crafting intricate murder mysteries, centering around the famous detective Hercule Poirot. The story unfolds as Hercule Poirot, although recovering from influenza, is drawn into a puzzling case involving the murder of a wealthy man named Mr. Harrington Pace at a remote shooting lodge.  The plot follows Captain Hastings, Poirot's loyal companion, as he is dispatched to investigate the murder after being contacted by Roger Havering"
+  },
+  {
+    "id": "2814",
+    "title": "Dubliners",
+    "author": "James Joyce",
+    "genre": "fiction",
+    "born": 1882,
+    "downloads": 22153,
+    "summary": "\"Dubliners\" by James Joyce is a collection of fifteen short stories written from 1904 to 1907 and published in 1914. Set in early twentieth-century Dublin, these stories portray Irish middle-class life through a lens of paralysis and disillusionment. Joyce holds up a mirror to his countrymen, exploring themes of nationalism, Catholicism, and British rule. The collection progresses chronologically from childhood through public life, with characters experiencing moments of sudden self-understanding. Each story captures lives marked by stagnation, failed dreams, and the struggle for spiritual lib"
+  },
+  {
+    "id": "70114",
+    "title": "The Big Four",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 22119,
+    "summary": "\"The Big Four\" by Agatha Christie is a detective novel published in 1927. When a dying stranger staggers into Hercule Poirot's bedroom and whispers about an international crime cartel, the famous detective and his friend Hastings find themselves pursuing a shadowy organization led by four powerful masterminds. Their investigation takes them across countries as they uncover kidnappings, mysterious murders, and a deadly new weapon, all orchestrated by criminals who seem always one step ahead."
+  },
+  {
+    "id": "831",
+    "title": "Four Arthurian Romances",
+    "author": "de Troyes, active 12th century Chr\u00e9tien",
+    "genre": "fantasy",
+    "born": null,
+    "downloads": 22103,
+    "summary": "\"Four Arthurian Romances\" by Chr\u00e9tien de Troyes is a collection of medieval narratives written in the latter part of the 12th century. This work encompasses the stories of four heroes: Erec, Clig\u00e9s, Yvain, and Lancelot, each exploring the themes of chivalry, romance, and adventure intertwined with the sophisticated ideals of courtly love. The romances reflect the rich tapestry of Arthurian legend, showcasing knights undertaking noble quests and engaging in battles for honor and love.  The opening of \"Four Arthurian Romances\" introduces the tale of Erec and Enide, beginning with King Arthur's c"
+  },
+  {
+    "id": "851",
+    "title": "Narrative of the Captivity and Restoration of Mrs. Mary Rowlandson",
+    "author": "Mary White Rowlandson",
+    "genre": "history",
+    "born": null,
+    "downloads": 22032,
+    "summary": "\"Narrative of the Captivity and Restoration of Mrs. Mary Rowlandson\" by Mary Rowlandson is a memoir published in 1682. During King Philip's War, Rowlandson and her three children were captured by Native Americans after an attack on their Massachusetts settlement. Held for ransom for eleven weeks, she endured injury, separation from her family, and the death of her youngest daughter. Her account of survival, faith, and eventual release became one of America's first bestsellers and a foundational example of captivity narratives."
+  },
+  {
+    "id": "68957",
+    "title": "Weird Tales, Volume 1, Number 1, March 1923: The unique magazine",
+    "author": "Various",
+    "genre": "fantasy",
+    "born": null,
+    "downloads": 22015,
+    "summary": "\"Weird Tales, Volume 1, Number 1, March 1923: The unique magazine by Various\" is a pulp magazine published in 1923. Founded by J. C. Henneberger and J. M. Lansinger, this debut issue launched what would become a legendary publication in fantasy and horror fiction. Under editor Edwin Baird, the magazine introduced early works by writers who would shape the genre, including H. P. Lovecraft, Seabury Quinn, and Clark Ashton Smith. Despite initial financial struggles, this first issue marked the beginning of a magazine dedicated to unusual, supernatural stories that had never before found a special"
+  },
+  {
+    "id": "583",
+    "title": "The Woman in White",
+    "author": "Wilkie Collins",
+    "genre": "mystery",
+    "born": 1824,
+    "downloads": 21915,
+    "summary": "\"The Woman in White\" by Wilkie Collins is a mystery novel written in 1860. When a young drawing teacher encounters a mysterious woman dressed entirely in white on a London street, he unknowingly steps into a web of secrets and conspiracy. His new position teaching at an English estate draws him deeper into danger as he discovers sinister connections between the strange woman, his beautiful student, and her wealthy fianc\u00e9. Identity, deception, and a desperate fight for truth drive this early detective story."
+  },
+  {
+    "id": "1228",
+    "title": "On the Origin of Species By Means of Natural Selection",
+    "author": "Charles Darwin",
+    "genre": "nonfiction",
+    "born": 1809,
+    "downloads": 21755,
+    "summary": "\"On the Origin of Species By Means of Natural Selection\" by Charles Darwin is a work of scientific literature published in 1859. It introduced the theory that populations evolve through natural selection, with life's diversity arising from common descent through a branching pattern of evolution. Darwin presented evidence from his Beagle expedition and years of research to challenge the belief that species were unchanging. The book sparked intense scientific, philosophical, and religious debate, ultimately transforming our understanding of life and becoming the foundation of evolutionary biolog"
+  },
+  {
+    "id": "155",
+    "title": "The Moonstone",
+    "author": "Wilkie Collins",
+    "genre": "mystery",
+    "born": 1824,
+    "downloads": 21740,
+    "summary": "\"The Moonstone\" by Wilkie Collins is a novel published in 1868. A cursed Indian diamond, stolen during a colonial siege, arrives as an inheritance for young Rachel Verinder on her eighteenth birthday. That night, the precious stone vanishes from her bedroom, launching a complex investigation involving suspicious servants, mysterious Indian priests, and shocking betrayals. This pioneering detective story unfolds through multiple narrators, each revealing new layers of deception as they race to solve the theft and recover the legendary gem."
+  },
+  {
+    "id": "2097",
+    "title": "The Sign of the Four",
+    "author": "Arthur Conan Doyle",
+    "genre": "mystery",
+    "born": 1859,
+    "downloads": 21668,
+    "summary": "\"The Sign of the Four\" by Arthur Conan Doyle is a detective novel published in 1890. When Mary Morstan seeks Sherlock Holmes's help regarding her missing father and mysterious annual gifts of pearls, the investigation leads to a buried treasure, a vengeful one-legged man, and murder. Holmes and Watson must pursue suspects through London, unraveling a decades-old conspiracy that stretches from India's colonial past to the Thames. The case tests both Holmes's deductive powers and Watson's loyalty to their intriguing client."
+  },
+  {
+    "id": "71046",
+    "title": "Modern English biography, volume 2 (of 6), I-Q",
+    "author": "Frederic Boase",
+    "genre": "nonfiction",
+    "born": 1843,
+    "downloads": 21651,
+    "summary": "\"Modern English Biography, Volume 2 (of 4), I-Q\" by Frederic Boase is a comprehensive collection of biographical entries written in the late 19th century. This work contains numerous concise memoirs of notable individuals who passed away after the year 1850, providing an extensive overview of their lives and contributions. The likely topic of the volume centers around documenting the achievements and impacts of prominent figures from various fields, including arts, politics, science, and literature.  The opening of this volume presents an organized format, listing individual biographies with s"
+  },
+  {
+    "id": "57641",
+    "title": "One Woman: Being the Second Part of a Romance of Sussex",
+    "author": "Alfred Ollivant",
+    "genre": "romance",
+    "born": 1874,
+    "downloads": 21373,
+    "summary": "\"One Woman: Being the Second Part of a Romance of Sussex\" by Alfred Ollivant is a novel written in the early 20th century. The book explores the lives and relationships of Ruth Boam and Ernie Caspar, a young couple recently married, as they navigate the challenges of love, family, and societal expectations in Sussex. Central to the story is their joy as newlyweds, contrasted with the complexities of their pasts and the shadowy figures that linger in their lives.  The opening of the novel paints a vivid picture of Ruth and Ernie's quiet wedding day and the simple journey they undertake in a car"
+  },
+  {
+    "id": "40521",
+    "title": "An Etymological Dictionary of the Scottish Language",
+    "author": "John Jamieson",
+    "genre": "nonfiction",
+    "born": 1759,
+    "downloads": 21250,
+    "summary": "\"An Etymological Dictionary of the Scottish Language\" by John Jamieson is a linguistic reference work written in the early 19th century. This dictionary serves as an abridged edition of a previously published two-volume work from 1808, focusing on Scottish terms and their meanings, usages, and etymologies. The book is aimed at helping readers understand the varied senses of words in the Scottish vernacular, which includes words that might have different usages compared to standard English.   The opening of the dictionary presents an introductory note that outlines its purpose and structure, ex"
+  },
+  {
+    "id": "730",
+    "title": "Oliver Twist",
+    "author": "Charles Dickens",
+    "genre": "fiction",
+    "born": 1812,
+    "downloads": 21249,
+    "summary": "\"Oliver Twist\" by Charles Dickens is a novel originally published as a serial from 1837 to 1839. The story follows orphan Oliver Twist, who escapes a workhouse and finds himself in London among a gang of juvenile pickpockets led by the criminal Fagin. As Oliver navigates this dangerous underworld, mysteries surrounding his parentage begin to surface. Dickens exposes the cruel treatment of orphans and the sordid lives of criminals in mid-19th century England, creating an early social novel that satirizes child labor and exploitation."
+  },
+  {
+    "id": "75201",
+    "title": "A farewell to arms",
+    "author": "Ernest Hemingway",
+    "genre": "history",
+    "born": 1899,
+    "downloads": 21165,
+    "summary": "\"A farewell to arms\" by Ernest Hemingway is a novel first published in 1929. Set during World War I's Italian campaign, it follows American lieutenant Frederic Henry, who serves in the Italian ambulance corps. When he meets English nurse Catherine Barkley, a passionate love affair develops against the brutal backdrop of war. As battle intensifies and their relationship deepens, the lovers face devastating choices that will test whether their bond can survive the chaos surrounding them."
+  },
+  {
+    "id": "393",
+    "title": "The Blue Lagoon: A Romance",
+    "author": "H. De Vere (Henry De Vere) Stacpoole",
+    "genre": "adventure",
+    "born": 1863,
+    "downloads": 20924,
+    "summary": "\"The Blue Lagoon: A Romance\" by H. De Vere Stacpoole is a coming-of-age romance novel published in 1908. Two young cousins are shipwrecked on a remote South Pacific island, where they must survive alone after their caretaker dies. Growing up in isolation, they discover the mysteries of nature, maturity, and love without guidance from civilization. As they navigate island dangers and their own transformation into adulthood, their innocent paradise becomes a place of wonder and peril, leading to an ambiguous fate."
+  },
+  {
+    "id": "69608",
+    "title": "Weird Tales, Volume 1, Number 4, June, 1923: The unique magazine",
+    "author": "Various",
+    "genre": "fantasy",
+    "born": null,
+    "downloads": 20880,
+    "summary": "\"Weird Tales, Volume 1, Number 4, June, 1923: The Unique Magazine\" by Various is a collection of short stories written in the early 20th century. This particular volume presents a variety of thrilling and chilling tales, showcasing the genre of weird fiction which often delves into the uncanny, the supernatural, and the bizarre. It features a range of characters, including intriguing figures like Colonel Knight and Ah Wing, who navigate treacherous circumstances filled with suspense and intrigue.  The opening of \"Weird Tales\" introduces readers to a m\u00e9lange of literary offerings with a particu"
+  },
+  {
+    "id": "245",
+    "title": "Life on the Mississippi",
+    "author": "Mark Twain",
+    "genre": "history",
+    "born": 1835,
+    "downloads": 20773,
+    "summary": "\"Life on the Mississippi\" by Mark Twain is a memoir and travel book published in 1883. It recounts Twain's experiences as a young steamboat pilot's apprentice on the Mississippi River before the Civil War, detailing the art of navigating the ever-changing waters. The second half chronicles his return journey decades later, observing how railroads, growing cities, and time have transformed the river and its culture. Blending personal history with tall tales and social commentary, Twain captures a vanishing era of American river life."
+  },
+  {
+    "id": "70008",
+    "title": "Unnatural death",
+    "author": "Dorothy L. (Dorothy Leigh) Sayers",
+    "genre": "mystery",
+    "born": 1893,
+    "downloads": 20705,
+    "summary": "\"Unnatural Death\" by Dorothy L. Sayers is a mystery novel published in 1927. Lord Peter Wimsey investigates the seemingly natural death of an elderly cancer patient, despite no evidence of foul play. When witnesses begin dying mysteriously and a closer relative surfaces who would inherit under new property laws, Wimsey uncovers a chilling pattern. With help from private investigator Miss Climpson, he pursues a cunning killer using an ingenious murder method\u2014but the trail leads to unexpected connections and deadly disguises."
+  },
+  {
+    "id": "1155",
+    "title": "The Secret Adversary",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "born": 1890,
+    "downloads": 20657,
+    "summary": "\"The Secret Adversary\" by Agatha Christie is a detective novel published in January 1922. Two unemployed young friends, Tommy and Tuppence, form a business seeking adventure and quickly find themselves entangled in a dangerous conspiracy involving a missing woman, a secret treaty from the Lusitania, and a mysterious criminal mastermind known only as \"Mr. Brown.\" Their investigation leads them through deception, kidnapping, and betrayal as they race to recover the treaty before it destabilizes the British government."
+  },
+  {
+    "id": "132",
+    "title": "The Art of War",
+    "author": "active 6th century B.C. Sunzi",
+    "genre": "history",
+    "born": null,
+    "downloads": 20613,
+    "summary": "\"The Art of War\" by active 6th century B.C. Sunzi is an ancient Chinese military treatise dating from the 5th century BC. Composed of 13 chapters, this influential work explores military strategy, tactics, intelligence operations, and the art of warfare. For nearly 1,500 years, it served as the lead text in China's Seven Military Classics. The treatise has shaped military thinking worldwide, inspiring leaders from Mao Zedong to Douglas MacArthur with its timeless principles of strategy and discipline."
+  },
+  {
+    "id": "47715",
+    "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 7 of 9]",
+    "author": "William Shakespeare",
+    "genre": "drama",
+    "born": 1564,
+    "downloads": 20469,
+    "summary": "\"The Works of William Shakespeare [Cambridge Edition] [Vol. 7 of 9]\" by Shakespeare is a critical edition published between 1863 and 1866. This volume forms part of the landmark Cambridge Shakespeare series, edited by William George Clark, William Aldis Wright, and John Glover. Using the First Folio as their base text, the editors collated multiple early sources and modernized spelling while preserving Shakespeare's original grammar and metre. Each play includes detailed textual notes and variant readings from different early editions."
+  },
+  {
+    "id": "996",
+    "title": "Don Quixote",
+    "author": "Miguel de Cervantes Saavedra",
+    "genre": "romance",
+    "born": 1547,
+    "downloads": 20435,
+    "summary": "\"Don Quixote\" by Miguel de Cervantes Saavedra is a Spanish novel published in two parts in 1605 and 1615. Considered the first modern novel, it follows Alonso Quijano, a man who reads so many chivalric romances that he loses his mind and reinvents himself as the knight-errant Don Quixote. Accompanied by his earthy squire Sancho Panza, he embarks on misguided adventures, mistaking windmills for giants and inns for castles, determined to revive chivalry in a world that has moved on."
+  },
+  {
+    "id": "103",
+    "title": "Around the World in Eighty Days",
+    "author": "Jules Verne",
+    "genre": "adventure",
+    "born": 1828,
+    "downloads": 20292,
+    "summary": "\"Around the World in Eighty Days\" by Jules Verne is an adventure novel published in 1872. When London gentleman Phileas Fogg wagers half his fortune that he can circle the globe in eighty days, he embarks on a race against time with his French valet Passepartout. Their journey becomes complicated when a detective mistakes Fogg for a bank robber and pursues them across continents. Along the way, they rescue a young woman and face numerous obstacles that threaten their tight deadline."
+  }
+]
