@@ -34,6 +34,15 @@ Also done:
 - `X-Test-User` and `POST /test/reset` exist only in the test app of each server. Each
   language track checks the built gem, wheel or Composer archive with `grep` before the merge.
 
+## Track merges
+
+| Track | Branch                  | State                                                        |
+| ----- | ----------------------- | ------------------------------------------------------------ |
+| Rails | `feat/joe/scribe-rails` | Merged. M9 commands and tokens. 86 RSpec examples. ADR 0060. |
+
+Last full gate (after the Rails merge): all 11 steps pass. RSpec 86 examples; conformance 103
+cases (the fake server and provider, and 32 Rails cases).
+
 ## The tracks
 
 Each track works in its own worktree on `feat/joe/scribe-<track>`, owns only its files, runs
@@ -58,24 +67,24 @@ Neon project), M13 (site, guide, stories) and M14 (release tooling in `~/.claude
 
 ## Milestones
 
-| Milestone                           | State |
-| ----------------------------------- | ----- |
-| Plan                                | done  |
-| M0 Scaffold, protocol, test support | done  |
-| M1 Search core, in-browser provider |       |
-| M2 Search UI                        |       |
-| M3 Palette                          |       |
-| M4 Node command server, client      |       |
-| M5 Undo, redo, history              |       |
-| M6 Hosted search adapters           |       |
-| M7 Postgres search                  |       |
-| M8 Scoped keys, indexers (Node)     |       |
-| M9 Rails                            |       |
-| M10 Django, FastAPI                 |       |
-| M11 Laravel                         |       |
-| M12 Neon demo backend               |       |
-| M13 Site, guide, stories            |       |
-| M14 Release tooling                 |       |
+| Milestone                           | State                                                |
+| ----------------------------------- | ---------------------------------------------------- |
+| Plan                                | done                                                 |
+| M0 Scaffold, protocol, test support | done                                                 |
+| M1 Search core, in-browser provider |                                                      |
+| M2 Search UI                        |                                                      |
+| M3 Palette                          |                                                      |
+| M4 Node command server, client      |                                                      |
+| M5 Undo, redo, history              |                                                      |
+| M6 Hosted search adapters           |                                                      |
+| M7 Postgres search                  |                                                      |
+| M8 Scoped keys, indexers (Node)     |                                                      |
+| M9 Rails                            | commands, tokens (search endpoint, indexers: wave 2) |
+| M10 Django, FastAPI                 |                                                      |
+| M11 Laravel                         |                                                      |
+| M12 Neon demo backend               |                                                      |
+| M13 Site, guide, stories            |                                                      |
+| M14 Release tooling                 |                                                      |
 
 ## Machine notes
 

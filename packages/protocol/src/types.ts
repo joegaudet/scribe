@@ -1,7 +1,7 @@
 /**
  * The Scribe command protocol (ADR 0009). JSON:API documents over HTTP. Every command server
- * speaks it, and `@scribe-ts/conformance` checks it. `docs/protocol.openapi.yaml` is the same
- * contract for readers that are not TypeScript.
+ * speaks it, and `@scribe-ts/conformance` checks it. `docs/protocol.md` is the same contract for
+ * readers that are not TypeScript.
  *
  * This module has no runtime dependency and imports nothing from Ember.
  */

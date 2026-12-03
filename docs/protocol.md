@@ -61,7 +61,8 @@ The server checks, in this order:
 The body is `{ "data": { "type": "undos", "attributes": { "entry": "<history entry id>" } } }`.
 An undo reverts all commands of the group of the entry, newest change first. It is refused
 with 409 `stale` when a record is not at its logged `versionAfter`, and with 409
-`not-writable` when the entry is already undone (or, for a redo, not undone).
+`not-writable` when the entry is already undone (or, for a redo, not undone). An entry that does
+not exist gives 404 `not-found`.
 
 ## Headers
 
