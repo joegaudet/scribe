@@ -115,3 +115,24 @@ it('reindexes one index or all indexes with the Artisan command', function () {
 
     $this->artisan('scribe:reindex', ['index' => 'nope'])->assertFailed();
 });
+
+it('updates the index when an undo writes the record back', function () {
+    $engine = new class implements Engine
+    {
+        public array $titles = [];
+
+        public function upsert(array $documents): void
+        {
+            $this->titles = [...$this->titles, ...array_column($documents, 'title')];
+        }
+
+        public function delete(array $ids): void {}
+    };
+    Scribe::indexer('notes', noteIndexer($engine));
+
+    $group = '00000000-0000-4000-8000-000000000009';
+    $this->postJson('/scribe/command-runs', runBody('note.rename', ['title' => 'Alpha 2'], ['note' => '1']), api(['X-Command-Group' => $group]))->assertStatus(201);
+    $this->postJson('/scribe/undos', ['data' => ['type' => 'undos', 'attributes' => ['entry' => $group]]], api())->assertSuccessful();
+
+    expect($engine->titles)->toBe(['Alpha 2', 'Alpha']);
+});

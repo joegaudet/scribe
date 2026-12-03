@@ -129,7 +129,7 @@ use Scribe\Laravel\Search\SearchIndex;
 Scribe::searchIndex('books', new SearchIndex(
     table: 'books',
     searchable: ['title', 'author'],   // the most important field first
-    facets: ['genre'],
+    facets: ['genre', 'owner'],
     sortable: ['year', 'pages'],
     strategy: 'hybrid',                // fts, vector or hybrid
     vector: 'embedding',               // the pgvector column
@@ -144,8 +144,8 @@ Scribe::searchIndex('books', new SearchIndex(
   `word_similarity`. The order is `ts_rank_cd`.
 - `vector`: pgvector cosine distance to `semantic.vector`. The host makes the vector (ADR 0004).
 - `hybrid`: the `fts` list and the vector list, mixed with reciprocal rank fusion.
-- The policy filter of a user is joined to the query filter with "and". A refusal of `allowed`
-  or of the Gate ability gives 403.
+- The policy filter of a user is joined to the query filter with "and". Its fields must be
+  fields of the index. A refusal of `allowed` or of the Gate ability gives 403.
 - `connection` sets the database connection of an index. The default is the default connection.
 - `SearchIndex::tsvectorColumnSql('books', ['title', 'author'])` gives the SQL of a stored
   tsvector column with a GIN index. Give its name as `tsvector: 'search'`. Postgres keeps a
@@ -170,6 +170,7 @@ Scribe::indexer('books', new Indexer(
 
 - `Scribe::indexer()` adds model hooks: a save upserts the document, and a delete deletes it,
   after the commit of the transaction.
+- The undo and redo of Scribe write through Eloquent, so they also update the index.
 - `php artisan scribe:reindex [books]` sends all records again, in batches.
 - `reindex()` gives its progress to a closure. In a queued job of a command (`TracksRun`), that
   is the job hook: `$indexer->reindex(fn (float $p) => $this->progress($p))`.
