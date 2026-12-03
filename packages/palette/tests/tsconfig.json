@@ -5,6 +5,9 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "rootDir": "..",
-    "types": ["ember-source/types", "@glint/ember-tsc/types"]
+    "types": ["ember-source/types", "@glint/ember-tsc/types"],
+    "paths": {
+      "@scribe-ts/test-support": ["../../test-support/dist/index.d.ts"]
+    }
   }
 }

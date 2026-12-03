@@ -8,6 +8,8 @@ export default {
   plugins: [
     addon.publicEntrypoints(['index.js']),
     addon.dependencies(),
+    // The palette styles: the component imports the CSS file, and the app bundles it.
+    addon.keepAssets(['**/*.css']),
     babel({ extensions: ['.js', '.gjs', '.ts', '.gts'], babelHelpers: 'bundled' }),
     addon.gjs(),
     addon.declarations(
