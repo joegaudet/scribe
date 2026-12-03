@@ -1,2 +1,8 @@
-/** The name of this package. The real exports come in a later milestone. */
-export const PACKAGE_NAME = '@scribe-ts/palette'
+export * from './command'
+export * from './context'
+export * from './keys'
+export * from './machine'
+export * from './recents'
+export * from './scorer'
+export * from './server-commands'
+export * from './undo-stack'

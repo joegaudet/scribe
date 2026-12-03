@@ -1,0 +1,109 @@
+import type { CommandResource, JsonSchema } from '@scribe-ts/protocol'
+import type { SearchProvider } from '@scribe-ts/core'
+import type { CommandsClient } from '@scribe-ts/commands-client'
+import type { Command, OptionLoader, Step } from './command'
+
+export interface ServerConfig {
+  client: CommandsClient
+  /** The log scope of a run (`<kind>:<id>`), for undo. Null: the run is not on the undo stack. */
+  scope?: (context: Record<string, string>) => string | null
+  /** The providers of the steps with `source: 'search'`, by index name. */
+  providers?: Record<string, SearchProvider>
+}
+
+type Property = { type?: string; title?: string; enum?: unknown[] }
+
+const propertiesOf = (schema: JsonSchema) =>
+  (schema['properties'] ?? {}) as Record<string, Property | undefined>
+
+/** A step for a typed value: the one option is the typed text, or the values of an `enum`. */
+function schemaStep(name: string, property: Property | undefined): Step {
+  const options: OptionLoader = async q => {
+    if (property?.enum)
+      return {
+        options: property.enum
+          .map(String)
+          .filter(value => value.toLowerCase().includes(q.toLowerCase()))
+          .map(value => ({ label: value, value })),
+        next: null,
+      }
+    return { options: q.trim() ? [{ label: q, value: q }] : [], next: null }
+  }
+  return { name, title: property?.title ?? name, options }
+}
+
+/** A value of the type that the schema asks for. The palette keeps each value as text. */
+function coerce(value: string, property: Property | undefined): unknown {
+  if (property?.type === 'number' || property?.type === 'integer') return Number(value)
+  if (property?.type === 'boolean') return value === 'true'
+  return value
+}
+
+/**
+ * A palette command of a catalog resource. Its steps come from the server steps, and then from
+ * the required arguments of the JSON Schema that no step gives.
+ */
+export function serverCommand(resource: CommandResource, config: ServerConfig): Command {
+  const { client } = config
+  const { attributes } = resource
+  const properties = propertiesOf(attributes.arguments)
+  const steps: Step[] = (attributes.steps ?? []).map(step => {
+    const base = { name: step.name, title: step.title, preview: step.preview ?? false }
+    if (step.source === 'server') {
+      const options: OptionLoader = async (q, { cursor }) => {
+        const page = cursor
+          ? await client.more(cursor)
+          : await client.options(resource.id, step.name, { q })
+        return { options: page.options.map(o => o.attributes), next: page.next }
+      }
+      return { ...base, options }
+    }
+    if (step.source === 'search') {
+      const provider = config.providers?.[step.index ?? '']
+      if (provider) return { ...base, options: { search: provider, index: step.index ?? '' } }
+      const missing: OptionLoader = () =>
+        Promise.reject(new Error(`No search provider for the index "${step.index ?? ''}".`))
+      return { ...base, options: missing }
+    }
+    return { ...schemaStep(step.name, properties[step.name]), ...base }
+  })
+  const required = (attributes.arguments['required'] ?? []) as string[]
+  for (const name of required)
+    if (!steps.some(step => step.name === name)) steps.push(schemaStep(name, properties[name]))
+
+  return {
+    id: resource.id,
+    title: attributes.title,
+    ...(attributes.section ? { section: attributes.section } : {}),
+    ...(attributes.aliases ? { aliases: attributes.aliases } : {}),
+    ...(attributes.keys ? { keys: attributes.keys } : {}),
+    ...(attributes.needs ? { needs: attributes.needs } : {}),
+    ...(steps.length ? { steps } : {}),
+    async run({ args, context, signal, group, progress, logged }) {
+      const scope = config.scope?.(context) ?? null
+      const values = Object.fromEntries(
+        Object.entries(args).map(([name, value]) => [name, coerce(value, properties[name])]),
+      )
+      const outcome = await client.run({
+        command: resource.id,
+        arguments: values,
+        context: Object.fromEntries((attributes.needs ?? []).map(key => [key, context[key] ?? ''])),
+        scope,
+        group,
+      })
+      let run = outcome.run
+      if (outcome.status === 202)
+        run = await client.wait(run, {
+          signal,
+          onProgress: r => progress(r.attributes.progress ?? 0),
+        })
+      if (run.attributes.status === 'failed')
+        throw new Error(
+          run.attributes.error?.detail ?? run.attributes.error?.title ?? 'The command failed.',
+        )
+      if (attributes.undoable && scope && outcome.seq !== null)
+        logged({ scope, group, seq: outcome.seq })
+      return run.attributes.result
+    },
+  }
+}
