@@ -99,6 +99,34 @@ describe('algolia()', () => {
     ])
   })
 
+  it('gives the facet counts, the 1-based page and the hits', async () => {
+    const { fetch } = canned(200, {
+      ...EMPTY,
+      hits: [
+        { objectID: '7', title: 'X', _highlightResult: { title: { value: '\uE000X\uE001' } } },
+      ],
+      nbHits: 1,
+      page: 1,
+      facets: { genre: { mystery: 3, classic: 1 } },
+    })
+    const result = await algolia({ baseUrl: '', fetch }).search('books', {
+      q: 'x',
+      facets: ['genre'],
+    })
+    expect(result.facets).toEqual({
+      genre: [
+        { value: 'mystery', count: 3 },
+        { value: 'classic', count: 1 },
+      ],
+    })
+    expect(result.page).toBe(2)
+    expect(result.hits[0]).toMatchObject({
+      id: '7',
+      document: { id: '7', title: 'X' },
+      highlights: { title: [{ text: 'X', match: true }] },
+    })
+  })
+
   it('throws unsupported for a vector query', async () => {
     await expect(
       algolia({ baseUrl: '', fetch: canned(200, EMPTY).fetch }).search('books', {
