@@ -1,2 +1,10 @@
-// The search harnesses. The search milestone adds them here and exports them from this file.
-export {}
+// The harnesses of the `<Search>` parts of `@scribe-ts/ember`. Each extends `ScribeHarness`.
+export { SearchHarness } from './search.harness'
+export { SearchInputHarness } from './search-input.harness'
+export { SearchResultsHarness } from './search-results.harness'
+export { SearchHitHarness } from './search-hit.harness'
+export { SearchHighlightHarness } from './search-highlight.harness'
+export { SearchFacetsHarness } from './search-facets.harness'
+export { SearchPaginationHarness } from './search-pagination.harness'
+export { SearchEmptyHarness } from './search-empty.harness'
+export { SearchErrorHarness } from './search-error.harness'
