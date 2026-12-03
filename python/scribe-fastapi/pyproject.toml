@@ -6,14 +6,22 @@ readme = "README.md"
 license = "MIT"
 authors = [{ name = "Joe Gaudet", email = "joe@joegaudet.com" }]
 requires-python = ">=3.11"
-dependencies = ["fastapi>=0.115", "sqlalchemy>=2.0"]
+dependencies = [
+    "fastapi>=0.121",
+    "jsonschema>=4.21",
+    "sqlalchemy>=2.0",
+]
 
 [project.urls]
 Homepage = "https://joegaudet.com/scribe/"
 Source = "https://github.com/joegaudet/scribe/tree/main/python/scribe-fastapi"
 
 [dependency-groups]
-dev = ["pytest>=8.3"]
+dev = [
+    "httpx2>=2.17.1",
+    "pytest>=8.3",
+    "uvicorn>=0.30",
+]
 
 [build-system]
 requires = ["hatchling>=1.27"]
@@ -22,5 +30,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/scribe_fastapi"]
 
+# The tests and the conformance app stay out of the sdist and the wheel.
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
