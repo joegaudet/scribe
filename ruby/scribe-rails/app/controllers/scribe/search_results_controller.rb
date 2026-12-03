@@ -1,0 +1,98 @@
+# frozen_string_literal: true
+
+module Scribe
+  # `POST /search-results` (docs/protocol.md, "Search"). It checks each search first, and runs
+  # the searches only when all of them are valid.
+  class SearchResultsController < ApplicationController
+    OPS = %w[eq neq in nin lt lte gt gte].freeze
+
+    def create
+      items = document.is_a?(Hash) && document["data"].is_a?(Array) ? document["data"] : []
+      invalid!("/data", "data is a list of searches") if items.empty?
+      searches = items.each_with_index.map { |item, n| prepare(item, n) }
+      results = searches.map do |config, query|
+        config[:index].search(query)
+      rescue Search::Error => e
+        raise HttpError.one(422, e.kind == :unsupported ? "unsupported" : "invalid-arguments", e.message)
+      rescue ActiveRecord::StatementInvalid => e
+        raise HttpError.one(422, "invalid-arguments", "The search failed", detail: e.message)
+      end
+      render_document(200, { data: results.each_with_index.map do |result, n|
+        { type: "search-results", id: n.to_s, attributes: result }
+      end })
+    end
+
+    private
+
+    def prepare(item, n)
+      attributes = item.is_a?(Hash) && item["attributes"].is_a?(Hash) ? item["attributes"] : {}
+      name = attributes["index"].to_s
+      config = Scribe.config.search&.[](name)
+      unless config
+        raise HttpError.one(404, "not-found", "Index #{name} does not exist",
+                            source: { pointer: "/data/#{n}/attributes/index" })
+      end
+      forbidden! unless config[:allowed].nil? || config[:allowed].call(scribe_user)
+      query = check_query(config[:index].schema, attributes["query"], "/data/#{n}/attributes/query")
+      # The policy filter comes after the check: it can name a column that is not in the schema.
+      policy = config[:filter]&.call(scribe_user)&.deep_stringify_keys
+      query["filter"] = query["filter"] ? { "and" => [policy, query["filter"]] } : policy if policy
+      [config, query]
+    end
+
+    def invalid!(pointer, detail)
+      raise HttpError.one(422, "invalid-arguments", "Invalid query", detail: detail, source: { pointer: pointer })
+    end
+
+    def check_query(schema, value, pointer)
+      invalid!(pointer, "query is an object") unless value.is_a?(Hash)
+      query = value.dup
+      invalid!("#{pointer}/q", "q is a string") unless query["q"].is_a?(String)
+      searchable = schema[:searchable]
+      check_names(query["facets"], schema[:facets], "#{pointer}/facets")
+      check_names(query["fields"], searchable, "#{pointer}/fields")
+      check_names(query["highlight"], searchable, "#{pointer}/highlight")
+      sort = query["sort"]
+      invalid!("#{pointer}/sort", "a list of sort fields") unless sort.nil? || sort.is_a?(Array)
+      Array(sort).each_with_index do |s, i|
+        next if s.is_a?(Hash) && ["id", *schema[:sortable]].include?(s["field"]) && %w[asc desc].include?(s["direction"])
+
+        invalid!("#{pointer}/sort/#{i}", "the index cannot sort by #{s.is_a?(Hash) ? s['field'] : s}")
+      end
+      { "page" => nil, "perPage" => 250 }.each do |name, max|
+        n = query[name]
+        next if n.nil? || (n.is_a?(Integer) && n >= 1 && (max.nil? || n <= max))
+
+        invalid!("#{pointer}/#{name}", "#{name} is a positive integer")
+      end
+      known = ["id", *searchable, *schema[:facets], *schema[:sortable]]
+      check_filter(query["filter"], known, "#{pointer}/filter") if query["filter"]
+      query
+    end
+
+    def check_names(names, allowed, pointer)
+      return if names.nil? || names == false
+      invalid!(pointer, "a list of field names") unless names.is_a?(Array)
+
+      names.each_with_index do |name, i|
+        invalid!("#{pointer}/#{i}", "the index has no field #{name}") unless allowed.include?(name.to_s)
+      end
+    end
+
+    def check_filter(filter, known, pointer)
+      invalid!(pointer, "a filter") unless filter.is_a?(Hash)
+      %w[and or].each do |group|
+        next unless filter[group].is_a?(Array)
+
+        return filter[group].each_with_index { |f, i| check_filter(f, known, "#{pointer}/#{group}/#{i}") }
+      end
+      return check_filter(filter["not"], known, "#{pointer}/not") if filter.key?("not")
+
+      invalid!("#{pointer}/field", "the index has no field #{filter['field']}") unless known.include?(filter["field"])
+      invalid!("#{pointer}/op", "no operator #{filter['op']}") unless OPS.include?(filter["op"])
+      return unless %w[in nin].include?(filter["op"]) != filter["value"].is_a?(Array)
+
+      invalid!("#{pointer}/value", "in and nin take a list, the other operators one value")
+    end
+  end
+end

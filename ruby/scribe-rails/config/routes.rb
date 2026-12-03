@@ -10,6 +10,7 @@ Scribe::Rails::Engine.routes.draw do
     get "history-entries", to: "history#index"
     post "undos", to: "history#undo"
     post "redos", to: "history#redo"
+    post "search-results", to: "search_results#create"
     post "search-tokens", to: "search_tokens#create"
   end
 end

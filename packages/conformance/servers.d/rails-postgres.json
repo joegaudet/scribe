@@ -8,5 +8,6 @@
   "env": { "RAILS_ENV": "test", "SCRIBE_DUMMY_PG": "1" },
   "requires": ["SCRIBE_RAILS_PG_URL"],
   "timeout": 120,
+  "search": { "features": ["text", "facets", "highlight", "typo", "sort", "filters", "vector"] },
   "tokens": true
 }

@@ -12,6 +12,11 @@ module Scribe
     # Token minting (ADR 0002): `keys`, `indexes`, `filter` (a proc of the user), and the
     # optional `allowed` (a proc of the user, the provider and the index) and `ttl` (seconds).
     attr_accessor :tokens
+    # The indexes of `POST /search-results`, by name. Each value has `index` (for example a
+    # `Scribe::Search::PostgresIndex`), and the optional policy hooks `allowed` (a proc of the
+    # user; false gives 403) and `filter` (a proc of the user that gives a filter, joined to the
+    # query filter with `and`).
+    attr_accessor :search
 
     def initialize
       @commands = []
@@ -20,6 +25,7 @@ module Scribe
       end
       @user_id = ->(user) { user.respond_to?(:id) ? user.id.to_s : user&.to_s }
       @tokens = nil
+      @search = {}
       @reverters = {}
     end
 

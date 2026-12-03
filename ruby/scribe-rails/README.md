@@ -3,8 +3,7 @@
 Scribe for Rails: the command server, the command log with undo, the search endpoint, scoped
 search keys and indexers.
 
-Part of [Scribe](https://joegaudet.com/scribe/). Not released yet. The search endpoint and the
-indexers come in a later milestone.
+Part of [Scribe](https://joegaudet.com/scribe/). Not released yet.
 
 ## Install
 
@@ -47,6 +46,34 @@ end
 ```
 
 `keys` can have `typesense`, `meilisearch` (`{ key:, uid: }`) and `algolia`.
+
+## Search
+
+`POST /search-results` searches the indexes in `config.search` (ADR 0003, 0061). The
+Postgres index needs the `pg_trgm` extension, and `vector` (pgvector) for a vector column.
+
+```ruby
+Scribe.configure do |config|
+  config.search = {
+    "books" => {
+      index: Scribe::Search::PostgresIndex.new(
+        table: "books",
+        strategy: "hybrid", # or "fts", "vector"
+        schema: { searchable: %w[title author], facets: %w[genre], sortable: %w[year], vector: "embedding" }
+      ),
+      allowed: ->(user) { user.present? },                              # false gives 403
+      filter: ->(user) { { field: "owner", op: "eq", value: user.id.to_s } } # joined with "and"
+    }
+  }
+end
+```
+
+The table has a text column `id`. For a faster `fts`, add a stored tsvector column and give
+its name as `tsvector: "search"`:
+
+```ruby
+execute Scribe::Search::PostgresIndex.tsvector_column_sql(table: "books", fields: %w[title author])
+```
 
 ## Commands
 
@@ -129,3 +156,7 @@ bundle exec rspec
 
 `spec/dummy` is the conformance app of `docs/protocol.md`. `pnpm conformance` starts it on port
 4101 with SQLite. It is not in the gem.
+
+With `SCRIBE_RAILS_PG_URL` set, `pnpm conformance` also starts it on port 4111 with Postgres
+and the `books` search index, and `bundle exec rspec` also runs the specs with the tag
+`postgres`. The app drops all the tables of that database at boot.
