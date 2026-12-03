@@ -11,13 +11,17 @@ module Conformance
 
   module_function
 
+  # True for servers.d/rails-postgres.json.
+  def postgres? = ENV["SCRIBE_DUMMY_PG"] == "1"
+
   def database
     path = ENV.fetch("SCRIBE_DUMMY_DATABASE", "tmp/conformance.sqlite3")
     path == ":memory:" ? nil : File.expand_path(path, File.expand_path("..", __dir__))
   end
 
-  # Each boot starts from an empty database file.
+  # Each boot starts from an empty database: a new file, or empty Postgres tables.
   def remove_database!
+    return if postgres?
     return unless database
 
     FileUtils.mkdir_p(File.dirname(database))
@@ -26,14 +30,45 @@ module Conformance
 
   def migrate!
     ActiveRecord::Migration.verbose = false
+    if postgres?
+      connection = ActiveRecord::Base.connection
+      connection.tables.each { |table| connection.drop_table(table, force: :cascade) }
+    end
     paths = [Scribe::Rails::Engine.root.join("db/migrate").to_s, Rails.root.join("db/migrate").to_s]
     ActiveRecord::MigrationContext.new(paths).migrate
+    create_books! if postgres?
   end
 
   def reset!
     HeldQueue.clear
     [Scribe::Change, Scribe::LogEntry, Scribe::Run, Scribe::Reply, Note].each(&:delete_all)
     Note.insert_all(START)
+    load_books! if postgres?
+  end
+
+  # The `books` data set and schema of the search suite (docs/protocol.md).
+  BOOKS = JSON.parse(File.read(File.expand_path("../../../../../packages/conformance/fixtures/books.json", __dir__)))
+
+  # The `books` table of the search index, with a pgvector column. Only Postgres has it.
+  def create_books!
+    connection = ActiveRecord::Base.connection
+    %w[vector pg_trgm].each { |name| connection.execute("CREATE EXTENSION IF NOT EXISTS #{name}") }
+    connection.execute(<<~SQL)
+      CREATE TABLE books (
+        id text PRIMARY KEY, title text NOT NULL, author text NOT NULL, genre text NOT NULL,
+        year integer NOT NULL, pages integer NOT NULL, owner text, embedding vector(64)
+      )
+    SQL
+  end
+
+  def load_books!
+    connection = ActiveRecord::Base.connection
+    rows = BOOKS.fetch("books").map do |book|
+      values = [*book.values_at("id", "title", "author", "genre", "year", "pages"), "[#{book['embedding'].join(',')}]"]
+      "(#{values.map { |v| connection.quote(v) }.join(', ')})"
+    end
+    connection.execute("TRUNCATE books")
+    connection.execute("INSERT INTO books (id, title, author, genre, year, pages, embedding) VALUES #{rows.join(', ')}")
   end
 
   # Holds the jobs. `PerformOnPoll` performs one job before each poll of a run, so the steps of
