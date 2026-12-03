@@ -1,0 +1,179 @@
+// The conformance app of docs/protocol.md on `@scribe-ts/server`. It is a test app: the package
+// does not export it, and `X-Test-User` and `POST /test/reset` exist only here.
+import {
+  createServer,
+  defineCommand,
+  memoryStore,
+  record,
+  type CommandStore,
+  type JobMode,
+  type Row,
+  type ScribeServerConfig,
+  type SearchIndexConfig,
+} from '../../src/index.ts'
+
+interface Note extends Row {
+  title: string
+  body: string
+}
+
+const TITLE = { type: 'string', minLength: 1, maxLength: 80 }
+const START = [
+  { id: '1', title: 'Alpha', body: 'one' },
+  { id: '2', title: 'Beta', body: 'two' },
+  { id: '3', title: 'Gamma', body: 'three' },
+]
+
+export interface ConformanceOptions {
+  /** The log store. The default is `memoryStore()`. */
+  store?: CommandStore
+  /** Empties the log store on `POST /test/reset`. The default empties the memory store. */
+  reset?(): Promise<void>
+  jobs?: JobMode
+  search?: Record<string, SearchIndexConfig>
+}
+
+/** The conformance app. `fetch` serves the Scribe routes below `/scribe` and `POST /test/reset`. */
+export function conformanceServer(options: ConformanceOptions = {}) {
+  const notes = new Map<string, Note>()
+  const memory = memoryStore()
+  const store = options.store ?? memory
+  const resetLog = options.reset ?? (async () => memory.clear())
+  const seed = () => {
+    notes.clear()
+    for (const row of START) notes.set(row.id, { ...row, version: 1 })
+  }
+  seed()
+
+  const all = () =>
+    [...notes.values()].sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }))
+  const find = (id: string) => {
+    const note = notes.get(id)
+    if (!note) throw new Error(`No note ${id}`)
+    return note
+  }
+  const save = (before: Note | null, after: Note) => {
+    notes.set(after.id, after)
+    record('note', before, after)
+  }
+
+  const config: ScribeServerConfig = {
+    mount: '/scribe',
+    store,
+    jobs: options.jobs ?? 'poll',
+    user: request => ({ id: request.headers.get('x-test-user') || 'ada' }),
+    scope: () => 'notes:1',
+    reverters: {
+      note: {
+        find: id => notes.get(id) ?? null,
+        put: row => void notes.set(row.id, row as Note),
+        remove: id => void notes.delete(id),
+      },
+    },
+    ...(options.search ? { search: options.search } : {}),
+    tokens: {
+      keys: {
+        typesense: 'conformance-typesense-key',
+        meilisearch: { key: 'conformance-meili-key', uid: '00000000-0000-4000-8000-000000000001' },
+        algolia: 'conformance-algolia-key',
+      },
+      indexes: ['books'],
+      filter: user => ({ field: 'owner', op: 'eq', value: user?.id ?? '' }),
+      allowed: (user, provider) => !(user?.id === 'bob' && provider === 'algolia'),
+    },
+    commands: [
+      defineCommand({
+        id: 'nav.home',
+        title: 'Go to the home page',
+        section: 'go-to',
+        run: () => ({ href: '/' }),
+      }),
+      defineCommand({
+        id: 'note.create',
+        title: 'Create a note',
+        arguments: { type: 'object', properties: { title: TITLE }, required: ['title'] },
+        undoable: true,
+        run: ({ args }) => {
+          const ids = [...notes.keys()].map(Number)
+          const id = String(ids.length === 0 ? 1 : Math.max(...ids) + 1)
+          save(null, { id, title: String(args['title']), body: '', version: 1 })
+          return { id }
+        },
+      }),
+      defineCommand({
+        id: 'note.rename',
+        title: 'Rename the note',
+        needs: ['note'],
+        arguments: { type: 'object', properties: { title: TITLE }, required: ['title'] },
+        undoable: true,
+        run: ({ args, context, checkVersion }) => {
+          const note = find(String(context['note']))
+          checkVersion('note', note)
+          save(note, { ...note, title: String(args['title']), version: note.version + 1 })
+        },
+      }),
+      defineCommand({
+        id: 'note.delete',
+        title: 'Delete the note',
+        needs: ['note'],
+        undoable: true,
+        run: ({ context, checkVersion }) => {
+          const note = find(String(context['note']))
+          checkVersion('note', note)
+          notes.delete(note.id)
+          record('note', note, null)
+        },
+      }),
+      defineCommand({
+        id: 'note.open',
+        title: 'Open a note',
+        arguments: { type: 'object', properties: { note: { type: 'string' } }, required: ['note'] },
+        steps: [{ name: 'note', title: 'Choose a note', source: 'server', preview: true }],
+        options: ({ q }) =>
+          all()
+            .filter(note => note.title.toLowerCase().includes(q.toLowerCase()))
+            .map(note => ({
+              label: note.title,
+              value: note.id,
+              kind: 'Note',
+              preview: { body: note.body },
+            })),
+        run: ({ args }) => ({ href: `/notes/${String(args['note'])}` }),
+      }),
+      defineCommand({
+        id: 'note.export',
+        title: 'Export the notes',
+        async *job() {
+          yield 0.5
+          return { count: notes.size }
+        },
+      }),
+      defineCommand({
+        id: 'admin.purge',
+        title: 'Delete all notes',
+        undoable: true,
+        allowed: user => user?.id === 'ada',
+        run: () => {
+          for (const note of all()) {
+            notes.delete(note.id)
+            record('note', note, null)
+          }
+        },
+      }),
+    ],
+  }
+  const server = createServer(config)
+
+  return {
+    server,
+    async fetch(request: Request): Promise<Response> {
+      const url = new URL(request.url)
+      if (request.method === 'POST' && url.pathname === '/scribe/test/reset') {
+        seed()
+        await resetLog()
+        return new Response(null, { status: 204 })
+      }
+      return server.fetch(request)
+    },
+  }
+}

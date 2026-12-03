@@ -1,0 +1,9 @@
+{
+  "$comment": "The Node server (@scribe-ts/server) on the fastify adapter. The conformance app is in packages/server/tests/conformance.",
+  "name": "node-fastify",
+  "kind": "http",
+  "url": "http://127.0.0.1:4105/scribe",
+  "start": "node packages/server/tests/conformance/start.ts fastify 4105",
+  "cwd": ".",
+  "tokens": true
+}
