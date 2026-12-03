@@ -1,0 +1,11 @@
+{
+  "$comment": "The conformance app of scribe-rails (ruby/scribe-rails/spec/dummy), on SQLite.",
+  "name": "rails",
+  "kind": "http",
+  "url": "http://127.0.0.1:4101/scribe",
+  "start": "bundle exec puma -b tcp://127.0.0.1:4101 spec/dummy/config.ru",
+  "cwd": "ruby/scribe-rails",
+  "env": { "RAILS_ENV": "test" },
+  "timeout": 120,
+  "tokens": true
+}
