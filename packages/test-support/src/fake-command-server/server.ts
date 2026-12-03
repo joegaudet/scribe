@@ -8,9 +8,17 @@ import {
   type HistoryEntryAttributes,
   type RunStatus,
 } from '@scribe-ts/protocol'
+import { SearchError, type Filter, type SearchQuery } from '@scribe-ts/core'
 import { checkSchema } from './schema'
+import { mintToken } from './tokens'
 import { FakeStore, StaleError, type Row } from './store'
-import type { FakeCommand, FakeServerConfig, JobStep } from './types'
+import type {
+  FakeCommand,
+  FakeSearchIndex,
+  FakeServerConfig,
+  JobStep,
+  TokenProvider,
+} from './types'
 
 interface LoggedCommand {
   seq: number
@@ -133,6 +141,8 @@ export class FakeCommandServer {
     if (method === 'GET' && path === '/history-entries') return this.history(q)
     if (method === 'POST' && (path === '/undos' || path === '/redos'))
       return this.undoOrRedo(user, request, path === '/undos')
+    if (method === 'POST' && path === '/search-results') return this.searchResults(user, request)
+    if (method === 'POST' && path === '/search-tokens') return this.searchTokens(user, request)
     throw notFound(`${method} ${path}`)
   }
 
@@ -504,6 +514,95 @@ export class FakeCommandServer {
     }
   }
 
+  // --- search ------------------------------------------------------------------------------
+
+  private async searchResults(user: string, request: Request): Promise<Response> {
+    const body = (await request.json().catch(() => null)) as { data?: unknown } | null
+    const items = Array.isArray(body?.data) ? (body.data as unknown[]) : []
+    if (items.length === 0)
+      throw new HttpError(422, [
+        error(422, 'invalid-arguments', 'data is a list of searches', {
+          source: { pointer: '/data' },
+        }),
+      ])
+    const searches = items.map((item, n) => {
+      const attributes = ((item as { attributes?: unknown } | null)?.attributes ?? {}) as {
+        index?: unknown
+        query?: unknown
+      }
+      const name = String(attributes.index ?? '')
+      const index = this.config.search?.[name]
+      if (!index)
+        throw new HttpError(404, [
+          error(404, 'not-found', `Index ${name} does not exist`, {
+            source: { pointer: `/data/${n}/attributes/index` },
+          }),
+        ])
+      if (!(index.allowed?.(user) ?? true))
+        throw new HttpError(403, [error(403, 'forbidden', 'Not allowed')])
+      const query = checkQuery(index, attributes.query, `/data/${n}/attributes/query`)
+      const policy = index.filter?.(user)
+      if (policy) query.filter = query.filter ? { and: [policy, query.filter] } : policy
+      return { name, index, query }
+    })
+    let results
+    try {
+      results = await Promise.all(searches.map(s => s.index.provider.search(s.name, s.query)))
+    } catch (caught) {
+      if (!(caught instanceof SearchError)) throw caught
+      if (caught.kind === 'unsupported')
+        throw new HttpError(422, [error(422, 'unsupported', caught.message)])
+      throw new HttpError(422, [error(422, 'invalid-arguments', caught.message)])
+    }
+    const data = results.map((result, n) => ({
+      type: 'search-results',
+      id: String(n),
+      attributes: {
+        hits: result.hits.map(hit => ({
+          id: hit.id,
+          document: hit.document,
+          score: hit.score,
+          highlights: hit.highlights,
+        })),
+        total: result.total,
+        totalExact: result.totalExact,
+        page: result.page,
+        perPage: result.perPage,
+        facets: result.facets,
+        tookMs: result.tookMs,
+      },
+    }))
+    return this.json(200, { data })
+  }
+
+  private async searchTokens(user: string, request: Request): Promise<Response> {
+    const body = (await request.json().catch(() => null)) as {
+      data?: { attributes?: { provider?: unknown; index?: unknown } }
+    } | null
+    const provider = String(body?.data?.attributes?.provider ?? '')
+    const index = String(body?.data?.attributes?.index ?? '')
+    const tokens = this.config.tokens
+    if (!tokens || !isTokenProvider(provider) || !tokens.keys[provider])
+      throw notFound(`Token minting for ${provider}`)
+    if (!tokens.indexes.includes(index)) throw notFound(`Index ${index}`)
+    if (!(tokens.allowed?.(user, provider, index) ?? true))
+      throw new HttpError(403, [error(403, 'forbidden', 'Not allowed')])
+    const expiresAt = Math.floor(Date.now() / 1000) + (tokens.ttl ?? 3600)
+    const token = await mintToken(tokens, provider, index, user, expiresAt)
+    return this.json(201, {
+      data: {
+        type: 'search-tokens',
+        id: `${provider}:${index}:${user}`,
+        attributes: {
+          provider,
+          index,
+          token,
+          expiresAt: new Date(expiresAt * 1000).toISOString(),
+        },
+      },
+    })
+  }
+
   // --- helpers ------------------------------------------------------------------------------
 
   private command(id: string): FakeCommand {
@@ -534,4 +633,46 @@ export class FakeCommandServer {
     if (seq !== null) headers.set(HEADERS.seq, String(seq))
     return new Response(JSON.stringify(body), { status, headers })
   }
+}
+
+const TOKEN_PROVIDERS: readonly string[] = ['typesense', 'meilisearch', 'algolia']
+const isTokenProvider = (name: string): name is TokenProvider => TOKEN_PROVIDERS.includes(name)
+
+const invalid = (pointer: string, detail: string) =>
+  new HttpError(422, [
+    error(422, 'invalid-arguments', 'Invalid query', { detail, source: { pointer } }),
+  ])
+
+/** Checks a query of the search endpoint against the fields of the index. */
+function checkQuery(index: FakeSearchIndex, value: unknown, pointer: string): SearchQuery {
+  if (!value || typeof value !== 'object') throw invalid(pointer, 'query is an object')
+  const query = { ...(value as SearchQuery) }
+  if (typeof query.q !== 'string') throw invalid(`${pointer}/q`, 'q is a string')
+  const { searchable, facets = [], sortable = [] } = index.schema
+  const known = new Set(['id', ...searchable, ...facets, ...sortable])
+  const check = (names: unknown, allowed: readonly string[], at: string) => {
+    if (names === undefined || names === false) return
+    if (!Array.isArray(names)) throw invalid(at, 'a list of field names')
+    for (const [i, name] of names.entries())
+      if (!allowed.includes(String(name)))
+        throw invalid(`${at}/${i}`, `the index has no field ${String(name)}`)
+  }
+  check(query.facets, facets, `${pointer}/facets`)
+  check(query.fields, searchable, `${pointer}/fields`)
+  check(query.highlight, searchable, `${pointer}/highlight`)
+  for (const [i, sort] of (query.sort ?? []).entries())
+    if (!['id', ...sortable].includes(sort.field) || !['asc', 'desc'].includes(sort.direction))
+      throw invalid(`${pointer}/sort/${i}`, `the index cannot sort by ${sort.field}`)
+  if (query.filter) checkFilter(query.filter, known, `${pointer}/filter`)
+  return query
+}
+
+function checkFilter(filter: Filter, known: Set<string>, pointer: string): void {
+  if ('and' in filter)
+    return filter.and.forEach((f, i) => checkFilter(f, known, `${pointer}/and/${i}`))
+  if ('or' in filter)
+    return filter.or.forEach((f, i) => checkFilter(f, known, `${pointer}/or/${i}`))
+  if ('not' in filter) return checkFilter(filter.not, known, `${pointer}/not`)
+  if (!known.has(filter.field))
+    throw invalid(`${pointer}/field`, `the index has no field ${filter.field}`)
 }

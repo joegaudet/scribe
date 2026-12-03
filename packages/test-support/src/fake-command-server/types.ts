@@ -4,6 +4,7 @@ import type {
   JsonSchema,
   RunStatus,
 } from '@scribe-ts/protocol'
+import type { Filter, SearchProvider } from '@scribe-ts/core'
 import type { FakeStore } from './store'
 
 /** What a command gets when it runs. */
@@ -55,4 +56,44 @@ export interface FakeServerConfig {
   testRoutes?: boolean
   /** The user of a request without `X-Test-User`. The default is `ada`. */
   defaultUser?: string
+  /** The indexes of `POST /search-results`, by name. */
+  search?: Record<string, FakeSearchIndex>
+  /** The token minting of `POST /search-tokens`. */
+  tokens?: FakeTokenConfig
+}
+
+/** One index of the search endpoint (`POST /search-results`). */
+export interface FakeSearchIndex {
+  provider: SearchProvider
+  /** The fields of the index. The server refuses a query on another field. */
+  schema: {
+    searchable: readonly string[]
+    facets?: readonly string[]
+    sortable?: readonly string[]
+    vector?: string
+  }
+  /** The policy hook: false gives 403. The default allows every user. */
+  allowed?(user: string): boolean
+  /** A filter for the user. The server joins it to the query filter with `and`. */
+  filter?(user: string): Filter | null
+}
+
+/** The providers that `POST /search-tokens` mints for (ADR 0002). */
+export type TokenProvider = 'typesense' | 'meilisearch' | 'algolia'
+
+export interface FakeTokenConfig {
+  /** The search key of each provider. Meilisearch also needs the uid of the key. */
+  keys: Partial<{
+    typesense: string
+    meilisearch: { key: string; uid: string }
+    algolia: string
+  }>
+  /** The indexes that a token can be for. */
+  indexes: string[]
+  /** The policy filter of the user. Only `eq` filters, joined with `and`. */
+  filter(user: string): Filter
+  /** The policy hook: false gives 403. The default allows every user. */
+  allowed?(user: string, provider: TokenProvider, index: string): boolean
+  /** The life of a token, in seconds. The default is 3600. */
+  ttl?: number
 }

@@ -4,4 +4,14 @@ export type { SchemaProblem } from './schema'
 export { FakeCommandServer } from './server'
 export { FakeStore, StaleError } from './store'
 export type { LastWrite, Row } from './store'
-export type { FakeCommand, FakeServerConfig, JobStep, RunContext, RunOutcome } from './types'
+export { mintToken } from './tokens'
+export type {
+  FakeCommand,
+  FakeSearchIndex,
+  FakeServerConfig,
+  FakeTokenConfig,
+  JobStep,
+  RunContext,
+  RunOutcome,
+  TokenProvider,
+} from './types'

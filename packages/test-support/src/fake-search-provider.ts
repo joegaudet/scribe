@@ -2,6 +2,7 @@ import {
   FEATURES,
   SearchError,
   type Doc,
+  type Embed,
   type Feature,
   type Filter,
   type HighlightPart,
@@ -17,17 +18,21 @@ export interface FakeIndex {
     searchable: readonly string[]
     facets?: readonly string[]
     sortable?: readonly string[]
+    /** The field with the vector of each document, for vector search. */
+    vector?: string
   }
   docs: Doc[]
 }
 
 export interface FakeSearchOptions {
-  /** The features that the fake says it has. The default is all except vector, hybrid and geo. */
+  /** The features that the fake says it has. The default is all except hybrid and geo. */
   supports?: Feature[]
   /** A delay in milliseconds before each answer, to test loading states. */
   delay?: number
   /** Makes the next searches fail with this error, once each. */
   failures?: SearchError[]
+  /** Makes the query vector when `semantic` has no `vector`. */
+  embed?: Embed
 }
 
 /** A field of a document, by name. */
@@ -72,8 +77,7 @@ export class FakeSearchProvider implements SearchProvider {
     private readonly indexes: Record<string, FakeIndex>,
     private readonly options: FakeSearchOptions = {},
   ) {
-    this.supports =
-      options.supports ?? FEATURES.filter(f => !['vector', 'hybrid', 'geo'].includes(f))
+    this.supports = options.supports ?? FEATURES.filter(f => !['hybrid', 'geo'].includes(f))
     this.failures = [...(options.failures ?? [])]
   }
 
@@ -102,10 +106,13 @@ export class FakeSearchProvider implements SearchProvider {
     const fields = query.fields ?? [...index.schema.searchable]
     const terms = words(query.q)
     const typo = query.typo ?? true
-    const scored = index.docs
-      .filter(doc => !query.filter || matches(doc, query.filter))
-      .map(doc => ({ doc, score: this.score(doc, fields, terms, typo) }))
-      .filter(entry => terms.length === 0 || entry.score > 0)
+    const vector = await this.queryVector(index, query)
+    const filtered = index.docs.filter(doc => !query.filter || matches(doc, query.filter))
+    const scored = vector
+      ? filtered.map(doc => ({ doc, score: cosine(vector, read(doc, index.schema.vector ?? '')) }))
+      : filtered
+          .map(doc => ({ doc, score: this.score(doc, fields, terms, typo) }))
+          .filter(entry => terms.length === 0 || entry.score > 0)
 
     const facets: SearchResult['facets'] = {}
     for (const field of query.facets ?? []) {
@@ -163,8 +170,20 @@ export class FakeSearchProvider implements SearchProvider {
     if (query.filter) needs.push('filters')
     if (query.facets?.length) needs.push('facets')
     if (query.sort?.length) needs.push('sort')
-    if (query.semantic) needs.push('vector')
+    // Typed words and a given vector together are a hybrid search. Typed words alone are
+    // embedded, so that is a vector search.
+    if (query.semantic)
+      needs.push(query.semantic.vector && words(query.q).length > 0 ? 'hybrid' : 'vector')
     return needs
+  }
+
+  /** The query vector of a vector search, or null for a keyword search. */
+  private async queryVector(index: FakeIndex, query: SearchQuery): Promise<number[] | null> {
+    if (!query.semantic) return null
+    if (!index.schema.vector) throw SearchError.unsupported(this.name, 'vector')
+    if (query.semantic.vector) return query.semantic.vector
+    if (!this.options.embed) throw SearchError.unsupported(this.name, 'vector')
+    return this.options.embed(query.q)
   }
 
   /** The number of query words that match, with the weight of the field (first field highest). */
@@ -199,6 +218,21 @@ export class FakeSearchProvider implements SearchProvider {
       })
     })
   }
+}
+
+/** The cosine similarity of the query vector and the vector of a document (0 if it has none). */
+function cosine(query: number[], value: unknown): number {
+  if (!Array.isArray(value)) return 0
+  let dot = 0
+  let a = 0
+  let b = 0
+  for (const [i, x] of query.entries()) {
+    const y = Number(value[i] ?? 0)
+    dot += x * y
+    a += x * x
+    b += y * y
+  }
+  return a === 0 || b === 0 ? 0 : dot / Math.sqrt(a * b)
 }
 
 function compare(a: unknown, b: unknown): number {

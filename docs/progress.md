@@ -11,34 +11,28 @@ Update this file at the end of each step. A new session starts here.
 - The search endpoint (`POST /search-results`) and `POST /search-tokens` are now in
   `docs/protocol.md`. The suites do not have cases for them yet (step 1 below).
 
-## Next: close the contract gaps, then start the tracks
+## Step 1: the contract gaps (done)
 
-Do these four steps on `feat/joe/scribe-v1` before any track starts. Each one stops two
-tracks from making different answers to the same question.
+The four steps and the "also before" items are done on `feat/joe/scribe-v1`. ADR 0017 has the
+decisions.
 
-1. **Search endpoint cases.** Add cases for `POST /search-results` and `POST /search-tokens` to
-   `@scribe-ts/conformance`, and make the fake command server pass them.
-2. **A `text` feature.** Add `'text'` to `FEATURES` in `@scribe-ts/core`, and tag each keyword
-   case with it. Add vector cases: a deterministic test `embed()` (feature hashing, 64
-   dimensions) in `@scribe-ts/conformance`, and a vector field for `BOOKS`. Then Pinecone and a
-   pure vector Postgres strategy can pass the suite.
-3. **One file for each track in the suites.** Replace `servers.json` with
-   `packages/conformance/servers.d/<name>.json`. Add a `providers.d/<name>.ts` folder for the
-   search suite. A provider is active only when its URL is set in the environment.
-4. **Protect the contracts.** Add these to the "do not edit" list in `CLAUDE.md`:
-   `packages/core/src`, `packages/protocol/src`, `packages/conformance/src` and `suite/` (but
-   not the drop-in folders), the root files of `packages/test-support/src` (but not
-   `harnesses/*`), `docs/protocol.md`, `docs-app/app/templates/meta.json`. A track that finds
-   a contract defect stops and reports it.
+1. **Search endpoint cases.** Done. `searchEndpointCases()` and `endpointProvider()` run on each
+   server entry with `search`. `tokenCases()` run on each entry with `tokens`. The fake server
+   passes all of them.
+2. **The `text` feature.** Done. Two vector cases, `embedText()`, and an `embedding` for each
+   book. `fixtures/books.json` has the data set for the other languages.
+3. **One file for each track.** Done. `packages/conformance/servers.d/<name>.json` and
+   `packages/conformance/suite/providers.d/<name>.ts`.
+4. **Protect the contracts.** Done. `CLAUDE.md` lists them.
 
-Also before the tracks start:
+Also done:
 
-- Install `pg` and `@types/pg` at the root, so no track changes `pnpm-lock.yaml`.
-- Fixed ports: Node 4100, Rails 4101, Django 4102, FastAPI 4103, Laravel 4104. Each Docker
-  user gets a container name prefix.
-- `X-Test-User` and `POST /test/reset` exist only in the test app of each server (Rails
-  `spec/dummy`, the Django or FastAPI test project, the Testbench workbench). They are never in
-  the gem, the wheel or the Composer package. Each track checks this with `grep`.
+- `pg` and `@types/pg` are at the root.
+- Fixed ports: Node 4100, Rails 4101, Django 4102, FastAPI 4103, Laravel 4104. Docker
+  container prefixes: `scribe-hosted-`, `scribe-node-`, `scribe-rails-`, `scribe-py-`,
+  `scribe-php-`.
+- `X-Test-User` and `POST /test/reset` exist only in the test app of each server. Each
+  language track checks the built gem, wheel or Composer archive with `grep` before the merge.
 
 ## The tracks
 

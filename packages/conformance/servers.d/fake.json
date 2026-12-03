@@ -1,0 +1,7 @@
+{
+  "$comment": "The fake command server of @scribe-ts/test-support. It runs in the test process.",
+  "name": "fake",
+  "kind": "in-process",
+  "search": { "features": ["text", "facets", "highlight", "typo", "sort", "filters", "vector"] },
+  "tokens": true
+}

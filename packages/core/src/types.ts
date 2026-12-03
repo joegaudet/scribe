@@ -12,8 +12,13 @@ export interface Doc {
   id: string
 }
 
-/** The features that a provider can have. A query that needs a missing feature gets an error. */
+/**
+ * The features that a provider can have. A query that needs a missing feature gets an error.
+ * `text` is keyword search: typed words, and an empty query that gives all documents. A
+ * vector-only provider (Pinecone) does not have it.
+ */
 export const FEATURES = [
+  'text',
   'facets',
   'highlight',
   'typo',

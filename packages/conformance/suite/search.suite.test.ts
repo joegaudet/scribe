@@ -1,22 +1,41 @@
-// `pnpm conformance`: each case of the search suite against each provider. The fake provider
-// runs here. Each adapter milestone adds its provider: a fixture provider in its own unit
-// tests, and the real engine here when its URL is set (ADR 0005).
-import { describe, it } from 'vitest'
+// `pnpm conformance`: each case of the search suite against each provider of `providers.d/`.
+// Each adapter track adds one file there. A provider runs only when each variable of its
+// `requires` is set (ADR 0005).
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { afterAll, beforeAll, describe, it } from 'vitest'
 import type { SearchProvider } from '@scribe-ts/core'
-import { FakeSearchProvider } from '@scribe-ts/test-support'
-import { BOOKS, BOOKS_SCHEMA, searchCases } from '../src/index.ts'
+import { searchCases, type ProviderEntry } from '../src/index.ts'
 
-const providers: [string, () => SearchProvider][] = [
-  ['fake', () => new FakeSearchProvider({ books: { schema: BOOKS_SCHEMA, docs: BOOKS } })],
-]
+const folder = join(import.meta.dirname, 'providers.d')
+const entries = await Promise.all(
+  readdirSync(folder)
+    .filter(file => file.endsWith('.ts'))
+    .sort()
+    .map(async file => ((await import(join(folder, file))) as { default: ProviderEntry }).default),
+)
 
-for (const [name, make] of providers) {
-  describe(`search suite: ${name}`, () => {
-    const provider = make()
+const active = entries.filter(e => (e.requires ?? []).every(name => process.env[name]))
+// `make()` must not call the network, so the suite reads the features at collection time.
+const features = await Promise.all(active.map(async e => (await e.make()).supports))
+
+for (const [n, entry] of active.entries()) {
+  describe(`search suite: ${entry.name}`, () => {
+    let provider: SearchProvider
+    beforeAll(
+      async () => {
+        await entry.setup?.()
+        provider = await entry.make()
+      },
+      (entry.timeout ?? 60) * 1000,
+    )
+    afterAll(async () => entry.teardown?.())
+
+    const supports = features[n] ?? []
     for (const testCase of searchCases()) {
-      const missing = testCase.requires.filter(feature => !provider.supports.includes(feature))
       // A case for a feature that the provider does not have is not a test of that provider.
-      if (missing.length === 0) it(testCase.name, () => testCase.run(provider))
+      if (testCase.requires.every(feature => supports.includes(feature)))
+        it(testCase.name, () => testCase.run(provider))
     }
   })
 }

@@ -31,6 +31,16 @@ in its own folders of `test-app`, `docs-app` and `docs/`. Do not edit these file
 - `.github/workflows/` and `scripts/`.
 - `test-app` and `docs-app` config: `package.json`, `vite.config.mjs`, `babel.config.mjs`,
   `testem.cjs`, `config/`, `tests/test-helper.ts`, `tests/index.html`, `jig/`.
+- The contracts: `packages/core/src`, `packages/protocol/src`, `packages/conformance/src`,
+  `packages/conformance/suite/*.test.ts`, `packages/conformance/fixtures`, the files at the
+  root of `packages/test-support/src` and its `fake-command-server/`, `docs/protocol.md`, and
+  `docs-app/app/templates/meta.json`.
+
+These folders are open to the tracks. Each track adds only its own files:
+`packages/conformance/servers.d/`, `packages/conformance/suite/providers.d/` and
+`packages/test-support/src/harnesses/<track>/`.
+
+A track that finds a defect in a contract stops and reports it. It does not change the contract.
 
 If a change to a shared file is necessary, stop and tell the maintainer. A new third-party
 dependency changes the lockfile, so it also goes through the maintainer.
@@ -58,7 +68,7 @@ The shared contracts:
 - `@scribe-ts/protocol`: the command protocol (ADR 0009). [docs/protocol.md](docs/protocol.md)
   is the contract, and it defines the conformance app that each server ships. Each command
   server passes the command suite of `@scribe-ts/conformance` over HTTP. A server milestone
-  adds its server to `packages/conformance/servers.json`.
+  adds its server as `packages/conformance/servers.d/<name>.json`.
 - `@scribe-ts/test-support`: `ScribeHarness`, the fake search provider and the fake command
   server.
 

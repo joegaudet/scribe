@@ -217,12 +217,33 @@ The answer (201):
 
 `provider` is `algolia`, `typesense` or `meilisearch`. A provider or index that the host did
 not configure gives 404 `not-found`. A user that the policy refuses gives 403 `forbidden`.
-`expiresAt` is in the future. The token has the filter of the policy hook in it.
+`expiresAt` is in the future. The token has the filter of the policy hook in it. The `id` is
+`<provider>:<index>:<user id>`.
+
+The token formats. The suite decodes each token and checks its signature with the key:
+
+| Provider    | Token                                                                                                                                                                          | Policy filter `owner = ada` |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| Typesense   | `base64(digest + key[0:4] + json)`. `json` is `{"filter_by": …, "expires_at": <seconds>}`. `digest` is `base64(HMAC-SHA256(key, json))`.                                       | `` owner:=`ada` ``          |
+| Meilisearch | A JWT, HS256, signed with the key. Payload: `{"searchRules": {"<index>": {"filter": …}}, "apiKeyUid": "<uid>", "exp": <seconds>}`. Base64url, no padding.                      | `owner = "ada"`             |
+| Algolia     | `base64(hex(HMAC-SHA256(key, query)) + query)`. `query` is the URL-encoded `filters`, `validUntil` (seconds) and `restrictIndices`. The HMAC uses the query bytes as they are. | `owner:"ada"`               |
+
+Sources: [Typesense](https://typesense.org/docs/latest/api/api-keys.html#generate-scoped-search-key),
+[Meilisearch](https://www.meilisearch.com/docs/learn/security/generate_tenant_token_scratch),
+[Algolia](https://www.algolia.com/doc/libraries/sdk/methods/search/generate-secured-api-key).
+The fake server of `@scribe-ts/test-support` is the reference (`fake-command-server/tokens.ts`).
 
 ### The search part of the conformance app
 
 The conformance app has one search index, `books`, with the `BOOKS` data set of
-`@scribe-ts/conformance` and the schema `BOOKS_SCHEMA`. It needs Postgres, so it runs only when
+`@scribe-ts/conformance` and the schema `BOOKS_SCHEMA`. A server in another language reads
+both from `packages/conformance/fixtures/books.json`. Each book has a vector `embedding` (64
+numbers, from the test embedder `embedText` of `@scribe-ts/conformance`), so a server does not
+compute vectors.
+
+A query on a field that the index does not have gives 422 `invalid-arguments`. The fields of
+the index are `id`, the searchable fields, the facets and the sortable fields. A sort is only
+on `id` or a sortable field. It needs Postgres, so it runs only when
 the server entry of the suite gives a Postgres URL (see `packages/conformance/README.md`).
 
 The conformance app also configures token minting for `typesense` (search key

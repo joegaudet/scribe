@@ -1,4 +1,0 @@
-{
-  "$comment": "The command servers of `pnpm conformance`. A server milestone adds its server here. `fake` runs in the test process. Each other entry starts with `start` in `cwd`, and the suite waits until `GET <url>/commands` answers.",
-  "servers": [{ "name": "fake", "kind": "in-process" }]
-}

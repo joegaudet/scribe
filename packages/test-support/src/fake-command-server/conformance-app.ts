@@ -14,6 +14,17 @@ const START = [
 export function conformanceApp(): FakeServerConfig {
   return {
     testRoutes: true,
+    // The token minting of docs/protocol.md. The suite runner adds the search index `books`.
+    tokens: {
+      keys: {
+        typesense: 'conformance-typesense-key',
+        meilisearch: { key: 'conformance-meili-key', uid: '00000000-0000-4000-8000-000000000001' },
+        algolia: 'conformance-algolia-key',
+      },
+      indexes: ['books'],
+      filter: user => ({ field: 'owner', op: 'eq', value: user }),
+      allowed: (user, provider) => !(user === 'bob' && provider === 'algolia'),
+    },
     scopeOf: () => 'notes:1',
     seed(store) {
       for (const row of START) store.put('note', { ...row, version: 1 })

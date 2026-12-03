@@ -1,11 +1,13 @@
 import { SearchError, type Feature, type SearchProvider, type SearchResult } from '@scribe-ts/core'
 import { BOOKS, type Book } from './books'
+import { embedText } from './embed'
 import { ConformanceError, ensure, ensureEqual } from './check'
 
 /**
  * One case of the search suite. The runner gives a provider whose index `books` has `BOOKS`
  * (and the schema `BOOKS_SCHEMA`). A case runs only when the provider supports each of its
- * `requires` features.
+ * `requires` features. A case that sends typed words, or that browses with an empty query,
+ * needs `text`. So a vector-only provider (Pinecone) runs only the vector cases.
  *
  * Engines rank in different ways. A case checks the order of hits only where each engine must
  * agree: the first hit of an exact title, an explicit sort, and the set of filtered hits.
@@ -25,7 +27,7 @@ export function searchCases(): SearchCase[] {
   return [
     {
       name: 'finds a book by its exact title, first',
-      requires: [],
+      requires: ['text'],
       async run(provider) {
         const result = await provider.search<Book>('books', { q: 'Neuromancer' })
         ensureEqual(result.hits[0]?.id, '3', 'the first hit')
@@ -34,7 +36,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'finds a book by a word of the author',
-      requires: [],
+      requires: ['text'],
       async run(provider) {
         const result = await provider.search('books', { q: 'Dickens', ...all })
         ensureEqual(sorted(ids(result)), ['11', '12'], 'the hits for "Dickens"')
@@ -42,7 +44,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'matches the prefix of the last word, as the user types',
-      requires: [],
+      requires: ['text'],
       async run(provider) {
         const result = await provider.search('books', { q: 'Founda' })
         ensure(ids(result).includes('2'), '"Founda" finds Foundation')
@@ -50,7 +52,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'gives all documents for an empty query, with an exact total',
-      requires: [],
+      requires: ['text'],
       async run(provider) {
         const result = await provider.search('books', { q: '', ...all })
         ensureEqual(result.total, BOOKS.length, 'the total')
@@ -59,7 +61,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'gives no hits, not an error, for a word that no document has',
-      requires: [],
+      requires: ['text'],
       async run(provider) {
         const result = await provider.search('books', { q: 'xylophonequartz' })
         ensureEqual(result.hits.length, 0, 'the hits')
@@ -68,7 +70,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'allows a typo when typo tolerance is on',
-      requires: ['typo'],
+      requires: ['text', 'typo'],
       async run(provider) {
         const result = await provider.search('books', { q: 'Frankenstain', typo: true })
         ensure(ids(result).includes('7'), '"Frankenstain" finds Frankenstein')
@@ -76,7 +78,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'finds nothing for a typo when typo tolerance is off',
-      requires: ['typo'],
+      requires: ['text', 'typo'],
       async run(provider) {
         const result = await provider.search('books', { q: 'Frankenstain', typo: false })
         ensure(!ids(result).includes('7'), '"Frankenstain" does not find Frankenstein')
@@ -84,7 +86,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'filters with eq',
-      requires: ['filters'],
+      requires: ['text', 'filters'],
       async run(provider) {
         const result = await provider.search('books', {
           q: '',
@@ -100,7 +102,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'filters with in, a range, and, or and not',
-      requires: ['filters'],
+      requires: ['text', 'filters'],
       async run(provider) {
         const inResult = await provider.search('books', {
           q: '',
@@ -161,7 +163,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'counts facet values over the filtered set',
-      requires: ['facets', 'filters'],
+      requires: ['text', 'facets', 'filters'],
       async run(provider) {
         const result = await provider.search('books', {
           q: '',
@@ -181,7 +183,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'sorts by a field, both directions',
-      requires: ['sort', 'filters'],
+      requires: ['text', 'sort', 'filters'],
       async run(provider) {
         const filter = { field: 'genre', op: 'eq', value: 'fantasy' } as const
         const up = await provider.search('books', {
@@ -205,7 +207,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'gives pages of hits, with the page, the page size and the total',
-      requires: ['sort'],
+      requires: ['text', 'sort'],
       async run(provider) {
         const byYear = [...BOOKS].sort((a, b) => a.year - b.year).map(b => b.id)
         const page2 = await provider.search('books', {
@@ -224,7 +226,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'highlights the matched words of a field',
-      requires: ['highlight'],
+      requires: ['text', 'highlight'],
       async run(provider) {
         const result = await provider.search<Book>('books', { q: 'Earthsea', highlight: ['title'] })
         const hit = result.hits.find(h => h.id === '19')
@@ -247,7 +249,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'gives the results of a multi-search in the order of the requests',
-      requires: [],
+      requires: ['text'],
       async run(provider) {
         const [first, second] = await provider.multiSearch([
           { index: 'books', query: { q: 'Dracula' } },
@@ -257,6 +259,38 @@ export function searchCases(): SearchCase[] {
           [first?.hits[0]?.id, second?.hits[0]?.id],
           ['24', '18'],
           'the first hit of each result',
+        )
+      },
+    },
+    {
+      name: 'finds the nearest book to a vector, first',
+      requires: ['vector'],
+      async run(provider) {
+        const vector = embedText('Neuromancer William Gibson')
+        const result = await provider.search<Book>('books', { q: '', semantic: { vector } })
+        ensureEqual(result.hits[0]?.id, '3', 'the nearest book')
+        ensure(
+          result.hits.every(hit => hit.raw !== undefined),
+          'each hit.raw is set',
+        )
+      },
+    },
+    {
+      name: 'filters the hits of a vector search',
+      requires: ['vector', 'filters'],
+      async run(provider) {
+        const vector = embedText('A Wizard of Earthsea Ursula K. Le Guin')
+        const result = await provider.search<Book>('books', {
+          q: '',
+          semantic: { vector },
+          filter: { field: 'genre', op: 'eq', value: 'fantasy' },
+          perPage: 3,
+        })
+        ensureEqual(result.hits[0]?.id, '19', 'the nearest fantasy book')
+        ensure(result.hits.length <= 3, 'at most perPage hits')
+        ensure(
+          result.hits.every(hit => hit.document.genre === 'fantasy'),
+          'each hit is fantasy',
         )
       },
     },
@@ -277,7 +311,7 @@ export function searchCases(): SearchCase[] {
     },
     {
       name: 'keeps the raw answer of the engine',
-      requires: [],
+      requires: ['text'],
       async run(provider) {
         const result = await provider.search('books', { q: 'Dune' })
         ensure(result.raw !== undefined, 'result.raw is set')

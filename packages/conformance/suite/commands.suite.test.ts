@@ -1,14 +1,24 @@
-// `pnpm conformance`: each case of the command suite against each server of servers.json.
+// `pnpm conformance`: each case of the command suite against each server of `servers.d/`.
 //
 // An entry of kind `in-process` is the fake server. An entry of kind `http` is a real server:
 // the suite runs `start` in `cwd` (relative to the repo root), waits until `GET <url>/commands`
-// answers, runs the cases, and stops the process.
+// answers, runs the cases, and stops the process. `servers.d/README.md` has the fields.
 import { spawn, type ChildProcess } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest'
-import { FakeCommandServer, conformanceApp } from '@scribe-ts/test-support'
-import { commandCases, httpClient } from '../src/index.ts'
+import type { Feature } from '@scribe-ts/core'
+import { FakeCommandServer, FakeSearchProvider, conformanceApp } from '@scribe-ts/test-support'
+import {
+  BOOKS,
+  BOOKS_SCHEMA,
+  commandCases,
+  endpointProvider,
+  httpClient,
+  searchCases,
+  searchEndpointCases,
+  tokenCases,
+} from '../src/index.ts'
 import type { ConformanceClient } from '../src/index.ts'
 
 interface ServerEntry {
@@ -20,12 +30,32 @@ interface ServerEntry {
   env?: Record<string, string>
   /** Seconds to wait for the first answer. The default is 60. */
   timeout?: number
+  /** Environment variables that must be set, or the suite skips the server. */
+  requires?: string[]
+  search?: { features: Feature[] }
+  tokens?: boolean
 }
 
 const root = join(import.meta.dirname, '../../..')
-const { servers } = JSON.parse(
-  readFileSync(new URL('../servers.json', import.meta.url), 'utf8'),
-) as { servers: ServerEntry[] }
+const folder = join(import.meta.dirname, '../servers.d')
+const servers = readdirSync(folder)
+  .filter(file => file.endsWith('.json'))
+  .sort()
+  .map(file => JSON.parse(readFileSync(join(folder, file), 'utf8')) as ServerEntry)
+  .filter(server => (server.requires ?? []).every(name => process.env[name]))
+
+/** The fake server with the search and token parts of the conformance app. */
+function fakeServer(): FakeCommandServer {
+  return new FakeCommandServer({
+    ...conformanceApp(),
+    search: {
+      books: {
+        provider: new FakeSearchProvider({ books: { schema: BOOKS_SCHEMA, docs: BOOKS } }),
+        schema: BOOKS_SCHEMA,
+      },
+    },
+  })
+}
 
 async function waitFor(url: string, seconds: number, process: ChildProcess, log: () => string) {
   const end = Date.now() + seconds * 1000
@@ -51,11 +81,11 @@ for (const server of servers) {
     beforeAll(
       async () => {
         if (server.kind === 'in-process') {
-          const fake = new FakeCommandServer(conformanceApp())
+          const fake = fakeServer()
           client = httpClient('http://fake/scribe', request => fake.fetch(request))
           return
         }
-        if (!server.url) throw new Error(`servers.json: ${server.name} has no url`)
+        if (!server.url) throw new Error(`servers.d: ${server.name} has no url`)
         if (server.start) {
           let output = ''
           child = spawn(server.start, {
@@ -85,5 +115,23 @@ for (const server of servers) {
     })
 
     for (const testCase of commandCases()) it(testCase.name, () => testCase.run(client))
+
+    const search = server.search
+    if (search) {
+      describe('search endpoint', () => {
+        for (const testCase of searchEndpointCases()) it(testCase.name, () => testCase.run(client))
+        for (const testCase of searchCases()) {
+          // A case for a feature that the server does not have is not a test of that server.
+          if (testCase.requires.every(feature => search.features.includes(feature)))
+            it(testCase.name, () => testCase.run(endpointProvider(client, search.features)))
+        }
+      })
+    }
+
+    if (server.tokens) {
+      describe('search tokens', () => {
+        for (const testCase of tokenCases()) it(testCase.name, () => testCase.run(client))
+      })
+    }
   })
 }

@@ -1,4 +1,5 @@
 import type { Doc } from '@scribe-ts/core'
+import { embedText } from './embed'
 
 /** A document of the search suite: a book. All titles are in the public domain or well known. */
 export interface Book extends Doc {
@@ -8,10 +9,12 @@ export interface Book extends Doc {
   genre: 'science-fiction' | 'fantasy' | 'mystery' | 'classic'
   year: number
   pages: number
+  /** `embedText(title + ' ' + author)`: 64 numbers, L2-normalized. */
+  embedding: number[]
 }
 
-/** The data set of the search suite. Each adapter loads it into the index `books`. */
-export const BOOKS: Book[] = [
+/** The rows of `BOOKS`, without the vectors. */
+const ROWS: Omit<Book, 'embedding'>[] = [
   {
     id: '1',
     title: 'Dune',
@@ -199,10 +202,17 @@ export const BOOKS: Book[] = [
   { id: '24', title: 'Dracula', author: 'Bram Stoker', genre: 'classic', year: 1897, pages: 418 },
 ]
 
+/** The data set of the search suite. Each adapter loads it into the index `books`. */
+export const BOOKS: Book[] = ROWS.map(row => ({
+  ...row,
+  embedding: embedText(`${row.title} ${row.author}`),
+}))
+
 /** The searchable fields, in order of weight; the facet and sort fields of the `books` index. */
 export const BOOKS_SCHEMA = {
   name: 'books',
   searchable: ['title', 'author'] as const,
   facets: ['genre', 'author'] as const,
   sortable: ['year', 'pages'] as const,
+  vector: 'embedding' as const,
 }
