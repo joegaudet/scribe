@@ -1,0 +1,2503 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "Neuromancer",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 1,
+            "hits": [
+              {
+                "document": {
+                  "author": "William Gibson",
+                  "genre": "science-fiction",
+                  "id": "3",
+                  "pages": 271,
+                  "title": "Neuromancer",
+                  "year": 1984
+                },
+                "highlight": {
+                  "title": {
+                    "matched_tokens": ["Neuromancer"],
+                    "snippet": "Neuromancer",
+                    "value": "Neuromancer"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "title",
+                    "matched_tokens": ["Neuromancer"],
+                    "snippet": "Neuromancer",
+                    "value": "Neuromancer"
+                  }
+                ],
+                "text_match": 578730123373578400,
+                "text_match_info": {
+                  "best_field_score": "1108091342849",
+                  "best_field_weight": 15,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730123373578361",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 0
+                }
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Neuromancer",
+              "per_page": 20,
+              "q": "Neuromancer"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 14
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "Dickens",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 2,
+            "hits": [
+              {
+                "document": {
+                  "author": "Charles Dickens",
+                  "genre": "classic",
+                  "id": "12",
+                  "pages": 489,
+                  "title": "A Tale of Two Cities",
+                  "year": 1859
+                },
+                "highlight": {
+                  "author": {
+                    "matched_tokens": ["Dickens"],
+                    "snippet": "Charles Dickens",
+                    "value": "Charles Dickens"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "author",
+                    "matched_tokens": ["Dickens"],
+                    "snippet": "Charles Dickens",
+                    "value": "Charles Dickens"
+                  }
+                ],
+                "text_match": 578730123365189800,
+                "text_match_info": {
+                  "best_field_score": "1108091338753",
+                  "best_field_weight": 14,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730123365189745",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 0
+                }
+              },
+              {
+                "document": {
+                  "author": "Charles Dickens",
+                  "genre": "classic",
+                  "id": "11",
+                  "pages": 505,
+                  "title": "Great Expectations",
+                  "year": 1861
+                },
+                "highlight": {
+                  "author": {
+                    "matched_tokens": ["Dickens"],
+                    "snippet": "Charles Dickens",
+                    "value": "Charles Dickens"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "author",
+                    "matched_tokens": ["Dickens"],
+                    "snippet": "Charles Dickens",
+                    "value": "Charles Dickens"
+                  }
+                ],
+                "text_match": 578730123365189800,
+                "text_match_info": {
+                  "best_field_score": "1108091338753",
+                  "best_field_weight": 14,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730123365189745",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 0
+                }
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Dickens",
+              "per_page": 100,
+              "q": "Dickens"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "Founda",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 1,
+            "hits": [
+              {
+                "document": {
+                  "author": "Isaac Asimov",
+                  "genre": "science-fiction",
+                  "id": "2",
+                  "pages": 255,
+                  "title": "Foundation",
+                  "year": 1951
+                },
+                "highlight": {
+                  "title": {
+                    "matched_tokens": ["Founda"],
+                    "snippet": "Foundation",
+                    "value": "Foundation"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "title",
+                    "matched_tokens": ["Founda"],
+                    "snippet": "Foundation",
+                    "value": "Foundation"
+                  }
+                ],
+                "text_match": 578730089005451400,
+                "text_match_info": {
+                  "best_field_score": "1108074561537",
+                  "best_field_weight": 15,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730089005451385",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 1
+                }
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Founda",
+              "per_page": 20,
+              "q": "Founda"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 24,
+            "hits": [
+              {
+                "document": {
+                  "author": "Bram Stoker",
+                  "genre": "classic",
+                  "id": "24",
+                  "pages": 418,
+                  "title": "Dracula",
+                  "year": 1897
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Robert Louis Stevenson",
+                  "genre": "classic",
+                  "id": "23",
+                  "pages": 292,
+                  "title": "Treasure Island",
+                  "year": 1883
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "L. Frank Baum",
+                  "genre": "fantasy",
+                  "id": "22",
+                  "pages": 154,
+                  "title": "The Wonderful Wizard of Oz",
+                  "year": 1900
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Lewis Carroll",
+                  "genre": "fantasy",
+                  "id": "21",
+                  "pages": 96,
+                  "title": "Alice in Wonderland",
+                  "year": 1865
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Peter S. Beagle",
+                  "genre": "fantasy",
+                  "id": "20",
+                  "pages": 248,
+                  "title": "The Last Unicorn",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "fantasy",
+                  "id": "19",
+                  "pages": 183,
+                  "title": "A Wizard of Earthsea",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "J. R. R. Tolkien",
+                  "genre": "fantasy",
+                  "id": "18",
+                  "pages": 310,
+                  "title": "The Hobbit",
+                  "year": 1937
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "17",
+                  "pages": 720,
+                  "title": "The Woman in White",
+                  "year": 1859
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Dashiell Hammett",
+                  "genre": "mystery",
+                  "id": "16",
+                  "pages": 217,
+                  "title": "The Maltese Falcon",
+                  "year": 1930
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Agatha Christie",
+                  "genre": "mystery",
+                  "id": "15",
+                  "pages": 312,
+                  "title": "The Murder of Roger Ackroyd",
+                  "year": 1926
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "14",
+                  "pages": 528,
+                  "title": "The Moonstone",
+                  "year": 1868
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Arthur Conan Doyle",
+                  "genre": "mystery",
+                  "id": "13",
+                  "pages": 256,
+                  "title": "The Hound of the Baskervilles",
+                  "year": 1902
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Charles Dickens",
+                  "genre": "classic",
+                  "id": "12",
+                  "pages": 489,
+                  "title": "A Tale of Two Cities",
+                  "year": 1859
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Charles Dickens",
+                  "genre": "classic",
+                  "id": "11",
+                  "pages": 505,
+                  "title": "Great Expectations",
+                  "year": 1861
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "George Eliot",
+                  "genre": "classic",
+                  "id": "10",
+                  "pages": 880,
+                  "title": "Middlemarch",
+                  "year": 1871
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Herman Melville",
+                  "genre": "classic",
+                  "id": "9",
+                  "pages": 635,
+                  "title": "Moby Dick",
+                  "year": 1851
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Jane Austen",
+                  "genre": "classic",
+                  "id": "8",
+                  "pages": 432,
+                  "title": "Pride and Prejudice",
+                  "year": 1813
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Mary Shelley",
+                  "genre": "classic",
+                  "id": "7",
+                  "pages": 280,
+                  "title": "Frankenstein",
+                  "year": 1818
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "H. G. Wells",
+                  "genre": "science-fiction",
+                  "id": "6",
+                  "pages": 192,
+                  "title": "The War of the Worlds",
+                  "year": 1898
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "H. G. Wells",
+                  "genre": "science-fiction",
+                  "id": "5",
+                  "pages": 118,
+                  "title": "The Time Machine",
+                  "year": 1895
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "science-fiction",
+                  "id": "4",
+                  "pages": 304,
+                  "title": "The Left Hand of Darkness",
+                  "year": 1969
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "William Gibson",
+                  "genre": "science-fiction",
+                  "id": "3",
+                  "pages": 271,
+                  "title": "Neuromancer",
+                  "year": 1984
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Isaac Asimov",
+                  "genre": "science-fiction",
+                  "id": "2",
+                  "pages": 255,
+                  "title": "Foundation",
+                  "year": 1951
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Frank Herbert",
+                  "genre": "science-fiction",
+                  "id": "1",
+                  "pages": 412,
+                  "title": "Dune",
+                  "year": 1965
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 100,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "xylophonequartz",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 0,
+            "hits": [],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "xylophonequartz",
+              "per_page": 20,
+              "q": "xylophonequartz"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "Frankenstain",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 1,
+            "hits": [
+              {
+                "document": {
+                  "author": "Mary Shelley",
+                  "genre": "classic",
+                  "id": "7",
+                  "pages": 280,
+                  "title": "Frankenstein",
+                  "year": 1818
+                },
+                "highlight": {
+                  "title": {
+                    "matched_tokens": ["Frankenstein"],
+                    "snippet": "Frankenstein",
+                    "value": "Frankenstein"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "title",
+                    "matched_tokens": ["Frankenstein"],
+                    "snippet": "Frankenstein",
+                    "value": "Frankenstein"
+                  }
+                ],
+                "text_match": 578730054645713000,
+                "text_match_info": {
+                  "best_field_score": "1108057784321",
+                  "best_field_weight": 15,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730054645713017",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 2
+                }
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Frankenstain",
+              "per_page": 20,
+              "q": "Frankenstain"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "Frankenstain",
+            "query_by": "title,author",
+            "num_typos": 0,
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 0,
+            "hits": [],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Frankenstain",
+              "per_page": 20,
+              "q": "Frankenstain"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "filter_by": "genre:=`mystery`",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 5,
+            "hits": [
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "17",
+                  "pages": 720,
+                  "title": "The Woman in White",
+                  "year": 1859
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Dashiell Hammett",
+                  "genre": "mystery",
+                  "id": "16",
+                  "pages": 217,
+                  "title": "The Maltese Falcon",
+                  "year": 1930
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Agatha Christie",
+                  "genre": "mystery",
+                  "id": "15",
+                  "pages": 312,
+                  "title": "The Murder of Roger Ackroyd",
+                  "year": 1926
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "14",
+                  "pages": 528,
+                  "title": "The Moonstone",
+                  "year": 1868
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Arthur Conan Doyle",
+                  "genre": "mystery",
+                  "id": "13",
+                  "pages": 256,
+                  "title": "The Hound of the Baskervilles",
+                  "year": 1902
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 100,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 6
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "filter_by": "genre:=[`fantasy`,`mystery`]",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 10,
+            "hits": [
+              {
+                "document": {
+                  "author": "L. Frank Baum",
+                  "genre": "fantasy",
+                  "id": "22",
+                  "pages": 154,
+                  "title": "The Wonderful Wizard of Oz",
+                  "year": 1900
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Lewis Carroll",
+                  "genre": "fantasy",
+                  "id": "21",
+                  "pages": 96,
+                  "title": "Alice in Wonderland",
+                  "year": 1865
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Peter S. Beagle",
+                  "genre": "fantasy",
+                  "id": "20",
+                  "pages": 248,
+                  "title": "The Last Unicorn",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "fantasy",
+                  "id": "19",
+                  "pages": 183,
+                  "title": "A Wizard of Earthsea",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "J. R. R. Tolkien",
+                  "genre": "fantasy",
+                  "id": "18",
+                  "pages": 310,
+                  "title": "The Hobbit",
+                  "year": 1937
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "17",
+                  "pages": 720,
+                  "title": "The Woman in White",
+                  "year": 1859
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Dashiell Hammett",
+                  "genre": "mystery",
+                  "id": "16",
+                  "pages": 217,
+                  "title": "The Maltese Falcon",
+                  "year": 1930
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Agatha Christie",
+                  "genre": "mystery",
+                  "id": "15",
+                  "pages": 312,
+                  "title": "The Murder of Roger Ackroyd",
+                  "year": 1926
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "14",
+                  "pages": 528,
+                  "title": "The Moonstone",
+                  "year": 1868
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Arthur Conan Doyle",
+                  "genre": "mystery",
+                  "id": "13",
+                  "pages": 256,
+                  "title": "The Hound of the Baskervilles",
+                  "year": 1902
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 100,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 9
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "filter_by": "(year:>=1900 && year:<1950)",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 5,
+            "hits": [
+              {
+                "document": {
+                  "author": "L. Frank Baum",
+                  "genre": "fantasy",
+                  "id": "22",
+                  "pages": 154,
+                  "title": "The Wonderful Wizard of Oz",
+                  "year": 1900
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "J. R. R. Tolkien",
+                  "genre": "fantasy",
+                  "id": "18",
+                  "pages": 310,
+                  "title": "The Hobbit",
+                  "year": 1937
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Dashiell Hammett",
+                  "genre": "mystery",
+                  "id": "16",
+                  "pages": 217,
+                  "title": "The Maltese Falcon",
+                  "year": 1930
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Agatha Christie",
+                  "genre": "mystery",
+                  "id": "15",
+                  "pages": 312,
+                  "title": "The Murder of Roger Ackroyd",
+                  "year": 1926
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Arthur Conan Doyle",
+                  "genre": "mystery",
+                  "id": "13",
+                  "pages": 256,
+                  "title": "The Hound of the Baskervilles",
+                  "year": 1902
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 100,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 53
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "filter_by": "(author:=`H. G. Wells` || pages:>700)",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 4,
+            "hits": [
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "17",
+                  "pages": 720,
+                  "title": "The Woman in White",
+                  "year": 1859
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "George Eliot",
+                  "genre": "classic",
+                  "id": "10",
+                  "pages": 880,
+                  "title": "Middlemarch",
+                  "year": 1871
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "H. G. Wells",
+                  "genre": "science-fiction",
+                  "id": "6",
+                  "pages": 192,
+                  "title": "The War of the Worlds",
+                  "year": 1898
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "H. G. Wells",
+                  "genre": "science-fiction",
+                  "id": "5",
+                  "pages": 118,
+                  "title": "The Time Machine",
+                  "year": 1895
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 100,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "filter_by": "(genre:=`classic` && author:!=`Charles Dickens`)",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 6,
+            "hits": [
+              {
+                "document": {
+                  "author": "Bram Stoker",
+                  "genre": "classic",
+                  "id": "24",
+                  "pages": 418,
+                  "title": "Dracula",
+                  "year": 1897
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Robert Louis Stevenson",
+                  "genre": "classic",
+                  "id": "23",
+                  "pages": 292,
+                  "title": "Treasure Island",
+                  "year": 1883
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "George Eliot",
+                  "genre": "classic",
+                  "id": "10",
+                  "pages": 880,
+                  "title": "Middlemarch",
+                  "year": 1871
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Herman Melville",
+                  "genre": "classic",
+                  "id": "9",
+                  "pages": 635,
+                  "title": "Moby Dick",
+                  "year": 1851
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Jane Austen",
+                  "genre": "classic",
+                  "id": "8",
+                  "pages": 432,
+                  "title": "Pride and Prejudice",
+                  "year": 1813
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Mary Shelley",
+                  "genre": "classic",
+                  "id": "7",
+                  "pages": 280,
+                  "title": "Frankenstein",
+                  "year": 1818
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 100,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "filter_by": "year:<1900",
+            "facet_by": "genre",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 1
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [
+              {
+                "counts": [
+                  {
+                    "count": 8,
+                    "highlighted": "classic",
+                    "value": "classic"
+                  },
+                  {
+                    "count": 2,
+                    "highlighted": "mystery",
+                    "value": "mystery"
+                  },
+                  {
+                    "count": 2,
+                    "highlighted": "science-fiction",
+                    "value": "science-fiction"
+                  },
+                  {
+                    "count": 1,
+                    "highlighted": "fantasy",
+                    "value": "fantasy"
+                  }
+                ],
+                "field_name": "genre",
+                "sampled": false,
+                "stats": {
+                  "total_values": 4
+                }
+              }
+            ],
+            "found": 13,
+            "hits": [
+              {
+                "document": {
+                  "author": "Bram Stoker",
+                  "genre": "classic",
+                  "id": "24",
+                  "pages": 418,
+                  "title": "Dracula",
+                  "year": 1897
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 1,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "filter_by": "genre:=`fantasy`",
+            "sort_by": "pages:asc",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 5,
+            "hits": [
+              {
+                "document": {
+                  "author": "Lewis Carroll",
+                  "genre": "fantasy",
+                  "id": "21",
+                  "pages": 96,
+                  "title": "Alice in Wonderland",
+                  "year": 1865
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "L. Frank Baum",
+                  "genre": "fantasy",
+                  "id": "22",
+                  "pages": 154,
+                  "title": "The Wonderful Wizard of Oz",
+                  "year": 1900
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "fantasy",
+                  "id": "19",
+                  "pages": 183,
+                  "title": "A Wizard of Earthsea",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Peter S. Beagle",
+                  "genre": "fantasy",
+                  "id": "20",
+                  "pages": 248,
+                  "title": "The Last Unicorn",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "J. R. R. Tolkien",
+                  "genre": "fantasy",
+                  "id": "18",
+                  "pages": 310,
+                  "title": "The Hobbit",
+                  "year": 1937
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 100,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "filter_by": "genre:=`fantasy`",
+            "sort_by": "pages:desc",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 100
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 5,
+            "hits": [
+              {
+                "document": {
+                  "author": "J. R. R. Tolkien",
+                  "genre": "fantasy",
+                  "id": "18",
+                  "pages": 310,
+                  "title": "The Hobbit",
+                  "year": 1937
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Peter S. Beagle",
+                  "genre": "fantasy",
+                  "id": "20",
+                  "pages": 248,
+                  "title": "The Last Unicorn",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "fantasy",
+                  "id": "19",
+                  "pages": 183,
+                  "title": "A Wizard of Earthsea",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "L. Frank Baum",
+                  "genre": "fantasy",
+                  "id": "22",
+                  "pages": 154,
+                  "title": "The Wonderful Wizard of Oz",
+                  "year": 1900
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Lewis Carroll",
+                  "genre": "fantasy",
+                  "id": "21",
+                  "pages": 96,
+                  "title": "Alice in Wonderland",
+                  "year": 1865
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 100,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "query_by": "title,author",
+            "sort_by": "year:asc",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 2,
+            "per_page": 5
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 24,
+            "hits": [
+              {
+                "document": {
+                  "author": "Charles Dickens",
+                  "genre": "classic",
+                  "id": "11",
+                  "pages": 505,
+                  "title": "Great Expectations",
+                  "year": 1861
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Lewis Carroll",
+                  "genre": "fantasy",
+                  "id": "21",
+                  "pages": 96,
+                  "title": "Alice in Wonderland",
+                  "year": 1865
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "14",
+                  "pages": 528,
+                  "title": "The Moonstone",
+                  "year": 1868
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "George Eliot",
+                  "genre": "classic",
+                  "id": "10",
+                  "pages": 880,
+                  "title": "Middlemarch",
+                  "year": 1871
+                },
+                "highlight": {},
+                "highlights": []
+              },
+              {
+                "document": {
+                  "author": "Robert Louis Stevenson",
+                  "genre": "classic",
+                  "id": "23",
+                  "pages": 292,
+                  "title": "Treasure Island",
+                  "year": 1883
+                },
+                "highlight": {},
+                "highlights": []
+              }
+            ],
+            "out_of": 24,
+            "page": 2,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 5,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "Earthsea",
+            "query_by": "title,author",
+            "highlight_fields": "title",
+            "highlight_full_fields": "title",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 1,
+            "hits": [
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "fantasy",
+                  "id": "19",
+                  "pages": 183,
+                  "title": "A Wizard of Earthsea",
+                  "year": 1968
+                },
+                "highlight": {
+                  "title": {
+                    "matched_tokens": ["Earthsea"],
+                    "snippet": "A Wizard of Earthsea",
+                    "value": "A Wizard of Earthsea"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "title",
+                    "matched_tokens": ["Earthsea"],
+                    "snippet": "A Wizard of Earthsea",
+                    "value": "A Wizard of Earthsea"
+                  }
+                ],
+                "text_match": 578730123365189800,
+                "text_match_info": {
+                  "best_field_score": "1108091338753",
+                  "best_field_weight": 15,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730123365189753",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 0
+                }
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Earthsea",
+              "per_page": 20,
+              "q": "Earthsea"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "Dracula",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          },
+          {
+            "collection": "books",
+            "q": "Hobbit",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 1,
+            "hits": [
+              {
+                "document": {
+                  "author": "Bram Stoker",
+                  "genre": "classic",
+                  "id": "24",
+                  "pages": 418,
+                  "title": "Dracula",
+                  "year": 1897
+                },
+                "highlight": {
+                  "title": {
+                    "matched_tokens": ["Dracula"],
+                    "snippet": "Dracula",
+                    "value": "Dracula"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "title",
+                    "matched_tokens": ["Dracula"],
+                    "snippet": "Dracula",
+                    "value": "Dracula"
+                  }
+                ],
+                "text_match": 578730123373578400,
+                "text_match_info": {
+                  "best_field_score": "1108091342849",
+                  "best_field_weight": 15,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730123373578361",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 0
+                }
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Dracula",
+              "per_page": 20,
+              "q": "Dracula"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 0
+          },
+          {
+            "facet_counts": [],
+            "found": 1,
+            "hits": [
+              {
+                "document": {
+                  "author": "J. R. R. Tolkien",
+                  "genre": "fantasy",
+                  "id": "18",
+                  "pages": 310,
+                  "title": "The Hobbit",
+                  "year": 1937
+                },
+                "highlight": {
+                  "title": {
+                    "matched_tokens": ["Hobbit"],
+                    "snippet": "The Hobbit",
+                    "value": "The Hobbit"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "title",
+                    "matched_tokens": ["Hobbit"],
+                    "snippet": "The Hobbit",
+                    "value": "The Hobbit"
+                  }
+                ],
+                "text_match": 578730123365189800,
+                "text_match_info": {
+                  "best_field_score": "1108091338753",
+                  "best_field_weight": 15,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730123365189753",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 0
+                }
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Hobbit",
+              "per_page": 20,
+              "q": "Hobbit"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "vector_query": "embedding:([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.57735,0,0,0,0,0,0,-0.57735,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.57735,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 20,
+            "hits": [
+              {
+                "document": {
+                  "author": "William Gibson",
+                  "genre": "science-fiction",
+                  "id": "3",
+                  "pages": 271,
+                  "title": "Neuromancer",
+                  "year": 1984
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 2.384185791015625e-7
+              },
+              {
+                "document": {
+                  "author": "Agatha Christie",
+                  "genre": "mystery",
+                  "id": "15",
+                  "pages": 312,
+                  "title": "The Murder of Roger Ackroyd",
+                  "year": 1926
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 0.7418010830879211
+              },
+              {
+                "document": {
+                  "author": "H. G. Wells",
+                  "genre": "science-fiction",
+                  "id": "5",
+                  "pages": 118,
+                  "title": "The Time Machine",
+                  "year": 1895
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 0.7642977237701416
+              },
+              {
+                "document": {
+                  "author": "Robert Louis Stevenson",
+                  "genre": "classic",
+                  "id": "23",
+                  "pages": 292,
+                  "title": "Treasure Island",
+                  "year": 1883
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Lewis Carroll",
+                  "genre": "fantasy",
+                  "id": "21",
+                  "pages": 96,
+                  "title": "Alice in Wonderland",
+                  "year": 1865
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "fantasy",
+                  "id": "19",
+                  "pages": 183,
+                  "title": "A Wizard of Earthsea",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "J. R. R. Tolkien",
+                  "genre": "fantasy",
+                  "id": "18",
+                  "pages": 310,
+                  "title": "The Hobbit",
+                  "year": 1937
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "17",
+                  "pages": 720,
+                  "title": "The Woman in White",
+                  "year": 1859
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Dashiell Hammett",
+                  "genre": "mystery",
+                  "id": "16",
+                  "pages": 217,
+                  "title": "The Maltese Falcon",
+                  "year": 1930
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Wilkie Collins",
+                  "genre": "mystery",
+                  "id": "14",
+                  "pages": 528,
+                  "title": "The Moonstone",
+                  "year": 1868
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Arthur Conan Doyle",
+                  "genre": "mystery",
+                  "id": "13",
+                  "pages": 256,
+                  "title": "The Hound of the Baskervilles",
+                  "year": 1902
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Charles Dickens",
+                  "genre": "classic",
+                  "id": "11",
+                  "pages": 505,
+                  "title": "Great Expectations",
+                  "year": 1861
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "George Eliot",
+                  "genre": "classic",
+                  "id": "10",
+                  "pages": 880,
+                  "title": "Middlemarch",
+                  "year": 1871
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Herman Melville",
+                  "genre": "classic",
+                  "id": "9",
+                  "pages": 635,
+                  "title": "Moby Dick",
+                  "year": 1851
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Jane Austen",
+                  "genre": "classic",
+                  "id": "8",
+                  "pages": 432,
+                  "title": "Pride and Prejudice",
+                  "year": 1813
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Mary Shelley",
+                  "genre": "classic",
+                  "id": "7",
+                  "pages": 280,
+                  "title": "Frankenstein",
+                  "year": 1818
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "H. G. Wells",
+                  "genre": "science-fiction",
+                  "id": "6",
+                  "pages": 192,
+                  "title": "The War of the Worlds",
+                  "year": 1898
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "science-fiction",
+                  "id": "4",
+                  "pages": 304,
+                  "title": "The Left Hand of Darkness",
+                  "year": 1969
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Isaac Asimov",
+                  "genre": "science-fiction",
+                  "id": "2",
+                  "pages": 255,
+                  "title": "Foundation",
+                  "year": 1951
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Frank Herbert",
+                  "genre": "science-fiction",
+                  "id": "1",
+                  "pages": 412,
+                  "title": "Dune",
+                  "year": 1965
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 20,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 11
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "*",
+            "filter_by": "genre:=`fantasy`",
+            "vector_query": "embedding:([0,0,0,0,0,0.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0,0,0,-0.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.5,0])",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 3
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 3,
+            "hits": [
+              {
+                "document": {
+                  "author": "Ursula K. Le Guin",
+                  "genre": "fantasy",
+                  "id": "19",
+                  "pages": 183,
+                  "title": "A Wizard of Earthsea",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 0
+              },
+              {
+                "document": {
+                  "author": "L. Frank Baum",
+                  "genre": "fantasy",
+                  "id": "22",
+                  "pages": 154,
+                  "title": "The Wonderful Wizard of Oz",
+                  "year": 1900
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              },
+              {
+                "document": {
+                  "author": "Peter S. Beagle",
+                  "genre": "fantasy",
+                  "id": "20",
+                  "pages": 248,
+                  "title": "The Last Unicorn",
+                  "year": 1968
+                },
+                "highlight": {},
+                "highlights": [],
+                "vector_distance": 1
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "*",
+              "per_page": 3,
+              "q": "*"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "no-such-index",
+            "q": "x",
+            "highlight_fields": "none",
+            "highlight_full_fields": "",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "code": 404,
+            "error": "Collection not found"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi_search",
+      "body": {
+        "searches": [
+          {
+            "collection": "books",
+            "q": "Dune",
+            "query_by": "title,author",
+            "highlight_fields": "title,author",
+            "highlight_full_fields": "title,author",
+            "highlight_start_tag": "",
+            "highlight_end_tag": "",
+            "exclude_fields": "embedding",
+            "page": 1,
+            "per_page": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "facet_counts": [],
+            "found": 1,
+            "hits": [
+              {
+                "document": {
+                  "author": "Frank Herbert",
+                  "genre": "science-fiction",
+                  "id": "1",
+                  "pages": 412,
+                  "title": "Dune",
+                  "year": 1965
+                },
+                "highlight": {
+                  "title": {
+                    "matched_tokens": ["Dune"],
+                    "snippet": "Dune",
+                    "value": "Dune"
+                  }
+                },
+                "highlights": [
+                  {
+                    "field": "title",
+                    "matched_tokens": ["Dune"],
+                    "snippet": "Dune",
+                    "value": "Dune"
+                  }
+                ],
+                "text_match": 578730123373578400,
+                "text_match_info": {
+                  "best_field_score": "1108091342849",
+                  "best_field_weight": 15,
+                  "fields_matched": 1,
+                  "num_tokens_dropped": 0,
+                  "score": "578730123373578361",
+                  "tokens_matched": 1,
+                  "typo_prefix_score": 0
+                }
+              }
+            ],
+            "out_of": 24,
+            "page": 1,
+            "request_params": {
+              "collection_name": "books",
+              "first_q": "Dune",
+              "per_page": 20,
+              "q": "Dune"
+            },
+            "search_cutoff": false,
+            "search_time_ms": 1
+          }
+        ]
+      }
+    }
+  }
+]

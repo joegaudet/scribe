@@ -1,0 +1,39 @@
+# The search engines of the conformance suite (ADR 0005). See README.md in this folder.
+name: scribe-hosted
+
+services:
+  typesense:
+    image: typesense/typesense:30.2
+    container_name: scribe-hosted-typesense
+    command: ['--data-dir', '/data', '--api-key', 'scribe-test-key', '--enable-cors']
+    tmpfs: ['/data']
+    ports: ['18108:8108']
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.59.0
+    container_name: scribe-hosted-meilisearch
+    environment:
+      MEILI_MASTER_KEY: scribe-test-master-key
+      MEILI_NO_ANALYTICS: 'true'
+      MEILI_ENV: development
+    tmpfs: ['/meili_data']
+    ports: ['17700:7700']
+
+  elasticsearch:
+    image: elasticsearch:9.5.7
+    container_name: scribe-hosted-elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'false'
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ['19200:9200']
+
+  opensearch:
+    image: opensearchproject/opensearch:3.10.1
+    container_name: scribe-hosted-opensearch
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: 'true'
+      DISABLE_INSTALL_DEMO_CONFIG: 'true'
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ['19201:9200']
