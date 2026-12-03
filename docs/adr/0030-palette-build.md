@@ -26,9 +26,15 @@ not change them.
 - `PaletteMachine` is a Switchyard machine with the six states of ADR 0007. The view calls plain
   methods (`type`, `choose`, `pick`, `enter`, `move`, `more`, `escape`). Each method sends only
   the events that the current state handles. So in Running only Escape has an effect.
-- Escape goes one step back: the previous step, then the command list, then Closed.
+- Escape goes one step back: the previous step, then the command list, then Closed. In
+  Running, Escape closes the palette and stops the polls. The run itself continues. `close()`
+  (the backdrop, the open key) does nothing in Running.
+- With `config.session` (a `CommandSession`), each run goes through `session.run()`, so the
+  writes of the host carry the command headers. The scope comes from `config.scope`, or from
+  `server.scope`.
 - The palette is not an Ember service. The host makes a `PaletteMachine` and gives it to
-  `<CommandPalette @palette>`. Tests and stories do the same with the fakes.
+  `<CommandPalette @palette>`. The host owns the machine: the component starts it, and does
+  not stop it. Tests and stories do the same with the fakes.
 - Sections: Recent (only with an empty query), Page (a command with needs), Go to, Search (the
   hits of `config.search`), App. A command sets `section` to use another section. The host
   adds sections, or changes a built-in title or rank, with `config.sections`.

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { waitFor } from '@switchyard-ts/core'
 import { createCommandsClient } from '@scribe-ts/commands-client'
 import { FakeCommandServer, FakeSearchProvider, conformanceApp } from '@scribe-ts/test-support'
+import { CommandSession } from '@scribe-ts/commands-client'
 import { defineCommand, type OptionLoader } from '../src/command.ts'
 import { PaletteMachine, PaletteState } from '../src/machine.ts'
 import { Recents } from '../src/recents.ts'
@@ -216,6 +217,7 @@ describe('the palette statechart', () => {
     expect(m.matches(PaletteState.Running)).toBe(true)
     m.type('x')
     m.move(1)
+    m.close()
     expect(m.query).toBe('')
     expect(m.matches(PaletteState.Running)).toBe(true)
     m.escape()
@@ -237,6 +239,25 @@ describe('the palette statechart', () => {
     m.choose(m.items.find(i => i.label === 'Dune')!)
     expect(chosen).toEqual(['1'])
     expect(m.matches(PaletteState.Closed)).toBe(true)
+  })
+})
+
+describe('the command session', () => {
+  it('adds the command headers to the host writes of a local run', async () => {
+    const session = new CommandSession()
+    const seen: Request[] = []
+    const write = session.wrap(async request => (seen.push(request), new Response()))
+    const save = defineCommand({
+      id: 'note.save',
+      title: 'Save the note',
+      run: () => write(new Request('http://host/notes/1', { method: 'PATCH' })),
+    })
+    const m = new PaletteMachine({ commands: [save], session, scope: () => 'notes:1' })
+    m.open()
+    m.choose(m.items[0]!)
+    await at(m, PaletteState.Closed)
+    expect(seen[0]?.headers.get('X-Command')).toBe('note.save; scope=notes:1')
+    expect(seen[0]?.headers.get('X-Command-Group')).toMatch(/^[0-9a-f-]{36}$/)
   })
 })
 

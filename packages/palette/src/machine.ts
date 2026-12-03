@@ -1,6 +1,7 @@
 import { tracked } from '@glimmer/tracking'
 import { Machine, State, invoke, transition } from '@switchyard-ts/core'
 import type { Hit, SearchProvider } from '@scribe-ts/core'
+import type { CommandSession } from '@scribe-ts/commands-client'
 import {
   available,
   type Command,
@@ -67,6 +68,13 @@ export interface PaletteConfig {
   /** The command server: its catalog adds commands to the palette. */
   server?: ServerConfig
   search?: SearchSection
+  /**
+   * The command session of the host. While a command runs, its writes carry the command
+   * headers (ADR 0010).
+   */
+  session?: CommandSession
+  /** The log scope of a run (`<kind>:<id>`). The default is `server.scope`. */
+  scope?: (context: Record<string, string>) => string | null
   /** Called after each run with the return value of the command. */
   onResult?: (command: Command, result: unknown) => void
   /** The wait in milliseconds after a key press before a search. The default is 150. */
@@ -314,7 +322,8 @@ export class PaletteMachine extends Machine<PaletteState> {
   /** One step back: the previous step, then the commands, then closed. */
   escape(): void {
     if (this.matches(PaletteState.Closed)) return
-    if (this.matches(PaletteState.Commands) || this.matches(PaletteState.Running)) this.close()
+    if (this.matches(PaletteState.Running)) this.stopWatching()
+    else if (this.matches(PaletteState.Commands)) this.close()
     else if (this.stepIndex > 0) this.back()
     else this.leave()
   }
@@ -333,8 +342,15 @@ export class PaletteMachine extends Machine<PaletteState> {
     this.catalogLoaded = false
   }
 
-  @transition({ to: PaletteState.Closed })
+  /** Closes the palette. A running command does not close: only Escape stops it. */
+  @transition({ from: [PaletteState.Commands, ...STEPS], to: PaletteState.Closed })
   close() {
+    this.command = null
+  }
+
+  /** Escape in Running: the palette closes. The run continues, and its polls stop. */
+  @transition({ from: PaletteState.Running, to: PaletteState.Closed })
+  stopWatching() {
     this.command = null
   }
 
@@ -490,7 +506,11 @@ export class PaletteMachine extends Machine<PaletteState> {
     }
     this.progress = null
     try {
-      const result = await command.run(api)
+      const { session } = this.config
+      const scope = (this.config.scope ?? this.config.server?.scope)?.(context) ?? null
+      const result = session
+        ? await session.run({ id: command.id, scope, group }, async () => command.run(api))
+        : await command.run(api)
       this.config.recents?.add(command.id)
       const undo = this.config.undo
       if (undo && command.undo)

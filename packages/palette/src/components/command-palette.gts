@@ -6,7 +6,8 @@ import { registerDestructor } from '@ember/destroyable'
 import { waitForPromise } from '@ember/test-waiters'
 import type Owner from '@ember/owner'
 import { modifier } from 'ember-modifier'
-import { machine } from '@switchyard-ts/ember'
+// The Ember package wires Switchyard into Ember (tracking and test waiters) when it loads.
+import { matches } from '@switchyard-ts/ember'
 import { Alert, Badge, Button, Kbd, Progress, Spinner } from '@ember-joinery/ember'
 import { contexts as pageContexts, type ContextRegistry } from '../context.ts'
 import { comboOf, isField, keyLabels, normalize, resolveKey } from '../keys.ts'
@@ -47,13 +48,17 @@ const percent = (value: number | null) => (value === null ? null : Math.round(va
  * the arrows, Enter and Escape. In Running, only Escape works.
  */
 export default class CommandPalette extends Component<CommandPaletteSignature> {
-  palette = machine(this, this.args.palette)
+  /** The host owns the machine and its lifetime: the palette only starts it. */
+  get palette(): PaletteMachine {
+    return this.args.palette
+  }
   id = guidFor(this)
   private returnFocus: HTMLElement | null = null
 
   constructor(owner: Owner, args: CommandPaletteSignature['Args']) {
     super(owner, args)
-    this.palette.track = waitForPromise
+    this.args.palette.start()
+    this.args.palette.track = waitForPromise
     document.addEventListener('keydown', this.onDocumentKey)
     registerDestructor(this, () => document.removeEventListener('keydown', this.onDocumentKey))
   }
@@ -67,7 +72,7 @@ export default class CommandPalette extends Component<CommandPaletteSignature> {
   }
 
   get isRunning(): boolean {
-    return this.palette.matches(PaletteState.Running)
+    return matches(this.palette, PaletteState.Running)
   }
 
   get isLoading(): boolean {
@@ -112,8 +117,14 @@ export default class CommandPalette extends Component<CommandPaletteSignature> {
     this.palette.open(this.contexts.contextFor(document.activeElement))
   }
 
+  /** The backdrop and the open key close the palette, but not while a command runs. */
   close = () => {
+    if (!this.palette.isOpen || this.isRunning) return
     this.palette.close()
+    this.restoreFocus()
+  }
+
+  private restoreFocus(): void {
     this.returnFocus?.focus()
     this.returnFocus = null
   }
@@ -152,7 +163,7 @@ export default class CommandPalette extends Component<CommandPaletteSignature> {
       Enter: () => this.palette.enter(),
       Escape: () => {
         this.palette.escape()
-        if (!this.palette.isOpen) this.close()
+        if (!this.palette.isOpen) this.restoreFocus()
       },
     }
     const action = actions[event.key]
@@ -164,7 +175,7 @@ export default class CommandPalette extends Component<CommandPaletteSignature> {
 
   choose = (item: PaletteItem) => {
     this.palette.choose(item)
-    if (!this.palette.isOpen) this.close()
+    if (!this.palette.isOpen) this.restoreFocus()
   }
 
   more = () => this.palette.more()
