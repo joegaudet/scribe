@@ -40,9 +40,22 @@ Also done:
 | ----- | ----------------------- | ------------------------------------------------------------ |
 | Rails | `feat/joe/scribe-rails` | Merged. M9 commands and tokens. 86 RSpec examples. ADR 0060. |
 
-Last full gate (after the Hosted merge): all 11 steps pass. Unit (Vitest) 193 tests;
-conformance 199 cases (the fake server and provider, Rails, Django, FastAPI and Laravel, 32
-cases each).
+Last full gate (after the search guide merge): all 11 steps pass. Unit (Vitest) 287 tests and
+21 script tests; Ember 39 tests; guide 17 tests; RSpec 86 examples; pytest 57 (Django) and 22
+(FastAPI); Pest 71 tests; conformance 233 cases.
+
+Open items for the integration session (from the track reports):
+
+- A run resource has no history entry id. The client finds the entry through
+  `GET /history-entries` (palette `findEntry`). Add the entry id to the run `meta` in all
+  servers.
+- Stories cannot import `@scribe-ts/test-support` (`ember/no-test-support-import`). The fakes
+  for stories are in `test-app/tests/<track>/`.
+- Some tests import other workspace packages by relative path, because the packages do not
+  have each other as devDependencies (conformance and the adapters, palette and
+  test-support). Each import has a `shortcut:` comment.
+- The search suite has no hybrid case. Algolia does not declare `filters`, because one case
+  mixes a facet filter and a numeric filter in one `or`.
 
 ## The tracks
 
@@ -72,9 +85,9 @@ Neon project), M13 (site, guide, stories) and M14 (release tooling in `~/.claude
 | ----------------------------------- | ---------------------------------------------------- |
 | Plan                                | done                                                 |
 | M0 Scaffold, protocol, test support | done                                                 |
-| M1 Search core, in-browser provider |                                                      |
-| M2 Search UI                        |                                                      |
-| M3 Palette                          |                                                      |
+| M1 Search core, in-browser provider | done                                                 |
+| M2 Search UI                        | done                                                 |
+| M3 Palette                          | done                                                 |
 | M4 Node command server, client      |                                                      |
 | M5 Undo, redo, history              |                                                      |
 | M6 Hosted search adapters           |                                                      |
