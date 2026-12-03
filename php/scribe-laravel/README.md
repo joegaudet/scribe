@@ -151,6 +151,33 @@ Scribe::searchIndex('books', new SearchIndex(
   tsvector column with a GIN index. Give its name as `tsvector: 'search'`. Postgres keeps a
   generated column up to date, so this indexer needs no observer.
 
+## Indexers
+
+An indexer sends the records of one model to a search engine (ADR 0082). It calls the engine
+REST API with the Laravel HTTP client.
+
+```php
+use Scribe\Laravel\Indexing\Indexer;
+use Scribe\Laravel\Indexing\TypesenseEngine;
+
+Scribe::indexer('books', new Indexer(
+    model: Book::class,
+    engine: new TypesenseEngine(url: env('TYPESENSE_URL'), apiKey: env('TYPESENSE_ADMIN_KEY'), collection: 'books'),
+    map: fn (Book $book) => ['id' => (string) $book->id, 'title' => $book->title, 'year' => $book->year],
+    batchSize: 100,
+));
+```
+
+- `Scribe::indexer()` adds model hooks: a save upserts the document, and a delete deletes it,
+  after the commit of the transaction.
+- `php artisan scribe:reindex [books]` sends all records again, in batches.
+- `reindex()` gives its progress to a closure. In a queued job of a command (`TracksRun`), that
+  is the job hook: `$indexer->reindex(fn (float $p) => $this->progress($p))`.
+- The engines: `TypesenseEngine`, `MeilisearchEngine`, `AlgoliaEngine`, `ElasticsearchEngine`
+  (also for OpenSearch) and `PineconeEngine`. `PineconeEngine` takes an `embed` closure of the
+  host, because Scribe ships no model.
+- On Postgres, use `SearchIndex::tsvectorColumnSql()` (see above). It needs no indexer.
+
 ## Scoped search keys
 
 `POST /search-tokens` mints keys for Typesense, Meilisearch and Algolia (ADR 0002).
