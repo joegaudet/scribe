@@ -40,8 +40,9 @@ Also done:
 | ----- | ----------------------- | ------------------------------------------------------------ |
 | Rails | `feat/joe/scribe-rails` | Merged. M9 commands and tokens. 86 RSpec examples. ADR 0060. |
 
-Last full gate (after the Rails merge): all 11 steps pass. RSpec 86 examples; conformance 103
-cases (the fake server and provider, and 32 Rails cases).
+Last full gate (after the Hosted merge): all 11 steps pass. Unit (Vitest) 193 tests;
+conformance 199 cases (the fake server and provider, Rails, Django, FastAPI and Laravel, 32
+cases each).
 
 ## The tracks
 
