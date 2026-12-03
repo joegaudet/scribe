@@ -1,4 +1,4 @@
-import { available, type Command, type CommandContext } from './command'
+import { available, type Command, type CommandContext } from './command.ts'
 
 const ORDER = ['ctrl', 'alt', 'shift', 'meta'] as const
 const ALIASES: Record<string, string> = {

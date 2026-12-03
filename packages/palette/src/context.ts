@@ -1,5 +1,5 @@
 import { tracked } from '@glimmer/tracking'
-import type { CommandContext } from './command'
+import type { CommandContext } from './command.ts'
 
 interface Entry {
   element: Element

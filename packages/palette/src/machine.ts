@@ -8,11 +8,11 @@ import {
   type Option,
   type OptionPage,
   type Step,
-} from './command'
-import type { Recents } from './recents'
-import { rank } from './scorer'
-import { serverCommand, type ServerConfig } from './server-commands'
-import type { UndoStack } from './undo-stack'
+} from './command.ts'
+import type { Recents } from './recents.ts'
+import { rank } from './scorer.ts'
+import { serverCommand, type ServerConfig } from './server-commands.ts'
+import type { UndoStack } from './undo-stack.ts'
 
 /** The states of the palette (ADR 0007). */
 export class PaletteState extends State {

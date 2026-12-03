@@ -1,7 +1,7 @@
 import type { CommandResource, JsonSchema } from '@scribe-ts/protocol'
 import type { SearchProvider } from '@scribe-ts/core'
 import type { CommandsClient } from '@scribe-ts/commands-client'
-import type { Command, OptionLoader, Step } from './command'
+import type { Command, OptionLoader, Step } from './command.ts'
 
 export interface ServerConfig {
   client: CommandsClient
