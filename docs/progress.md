@@ -108,15 +108,15 @@ Neon project), M13 (site, guide, stories) and M14 (release tooling in `~/.claude
 | M3 Palette                          | done                                                 |
 | M4 Node command server, client      | done                                                 |
 | M5 Undo, redo, history              | done (Dovetail push not done)                        |
-| M6 Hosted search adapters           |                                                      |
+| M6 Hosted search adapters           | done                                                 |
 | M7 Postgres search                  | done (lakebase not run live)                         |
 | M8 Scoped keys, indexers (Node)     | done (indexers on fixtures only)                     |
 | M9 Rails                            | commands, tokens (search endpoint, indexers: wave 2) |
-| M10 Django, FastAPI                 |                                                      |
-| M11 Laravel                         |                                                      |
-| M12 Neon demo backend               |                                                      |
-| M13 Site, guide, stories            |                                                      |
-| M14 Release tooling                 |                                                      |
+| M10 Django, FastAPI                 | commands, tokens (search endpoint, indexers: wave 2) |
+| M11 Laravel                         | commands, tokens (search endpoint, indexers: wave 2) |
+| M12 Neon demo backend               | not started (local session)                          |
+| M13 Site, guide, stories            | not started (local session)                          |
+| M14 Release tooling                 | not started (local session)                          |
 
 ## Machine notes
 
