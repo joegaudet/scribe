@@ -1,7 +1,8 @@
 name: ci
 
 # CI runs `pnpm gate` and nothing else, so the local gate and CI are the same (docs/gate.md).
-# The steps before it only install: Node, pnpm, Ruby and the gem, uv, PHP and Composer. The ubuntu runner has Chrome
+# The steps before it only install and start: Node, pnpm, Ruby, uv, PHP, Composer, the
+# databases and the search engines. The ubuntu runner has Chrome
 # for the Ember tests.
 on:
   pull_request:
@@ -19,6 +20,66 @@ jobs:
   gate:
     name: gate
     runs-on: ubuntu-latest
+    # The live entries of the conformance suite (docker/README.md, servers.d, providers.d).
+    # Neon `lakebase_text` is opt-in and does not run in CI.
+    services:
+      pg:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: scribe
+        ports: ['55433:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s
+          --health-retries 30
+      paradedb:
+        image: paradedb/paradedb:0.27.1-pg18
+        env:
+          POSTGRES_PASSWORD: scribe
+        ports: ['55434:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s
+          --health-retries 30
+      typesense:
+        image: typesense/typesense:30.2
+        ports: ['18108:8108']
+        env:
+          TYPESENSE_DATA_DIR: /tmp
+          TYPESENSE_API_KEY: scribe-test-key
+          TYPESENSE_ENABLE_CORS: 'true'
+      meilisearch:
+        image: getmeili/meilisearch:v1.59.0
+        ports: ['17700:7700']
+        env:
+          MEILI_MASTER_KEY: scribe-test-master-key
+          MEILI_NO_ANALYTICS: 'true'
+          MEILI_ENV: development
+      elasticsearch:
+        image: elasticsearch:9.5.7
+        ports: ['19200:9200']
+        env:
+          discovery.type: single-node
+          xpack.security.enabled: 'false'
+          ES_JAVA_OPTS: -Xms512m -Xmx512m
+      opensearch:
+        image: opensearchproject/opensearch:3.10.1
+        ports: ['19201:9200']
+        env:
+          discovery.type: single-node
+          DISABLE_SECURITY_PLUGIN: 'true'
+          DISABLE_INSTALL_DEMO_CONFIG: 'true'
+          OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    env:
+      SCRIBE_PG_URL: postgres://postgres:scribe@127.0.0.1:55433/postgres
+      SCRIBE_PARADEDB_URL: postgres://postgres:scribe@127.0.0.1:55434/postgres
+      SCRIBE_POSTGREST_URL: http://127.0.0.1:55435
+      SCRIBE_RAILS_PG_URL: postgres://postgres:scribe@127.0.0.1:55433/scribe_rails
+      SCRIBE_DJANGO_PG_URL: postgres://postgres:scribe@127.0.0.1:55433/scribe_django
+      SCRIBE_FASTAPI_PG_URL: postgres://postgres:scribe@127.0.0.1:55433/scribe_fastapi
+      SCRIBE_LARAVEL_PG_URL: postgres://postgres:scribe@127.0.0.1:55433/scribe_laravel
+      TYPESENSE_URL: http://127.0.0.1:18108
+      MEILISEARCH_URL: http://127.0.0.1:17700
+      ELASTICSEARCH_URL: http://127.0.0.1:19200
+      OPENSEARCH_URL: http://127.0.0.1:19201
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
@@ -40,4 +101,17 @@ jobs:
         working-directory: ruby/scribe-rails
       - run: composer install --no-interaction
         working-directory: php/scribe-laravel
+      - name: Databases, PostgREST and engine readiness
+        run: |
+          for db in scribe_rails scribe_django scribe_fastapi scribe_laravel; do
+            PGPASSWORD=scribe psql -h 127.0.0.1 -p 55433 -U postgres -c "CREATE DATABASE $db"
+          done
+          docker run -d --name scribe-postgrest --network ${{ job.services.pg.network }} \
+            -p 55435:3000 -e PGRST_DB_URI=postgres://postgres:scribe@pg:5432/postgres \
+            -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=postgres postgrest/postgrest:v16.6
+          for url in "$SCRIBE_POSTGREST_URL" "$TYPESENSE_URL/health" "$MEILISEARCH_URL/health" \
+            "$ELASTICSEARCH_URL" "$OPENSEARCH_URL"; do
+            for i in $(seq 1 90); do curl -fsS -o /dev/null "$url" && break; sleep 2; done
+            curl -fsS -o /dev/null "$url" || { echo "no answer from $url"; exit 1; }
+          done
       - run: pnpm gate
