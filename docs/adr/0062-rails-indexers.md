@@ -35,3 +35,5 @@ choices for Rails are not in ADR 0020.
 
 - No indexer runs against a real engine in this track. The recorded answers are copies of the
   Node fixtures (`spec/fixtures/indexers`).
+- The `after_commit` callbacks call the engine inline. If the engine fails, the caller gets the
+  error after the row is committed, and the index is behind until the next save or reindex.

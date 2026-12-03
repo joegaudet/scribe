@@ -65,9 +65,20 @@ module Scribe
 
         invalid!("#{pointer}/#{name}", "#{name} is a positive integer")
       end
+      check_semantic(query["semantic"], "#{pointer}/semantic") unless query["semantic"].nil?
       known = ["id", *searchable, *schema[:facets], *schema[:sortable]]
       check_filter(query["filter"], known, "#{pointer}/filter") if query["filter"]
       query
+    end
+
+    def check_semantic(semantic, pointer)
+      invalid!(pointer, "semantic is an object") unless semantic.is_a?(Hash)
+      vector = semantic["vector"]
+      unless vector.nil? || (vector.is_a?(Array) && vector.all?(Numeric))
+        invalid!("#{pointer}/vector", "vector is a list of numbers")
+      end
+      ratio = semantic["ratio"]
+      invalid!("#{pointer}/ratio", "ratio is a number from 0 to 1") unless ratio.nil? || (ratio.is_a?(Numeric) && ratio.between?(0, 1))
     end
 
     def check_names(names, allowed, pointer)

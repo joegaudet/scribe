@@ -74,7 +74,12 @@ RSpec.describe "POST /search-results", type: :request do
     "a highlight" => [{ q: "", highlight: ["genre"] }, "/data/0/attributes/query/highlight/0"],
     "a page" => [{ q: "", page: 0 }, "/data/0/attributes/query/page"],
     "a page size" => [{ q: "", perPage: 251 }, "/data/0/attributes/query/perPage"],
-    "q" => [{ q: 1 }, "/data/0/attributes/query/q"]
+    "q" => [{ q: 1 }, "/data/0/attributes/query/q"],
+    "a semantic part" => [{ q: "", semantic: "x" }, "/data/0/attributes/query/semantic"],
+    "a vector of text" => [{ q: "", semantic: { vector: ["a"] } }, "/data/0/attributes/query/semantic/vector"],
+    "a vector string" => [{ q: "", semantic: { vector: "abc" } }, "/data/0/attributes/query/semantic/vector"],
+    "a ratio" => [{ q: "", semantic: { vector: [1], ratio: "x" } }, "/data/0/attributes/query/semantic/ratio"],
+    "a ratio above 1" => [{ q: "", semantic: { vector: [1], ratio: 2 } }, "/data/0/attributes/query/semantic/ratio"]
   }.each do |what, (query, pointer)|
     it "refuses #{what} that the index does not allow" do
       search(query)
