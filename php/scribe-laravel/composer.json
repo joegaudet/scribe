@@ -1,52 +1,56 @@
 {
-  "name": "joegaudet/scribe-laravel",
-  "description": "Scribe for Laravel: the command server, the command log with undo, the search route, scoped search keys and indexers.",
-  "type": "library",
-  "license": "MIT",
-  "homepage": "https://joegaudet.com/scribe/",
-  "authors": [
-    {
-      "name": "Joe Gaudet",
-      "email": "joe@joegaudet.com"
-    }
-  ],
-  "require": {
-    "php": "^8.2",
-    "illuminate/auth": "^11.0 || ^12.0",
-    "illuminate/database": "^11.0 || ^12.0",
-    "illuminate/http": "^11.0 || ^12.0",
-    "illuminate/queue": "^11.0 || ^12.0",
-    "illuminate/routing": "^11.0 || ^12.0",
-    "illuminate/support": "^11.0 || ^12.0",
-    "opis/json-schema": "^2.4"
-  },
-  "require-dev": {
-    "pestphp/pest": "^3.0 || ^4.0",
-    "orchestra/testbench": "^9.0 || ^10.0"
-  },
-  "autoload": {
-    "psr-4": {
-      "Scribe\\Laravel\\": "src/"
-    }
-  },
-  "autoload-dev": {
-    "psr-4": {
-      "Scribe\\Laravel\\Tests\\": "tests/",
-      "Workbench\\App\\": "workbench/app/"
-    }
-  },
-  "extra": {
-    "laravel": {
-      "providers": [
-        "Scribe\\Laravel\\ScribeServiceProvider"
-      ]
-    }
-  },
-  "config": {
-    "allow-plugins": {
-      "pestphp/pest-plugin": true
+    "name": "joegaudet/scribe-laravel",
+    "description": "Scribe for Laravel: the command server, the command log with undo, the search route, scoped search keys and indexers.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://joegaudet.com/scribe/",
+    "authors": [
+        {
+            "name": "Joe Gaudet",
+            "email": "joe@joegaudet.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/auth": "^11.0 || ^12.0",
+        "illuminate/database": "^11.0 || ^12.0",
+        "illuminate/http": "^11.0 || ^12.0",
+        "illuminate/queue": "^11.0 || ^12.0",
+        "illuminate/routing": "^11.0 || ^12.0",
+        "illuminate/support": "^11.0 || ^12.0",
+        "opis/json-schema": "^2.4"
     },
-    "sort-packages": true
-  },
-  "minimum-stability": "stable"
+    "require-dev": {
+        "pestphp/pest": "^3.0 || ^4.0",
+        "orchestra/testbench": "^9.0 || ^10.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Scribe\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Scribe\\Laravel\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Scribe\\Laravel\\ScribeServiceProvider"
+            ]
+        },
+        "release": {
+            "version": "1.0.0",
+            "repo": "joegaudet/scribe-laravel"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
 }
