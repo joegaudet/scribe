@@ -1,0 +1,10 @@
+{
+  "$comment": "The conformance app of scribe-laravel: an Orchestra Testbench workbench on SQLite.",
+  "name": "laravel",
+  "kind": "http",
+  "url": "http://127.0.0.1:4104/scribe",
+  "start": "sh workbench/serve.sh",
+  "cwd": "php/scribe-laravel",
+  "timeout": 60,
+  "tokens": true
+}

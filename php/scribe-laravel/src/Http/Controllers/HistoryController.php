@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Scribe\Laravel\Http\Controllers;
+
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Scribe\Laravel\History;
+use Scribe\Laravel\Http\JsonApi;
+use Scribe\Laravel\ScribeException;
+
+/** `GET /history-entries`, `POST /undos` and `POST /redos` (ADR 0010). */
+final class HistoryController
+{
+    public function __construct(private readonly History $history) {}
+
+    public function index(Request $request): JsonResponse
+    {
+        $query = JsonApi::query($request);
+        $scope = $query['filter']['scope'] ?? null;
+        if (! is_string($scope) || $scope === '') {
+            throw ScribeException::make(422, 'invalid-arguments', 'filter[scope] is required', ['source' => ['parameter' => 'filter[scope]']]);
+        }
+        $start = JsonApi::cursor($query);
+        $size = JsonApi::pageSize($query);
+        [$entries, $more] = $this->history->page($scope, $start, $size);
+
+        return JsonApi::response(200, ['data' => $entries, 'links' => ['next' => $more ? JsonApi::next($request, $query, $start + $size) : null]]);
+    }
+
+    public function undo(Request $request): JsonResponse
+    {
+        return JsonApi::response(201, ['data' => $this->history->apply($this->entry($request), true)]);
+    }
+
+    public function redo(Request $request): JsonResponse
+    {
+        return JsonApi::response(201, ['data' => $this->history->apply($this->entry($request), false)]);
+    }
+
+    private function entry(Request $request): string
+    {
+        $entry = JsonApi::body($request)->data->attributes->entry ?? null;
+
+        return is_scalar($entry) ? (string) $entry : '';
+    }
+}
