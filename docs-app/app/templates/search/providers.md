@@ -15,14 +15,20 @@ export const scribe = defineScribe({
 
 ## What the options share
 
-- Each adapter calls the REST API of its engine with `fetch`. No adapter uses an SDK.
+- Each adapter except `local` calls the REST API of its service with `fetch`. No adapter uses
+  an SDK.
 - The `fetch` option replaces the global `fetch`. A test gives a recorded response in it.
-- `baseUrl` can be the URL of a proxy on your server. Then the browser needs no key.
-- `apiKey` can be a function. It gives a [scoped key](../servers/protocol.md) that your server
-  mints, and the adapter calls it for each request.
-- `embed` is a function `(text) => Promise<number[]>`. Scribe ships no embedding model.
-- A query that needs a feature that the provider does not declare gets a `SearchError` of the
-  kind `unsupported`.
+  `local` has no `fetch` option.
+- `typesense`, `meilisearch`, `algolia`, `elasticsearch` and `pinecone` take `baseUrl`. It can
+  be the URL of a proxy on your server. Then the browser needs no key. `postgres` and
+  `postgrest` take `url`.
+- `typesense`, `meilisearch` and `algolia` take `apiKey`. It can be a function. It gives a
+  [scoped key](../servers/protocol.md) that your server mints, and the adapter calls it for
+  each request.
+- `typesense`, `meilisearch`, `elasticsearch`, `local` and `pinecone` take `embed`. It is a
+  function `(text) => Promise<number[]>`. Scribe ships no embedding model.
+- A query that needs a feature that the adapter lacks gets a `SearchError` of the kind
+  `unsupported`.
 
 ## The declared features
 

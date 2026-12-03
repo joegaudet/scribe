@@ -80,7 +80,14 @@ export const server = createServer({
     books: {
       provider: postgresSearch({
         pool,
-        indexes: { books: { table: 'books', strategy: 'hybrid', schema, tsvector: 'search' } },
+        indexes: {
+          books: {
+            table: 'books',
+            strategy: 'hybrid',
+            schema: { ...schema, filterable: ['owner'] },
+            tsvector: 'search',
+          },
+        },
       }),
       schema,
       filter: user => (user ? { field: 'owner', op: 'eq', value: user.id } : null),
@@ -93,8 +100,11 @@ The `schema` of the server config lists the fields that a client can use. The se
 query on any other field. The `filter` hook of the server gives a filter for the user. The
 server joins it to the query with `and`. The client cannot remove it.
 
-A policy filter can use a column that the client schema does not have. List that column in
-`filterable` in the `schema` of the Postgres index.
+A policy filter can use a column that the client schema does not have, for example `owner`.
+List that column in `filterable` in the `schema` of the Postgres index, as the example does.
+Without it, the Node server answers 422 `invalid-arguments`. The Django and FastAPI servers have
+no `filterable` list. There, the column of a policy filter must be in `searchable`, `facets` or
+`sortable`.
 
 ## The options of one Postgres index
 

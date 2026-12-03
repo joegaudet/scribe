@@ -183,7 +183,7 @@ scribe = Scribe(
             table="books",
             strategy="hybrid",
             searchable=["title", "author"],
-            facets=["genre"],
+            facets=["genre", "owner"],
             sortable=["year"],
             vector="embedding",
             allowed=lambda user: user is not None,
@@ -194,7 +194,8 @@ scribe = Scribe(
 ```
 
 `allowed` gives 403 when it returns `False`. `filter` gives a filter that the server joins to
-the query filter with `and`. `tsvector_column_sql(table, fields)` gives the SQL of a stored
+the query filter with `and`. The column of a policy filter must be in `searchable`, `facets` or
+`sortable`. This is why `owner` is in `facets`. `tsvector_column_sql(table, fields)` gives the SQL of a stored
 tsvector column and its GIN index. Run it in a migration. Then give the column as
 `tsvector="search"`.
 

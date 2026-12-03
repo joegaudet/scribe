@@ -265,7 +265,13 @@ createServer({
     books: {
       provider: postgresSearch({
         pool,
-        indexes: { books: { table: 'books', strategy: 'fts', schema } },
+        indexes: {
+          books: {
+            table: 'books',
+            strategy: 'fts',
+            schema: { ...schema, filterable: ['owner'] },
+          },
+        },
       }),
       schema,
       allowed: user => user !== null,
@@ -277,7 +283,8 @@ createServer({
 
 The `provider` is any `SearchProvider`. The `schema` lists the fields that the client can use.
 The server refuses a query on another field. `allowed` gives 403 when it returns `false`. `filter`
-gives a filter that the server joins to the query with `and`. See
+gives a filter that the server joins to the query with `and`. A policy filter can use a
+column that the client `schema` does not have, if the Postgres index lists it in `filterable`. See
 [Postgres search](../search/postgres.md) for `postgresSearch`.
 
 ## Scoped search tokens

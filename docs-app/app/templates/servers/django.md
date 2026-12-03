@@ -194,7 +194,7 @@ INDEXES = {
         table="books",
         strategy="hybrid",
         searchable=["title", "author"],
-        facets=["genre"],
+        facets=["genre", "owner"],
         sortable=["year"],
         vector="embedding",
         allowed=lambda user: user.is_authenticated,
@@ -204,7 +204,8 @@ INDEXES = {
 ```
 
 `allowed` gives 403 when it returns `False`. `filter` gives a filter that the server joins to
-the query filter with `and`. `tsvector_column_sql(table, fields)` gives the SQL of a stored
+the query filter with `and`. The column of a policy filter must be in `searchable`, `facets` or
+`sortable`. This is why `owner` is in `facets`. `tsvector_column_sql(table, fields)` gives the SQL of a stored
 tsvector column and its GIN index. Put it in a `RunSQL` migration. Then give the column as
 `tsvector="search"`.
 
