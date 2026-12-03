@@ -1,1 +1,1 @@
-{ "order": ["search-component", "in-browser-index", "url-and-store"] }
+{ "order": ["search-component", "in-browser-index", "url-and-store", "providers", "postgres"] }
