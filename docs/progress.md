@@ -40,17 +40,21 @@ Also done:
 | ----- | ----------------------- | ------------------------------------------------------------ |
 | Rails | `feat/joe/scribe-rails` | Merged. M9 commands and tokens. 86 RSpec examples. ADR 0060. |
 
-Last full gate (after the Node server merge, 2026-12-03): all 11 steps pass.
+Last full gate (after the wave-2 merges, 2026-12-03): all 11 steps pass.
 
-| Step        | Count                                                       |
-| ----------- | ----------------------------------------------------------- |
-| unit        | Vitest 595 tests; script tests 21                           |
-| ember       | 39 tests                                                    |
-| guide       | 17 tests                                                    |
-| ruby        | 86 examples                                                 |
-| python      | 57 (Django), 22 (FastAPI)                                   |
-| php         | 71 tests, 237 assertions                                    |
-| conformance | 361 cases (no engine URLs set; the live entries do not run) |
+| Step        | Count                                        |
+| ----------- | -------------------------------------------- |
+| unit        | Vitest 597 tests; script tests 21            |
+| ember       | 39 tests                                     |
+| guide       | 17 tests                                     |
+| ruby        | 148 examples                                 |
+| python      | 92 (Django), 25 (FastAPI)                    |
+| php         | 128 tests, 400 assertions                    |
+| conformance | 361 cases (no Postgres URL set, so as in CI) |
+
+With the five Postgres entries on (`SCRIBE_PG_URL`, `SCRIBE_RAILS_PG_URL`,
+`SCRIBE_DJANGO_PG_URL`, `SCRIBE_FASTAPI_PG_URL`, `SCRIBE_LARAVEL_PG_URL`, on pgvector 17),
+conformance passes 644 cases.
 
 Open items for the integration session (from the track reports):
 
@@ -69,9 +73,15 @@ Open items for the integration session (from the track reports):
 - Neon deprecates `pg_search`. M12 uses `bm25-lakebase` on Neon.
 - `pnpm build` can race in a clean checkout: `tsc --build` of a package also builds the
   packages that it references, while `pnpm -r` builds them too. One CI run failed this way.
-- Wave 2 of the language tracks: the search endpoint on Postgres (copy the SQL of
-  `packages/server/src/search/postgres.ts`) and the indexers, for Rails, Django, FastAPI and
-  Laravel.
+- The language servers have the `fts`, `vector` and `hybrid` strategies only, not the two
+  BM25 strategies.
+- The servers differ where `docs/protocol.md` says nothing: Python checks the policy on undo
+  and redo; Laravel gives 422 when `filter[step]` is missing; the ids of history entries
+  differ. Rails and Laravel check `semantic`; Node does not. Write the rules in the protocol
+  and add cases.
+- Fixed in the integration session: a policy filter on a column outside the client schema gave
+  422 on the Node Postgres provider. The new `filterable` list of a Postgres index fixes it.
+- Two `pnpm conformance` runs at the same time collide on the fixed ports.
 - The search suite has no hybrid case. Algolia does not declare `filters`, because one case
   mixes a facet filter and a numeric filter in one `or`.
 
@@ -99,24 +109,24 @@ Neon project), M13 (site, guide, stories) and M14 (release tooling in `~/.claude
 
 ## Milestones
 
-| Milestone                           | State                                                |
-| ----------------------------------- | ---------------------------------------------------- |
-| Plan                                | done                                                 |
-| M0 Scaffold, protocol, test support | done                                                 |
-| M1 Search core, in-browser provider | done                                                 |
-| M2 Search UI                        | done                                                 |
-| M3 Palette                          | done                                                 |
-| M4 Node command server, client      | done                                                 |
-| M5 Undo, redo, history              | done (Dovetail push not done)                        |
-| M6 Hosted search adapters           | done                                                 |
-| M7 Postgres search                  | done (lakebase not run live)                         |
-| M8 Scoped keys, indexers (Node)     | done (indexers on fixtures only)                     |
-| M9 Rails                            | commands, tokens (search endpoint, indexers: wave 2) |
-| M10 Django, FastAPI                 | commands, tokens (search endpoint, indexers: wave 2) |
-| M11 Laravel                         | commands, tokens (search endpoint, indexers: wave 2) |
-| M12 Neon demo backend               | not started (local session)                          |
-| M13 Site, guide, stories            | not started (local session)                          |
-| M14 Release tooling                 | not started (local session)                          |
+| Milestone                           | State                               |
+| ----------------------------------- | ----------------------------------- |
+| Plan                                | done                                |
+| M0 Scaffold, protocol, test support | done                                |
+| M1 Search core, in-browser provider | done                                |
+| M2 Search UI                        | done                                |
+| M3 Palette                          | done                                |
+| M4 Node command server, client      | done                                |
+| M5 Undo, redo, history              | done (Dovetail push not done)       |
+| M6 Hosted search adapters           | done                                |
+| M7 Postgres search                  | done (lakebase not run live)        |
+| M8 Scoped keys, indexers (Node)     | done (indexers on fixtures only)    |
+| M9 Rails                            | done (BM25 strategies only in Node) |
+| M10 Django, FastAPI                 | done (BM25 strategies only in Node) |
+| M11 Laravel                         | done (BM25 strategies only in Node) |
+| M12 Neon demo backend               | not started (local session)         |
+| M13 Site, guide, stories            | not started (local session)         |
+| M14 Release tooling                 | not started (local session)         |
 
 ## Machine notes
 
