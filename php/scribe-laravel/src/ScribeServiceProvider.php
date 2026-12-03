@@ -7,6 +7,7 @@ namespace Scribe\Laravel;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Scribe\Laravel\Console\ReindexCommand;
 use Scribe\Laravel\Http\Controllers\CommandController;
 use Scribe\Laravel\Http\Controllers\HistoryController;
 use Scribe\Laravel\Http\Controllers\RunController;
@@ -33,6 +34,9 @@ final class ScribeServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $router->aliasMiddleware('scribe.command', WriteCommand::class);
+        if ($this->app->runningInConsole()) {
+            $this->commands([ReindexCommand::class]);
+        }
 
         Route::prefix(config('scribe.path', 'scribe'))
             ->middleware(config('scribe.middleware', ['api']))
