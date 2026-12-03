@@ -30,7 +30,7 @@ Scribe ships no authentication. It takes the user from `$request->user()`. To ch
 A command is a class that extends `Scribe\Laravel\Command`. Register each class in a service
 provider with `Scribe::commands()`.
 
-```text
+```php
 use Scribe\Laravel\Command;
 use Scribe\Laravel\Facades\Scribe;
 use Scribe\Laravel\Invocation;
@@ -77,7 +77,7 @@ A command class has these members: `$id`, `$title`, `$section`, `$aliases`, `$ke
 'preview' => true]`. With the source `server`, `options($step, $q, $user)` gives the
   options. Scribe cuts them into pages.
 
-```text
+```php
 public array $steps = [['name' => 'note', 'title' => 'Choose a note', 'source' => 'server', 'preview' => true]];
 
 public function options(string $step, string $q, mixed $user): iterable
@@ -109,7 +109,7 @@ route in one transaction. On a 2xx answer, it writes the log row and sets `X-Com
 another answer, it rolls back the writes and the log. A request without `X-Command` is not
 logged.
 
-```text
+```php
 Route::patch('notes/{note}', UpdateNote::class)->middleware('scribe.command');
 ```
 
@@ -130,7 +130,7 @@ an Eloquent model, gets an `EloquentReverter`. To write through your own code, r
 reverter. It implements `Scribe\Laravel\Reverter` with three methods: `version($id)`,
 `put($id, $fields, $version)` and `remove($id)`.
 
-```text
+```php
 Scribe::reverter('note', new NoteReverter);
 ```
 
@@ -158,7 +158,7 @@ The catalog lists only the commands that are allowed. A run checks the hooks aga
 with `pg_trgm`, and `vector` (pgvector) for the `vector` and `hybrid` strategies. The
 strategies are `fts`, `vector` and `hybrid`. The BM25 strategies are only in the Node server.
 
-```text
+```php
 use Scribe\Laravel\Search\SearchIndex;
 
 Scribe::searchIndex('books', new SearchIndex(
@@ -185,7 +185,7 @@ Scribe::searchIndex('books', new SearchIndex(
 
 `POST /search-tokens` mints keys for Typesense, Meilisearch and Algolia.
 
-```text
+```php
 use Scribe\Laravel\Tokens;
 
 Scribe::tokens(new Tokens(
@@ -204,7 +204,7 @@ the filter of a search index. `ttl` is the life of a token in seconds. The defau
 An indexer sends the records of one model to a search engine. It calls the REST API of the
 engine with the HTTP client of Laravel.
 
-```text
+```php
 use Scribe\Laravel\Indexing\Indexer;
 use Scribe\Laravel\Indexing\TypesenseEngine;
 

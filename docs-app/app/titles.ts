@@ -9,6 +9,11 @@ const NAMES: Record<string, string> = {
   next: 'Next.js',
   nestjs: 'NestJS',
   openfeature: 'OpenFeature',
+  fastapi: 'FastAPI',
+  postgres: 'Postgres',
+  'keys-and-cheatsheet': 'Keys and Cheatsheet',
+  'steps-and-preview': 'Steps and Preview',
+  'undo-and-history': 'Undo and History',
 }
 
 /**

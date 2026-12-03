@@ -5,8 +5,8 @@ parts that your app uses.
 
 ## Status
 
-No Scribe package is released yet. The names below come from the manifests of the repository.
-The commands work after the first release.
+All packages have the same version. The npm packages, the gem, the wheels and the Composer
+package are released together.
 
 ## The npm packages
 
