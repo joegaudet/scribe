@@ -17,6 +17,8 @@ export const RESOURCE_TYPES = [
   'history-entries',
   'undos',
   'redos',
+  'searches',
+  'search-results',
   'search-tokens',
 ] as const
 export type ResourceType = (typeof RESOURCE_TYPES)[number]
@@ -159,6 +161,8 @@ export const ERROR_CODES = [
   'bad-header',
   /** The command failed. 500 for a synchronous run, `failed` status for a job. */
   'command-failed',
+  /** The query needs a feature that the index does not have. 422. */
+  'unsupported',
 ] as const
 export type ErrorCode = (typeof ERROR_CODES)[number]
 

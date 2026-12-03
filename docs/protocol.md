@@ -109,3 +109,124 @@ has this route.
 
 The scope of each `note.*` write is `notes:1` (one scope for the whole app). The history route
 answers for `filter[scope]=notes:1`.
+
+## Search
+
+The `postgres` adapter of `@scribe-ts/postgres` calls this route. Each server serves it for
+the indexes that the host configures (ADR 0003).
+
+### `POST /search-results`
+
+The body has one or more searches. The answer has one result for each search, in the same
+order. One search is a list of one.
+
+```json
+{
+  "data": [
+    {
+      "type": "searches",
+      "attributes": {
+        "index": "books",
+        "query": {
+          "q": "dune",
+          "filter": { "field": "genre", "op": "eq", "value": "science-fiction" },
+          "facets": ["genre"],
+          "sort": [{ "field": "year", "direction": "asc" }],
+          "highlight": ["title"],
+          "page": 1,
+          "perPage": 20,
+          "typo": true
+        }
+      }
+    }
+  ]
+}
+```
+
+`query` is the `SearchQuery` of `@scribe-ts/core` without `signal`. The `Filter` tree goes
+as it is. `semantic.vector` is a list of numbers.
+
+The answer (200):
+
+```json
+{
+  "data": [
+    {
+      "type": "search-results",
+      "id": "0",
+      "attributes": {
+        "hits": [
+          {
+            "id": "1",
+            "document": { "id": "1", "title": "Dune" },
+            "score": 0.92,
+            "highlights": { "title": [{ "text": "Dune", "match": true }] }
+          }
+        ],
+        "total": 1,
+        "totalExact": true,
+        "page": 1,
+        "perPage": 20,
+        "facets": { "genre": [{ "value": "science-fiction", "count": 1 }] },
+        "tookMs": 3
+      }
+    }
+  ]
+}
+```
+
+The `id` of a result is its position in the request, as a string. The adapter puts the hit
+object in `Hit.raw` and the result object in `SearchResult.raw`.
+
+Errors:
+
+| Status | Code                | When                                                                       |
+| ------ | ------------------- | -------------------------------------------------------------------------- |
+| 404    | `not-found`         | No index with that name. `source.pointer` is `/data/<n>/attributes/index`. |
+| 403    | `forbidden`         | The policy hook refuses the user for that index.                           |
+| 422    | `invalid-arguments` | A field that the index does not have, or a bad filter, sort or page.       |
+| 422    | `unsupported`       | The query needs a feature that the index strategy does not have.           |
+
+The policy hook of an index can add a filter for the user (for example `owner = <user>`).
+The server joins it to the query filter with `and`. The client cannot remove it.
+
+### `POST /search-tokens`
+
+Mints a scoped key for a hosted engine (ADR 0002). The body:
+
+```json
+{ "data": { "type": "search-tokens", "attributes": { "provider": "typesense", "index": "books" } } }
+```
+
+The answer (201):
+
+```json
+{
+  "data": {
+    "type": "search-tokens",
+    "id": "typesense:books:<user>",
+    "attributes": {
+      "provider": "typesense",
+      "index": "books",
+      "token": "<scoped key>",
+      "expiresAt": "2026-12-03T12:00:00Z"
+    }
+  }
+}
+```
+
+`provider` is `algolia`, `typesense` or `meilisearch`. A provider or index that the host did
+not configure gives 404 `not-found`. A user that the policy refuses gives 403 `forbidden`.
+`expiresAt` is in the future. The token has the filter of the policy hook in it.
+
+### The search part of the conformance app
+
+The conformance app has one search index, `books`, with the `BOOKS` data set of
+`@scribe-ts/conformance` and the schema `BOOKS_SCHEMA`. It needs Postgres, so it runs only when
+the server entry of the suite gives a Postgres URL (see `packages/conformance/README.md`).
+
+The conformance app also configures token minting for `typesense` (search key
+`conformance-typesense-key`), `meilisearch` (key `conformance-meili-key`, key uid
+`00000000-0000-4000-8000-000000000001`) and `algolia` (search key
+`conformance-algolia-key`), on the index `books`. The policy filter is `owner = <user>`. Bob
+may not get a token for `algolia`.
