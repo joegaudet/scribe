@@ -1,0 +1,174 @@
+import { describe, expect, it } from 'vitest'
+import { SearchError } from '@scribe-ts/core'
+import { local, type LocalEngine } from '../src/index.ts'
+
+// The conformance suite runs the full books data set. These tests need only a few books.
+interface Book {
+  id: string
+  title: string
+  author: string
+  genre: string
+  year: number
+  embedding: number[]
+}
+const BOOKS: Book[] = [
+  {
+    id: '1',
+    title: 'Dune',
+    author: 'Frank Herbert',
+    genre: 'science-fiction',
+    year: 1965,
+    embedding: [1, 0, 0],
+  },
+  {
+    id: '2',
+    title: 'Neuromancer',
+    author: 'William Gibson',
+    genre: 'science-fiction',
+    year: 1984,
+    embedding: [0, 1, 0],
+  },
+  {
+    id: '3',
+    title: 'The Hobbit',
+    author: 'J. R. R. Tolkien',
+    genre: 'fantasy',
+    year: 1937,
+    embedding: [0, 0, 1],
+  },
+  {
+    id: '4',
+    title: 'Emma',
+    author: 'Jane Austen',
+    genre: 'classic',
+    year: 1815,
+    embedding: [1, 1, 0],
+  },
+  {
+    id: '5',
+    title: 'Persuasion',
+    author: 'Jane Austen',
+    genre: 'classic',
+    year: 1817,
+    embedding: [1, 0, 1],
+  },
+  {
+    id: '6',
+    title: 'The Moonstone',
+    author: 'Wilkie Collins',
+    genre: 'mystery',
+    year: 1868,
+    embedding: [0, 1, 1],
+  },
+]
+const BOOKS_SCHEMA = { searchable: ['title', 'author'], vector: 'embedding' }
+const NEUROMANCER = [0.1, 0.9, 0]
+const embedText = async (text: string) => (/neuromancer/i.test(text) ? NEUROMANCER : [1, 1, 1])
+
+const make = (engine: LocalEngine, embed?: (text: string) => Promise<number[]>) =>
+  local({ engine, indexes: { books: { schema: BOOKS_SCHEMA, docs: BOOKS } }, embed })
+
+const ids = (hits: { id: string }[]) => hits.map(hit => hit.id)
+const sorted = (values: string[]) => [...values].sort((a, b) => Number(a) - Number(b))
+
+describe('local', () => {
+  it('says which features each engine has', () => {
+    expect(make('orama').supports).toContain('hybrid')
+    expect(make('minisearch').supports).not.toContain('vector')
+    expect(make('minisearch').supports).toContain('typo')
+  })
+
+  it('refuses an unknown engine', () => {
+    expect(() => make('lucene' as LocalEngine)).toThrow(TypeError)
+  })
+
+  for (const engine of ['orama', 'minisearch'] as const) {
+    describe(engine, () => {
+      it('filters with neq and nin', async () => {
+        const provider = make(engine)
+        const neq = await provider.search('books', {
+          q: '',
+          filter: { field: 'genre', op: 'neq', value: 'classic' },
+          perPage: 100,
+        })
+        expect(sorted(ids(neq.hits))).toEqual(
+          sorted(BOOKS.filter(b => b.genre !== 'classic').map(b => b.id)),
+        )
+        const nin = await provider.search('books', {
+          q: '',
+          filter: { field: 'genre', op: 'nin', value: ['classic', 'fantasy'] },
+          perPage: 100,
+        })
+        expect(sorted(ids(nin.hits))).toEqual(
+          sorted(BOOKS.filter(b => !['classic', 'fantasy'].includes(b.genre)).map(b => b.id)),
+        )
+      })
+
+      it('sorts by more than one field', async () => {
+        const result = await make(engine).search('books', {
+          q: '',
+          sort: [
+            { field: 'genre', direction: 'asc' },
+            { field: 'year', direction: 'desc' },
+          ],
+          perPage: 100,
+        })
+        const expected = [...BOOKS]
+          .sort((a, b) => a.genre.localeCompare(b.genre) || b.year - a.year)
+          .map(b => b.id)
+        expect(ids(result.hits)).toEqual(expected)
+      })
+
+      it('counts every facet value, not only the first ten', async () => {
+        const result = await make(engine).search('books', { q: '', facets: ['author'] })
+        expect(result.facets['author']?.reduce((sum, v) => sum + v.count, 0)).toBe(BOOKS.length)
+      })
+
+      it('stops when the signal aborts', async () => {
+        const controller = new AbortController()
+        controller.abort()
+        await expect(
+          make(engine).search('books', { q: 'Dune', signal: controller.signal }),
+        ).rejects.toThrow()
+      })
+
+      it('turns highlights off with highlight: false', async () => {
+        const result = await make(engine).search('books', { q: 'Dune', highlight: false })
+        expect(result.hits[0]?.highlights).toEqual({})
+      })
+    })
+  }
+
+  it('calls embed for a vector search with no vector (orama)', async () => {
+    const provider = make('orama', embedText)
+    const result = await provider.search('books', { q: 'Neuromancer William Gibson', semantic: {} })
+    expect(result.hits[0]?.id).toBe('2')
+  })
+
+  it('does not change the documents of the host (orama)', async () => {
+    const docs = BOOKS.map(book => ({ ...book }))
+    const provider = local({ engine: 'orama', indexes: { books: { schema: BOOKS_SCHEMA, docs } } })
+    const result = await provider.search<Book>('books', {
+      q: '',
+      semantic: { vector: [1, 0, 0] },
+    })
+    expect(docs[0]?.embedding).toEqual(BOOKS[0]?.embedding)
+    expect(result.hits[0]?.document.embedding).toHaveLength(3)
+  })
+
+  it('runs a hybrid search (orama)', async () => {
+    const result = await make('orama').search('books', {
+      q: 'Neuromancer',
+      semantic: { vector: NEUROMANCER },
+    })
+    expect(result.hits[0]?.id).toBe('2')
+  })
+
+  it('throws an unsupported SearchError for a vector search on minisearch', async () => {
+    const error = await make('minisearch')
+      .search('books', { q: '', semantic: { vector: [1, 0, 0] } })
+      .catch((caught: unknown) => caught)
+    expect(error).toBeInstanceOf(SearchError)
+    expect((error as SearchError).kind).toBe('unsupported')
+  })
+})
