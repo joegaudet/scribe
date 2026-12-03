@@ -23,10 +23,11 @@ final class WriteCommand
 
     public function handle(Request $request, Closure $next): Response
     {
-        $headers = CommandHeaders::fromRequest($request);
-        if ($headers->command === null) {
+        // A request that is not a command keeps its own headers, for example an ETag in If-Match.
+        if (trim((string) $request->headers->get('X-Command')) === '') {
             return $next($request);
         }
+        $headers = CommandHeaders::fromRequest($request);
         $actor = $this->scribe->actorId($this->scribe->user($request));
         if ($headers->clientId !== null) {
             $first = LoggedCommand::query()->where('actor', $actor)->where('client_id', $headers->clientId)->whereNotNull('response')->first();

@@ -37,6 +37,10 @@ it('logs nothing without X-Command', function () {
     expect($this->get('/scribe/history-entries?filter[scope]=notes:1', api())->json('data'))->toBe([]);
 });
 
+it('lets a request without X-Command pass with any If-Match', function () {
+    $this->patchJson('/notes/1', ['title' => 'A2'], ['If-Match' => '"33a64df5"'])->assertOk();
+});
+
 it('refuses a malformed header with 400 and writes nothing', function () {
     $this->patchJson('/notes/1', ['title' => 'A2'], ['X-Command' => 'note.rename', 'If-Match' => 'W/2'])
         ->assertStatus(400)->assertJsonPath('errors.0.source.header', 'If-Match');
