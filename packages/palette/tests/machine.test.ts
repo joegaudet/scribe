@@ -99,6 +99,21 @@ describe('the palette statechart', () => {
     })
   })
 
+  it('takes the sections of the host, by rank', () => {
+    const tools = defineCommand({
+      id: 'tools.x',
+      title: 'Tool',
+      section: 'tools',
+      run: () => undefined,
+    })
+    const m = new PaletteMachine({
+      commands: [...local(), tools],
+      sections: [{ id: 'tools', title: 'Tools', rank: 5 }],
+    })
+    m.open()
+    expect(m.sections.map(s => s.title)).toEqual(['Tools', 'Go to', 'App'])
+  })
+
   it('hides a command whose needs the context does not have', () => {
     const m = new PaletteMachine({ commands: local() })
     m.open()
