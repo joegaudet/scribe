@@ -1,2 +1,9 @@
-/** The name of this package. The real exports come in a later milestone. */
-export const PACKAGE_NAME = '@scribe-ts/conformance'
+export { BOOKS, BOOKS_SCHEMA } from './books'
+export type { Book } from './books'
+export { ConformanceError, ensure, ensureEqual } from './check'
+export { httpClient } from './client'
+export type { ConformanceClient, ConformanceResponse, Json, RequestInit } from './client'
+export { at, commandCases } from './command-cases'
+export type { CommandCase } from './command-cases'
+export { searchCases } from './search-cases'
+export type { SearchCase } from './search-cases'

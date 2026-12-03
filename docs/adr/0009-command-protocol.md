@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed (plan, 2026-12-03). M0 writes the OpenAPI file.
+Accepted (M0, 2026-12-03). [docs/protocol.md](../protocol.md) is the contract.
 
 ## Decision
 
@@ -30,3 +30,6 @@ scope=<kind>:<id>`, `X-Command-Group`, `X-Command-Client-Id`, and `If-Match`.
 ## Consequences
 
 - One HTTP conformance suite checks all six servers.
+- M0 did not write an OpenAPI file. `docs/protocol.md` and the conformance suite are the
+  contract. Two contracts can disagree, and the suite is the one that a server must pass.
+- `docs/protocol.md` also defines the conformance app that each server ships.

@@ -55,8 +55,10 @@ The shared contracts:
 - `@scribe-ts/core`: `SearchProvider`, `defineScribe`, `defineIndex`, `Hit<T>`, the query model.
   Each search adapter implements `SearchProvider` and passes the search suite of
   `@scribe-ts/conformance`.
-- `@scribe-ts/protocol`: the command protocol (ADR 0009) and `docs/protocol.openapi.yaml`. Each
-  command server passes the command suite of `@scribe-ts/conformance` over HTTP.
+- `@scribe-ts/protocol`: the command protocol (ADR 0009). [docs/protocol.md](docs/protocol.md)
+  is the contract, and it defines the conformance app that each server ships. Each command
+  server passes the command suite of `@scribe-ts/conformance` over HTTP. A server milestone
+  adds its server to `packages/conformance/servers.json`.
 - `@scribe-ts/test-support`: `ScribeHarness`, the fake search provider and the fake command
   server.
 

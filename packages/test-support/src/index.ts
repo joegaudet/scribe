@@ -1,1 +1,6 @@
+export * from './fake-command-server'
+export { FakeSearchProvider } from './fake-search-provider'
+export type { FakeIndex, FakeSearchOptions } from './fake-search-provider'
+export * from './harnesses/palette'
+export * from './harnesses/search'
 export { ScribeHarness } from './scribe-harness'

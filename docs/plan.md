@@ -142,7 +142,8 @@ server, all checked by the conformance suites. The later milestones fan out.
 - Make the monorepo from the Millwork template: pnpm, changesets, Vitest, the tag-triggered
   `release.yml` and `scripts/publish.mjs`. Add `ruby/`, `python/` and `php/` on the Benchdog
   layout.
-- Write the command protocol as an OpenAPI file (ADR 0009): resource types, headers, errors.
+- Write the command protocol in `docs/protocol.md` (ADR 0009): resource types, headers,
+  errors and the conformance app.
 - Build `@scribe-ts/test-support`: the fake search provider, the fake command server (in
   memory, speaks the protocol), the first harness base.
 - Build the two conformance suites as empty runners that load fixtures.

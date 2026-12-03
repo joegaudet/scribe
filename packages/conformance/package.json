@@ -41,6 +41,7 @@
     "@scribe-ts/protocol": "workspace:*"
   },
   "devDependencies": {
+    "@scribe-ts/test-support": "workspace:*",
     "tsup": "^8.5.1"
   },
   "publishConfig": {

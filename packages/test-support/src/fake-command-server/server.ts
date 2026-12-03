@@ -1,0 +1,537 @@
+import {
+  HEADERS,
+  MEDIA_TYPE,
+  readCommandHeaders,
+  type Change,
+  type CommandResource,
+  type ErrorObject,
+  type HistoryEntryAttributes,
+  type RunStatus,
+} from '@scribe-ts/protocol'
+import { checkSchema } from './schema'
+import { FakeStore, StaleError, type Row } from './store'
+import type { FakeCommand, FakeServerConfig, JobStep } from './types'
+
+interface LoggedCommand {
+  seq: number
+  command: string
+  scope: string
+  group: string | null
+  actor: string
+  createdAt: string
+  changes: Change[]
+}
+
+interface GroupState {
+  undone: boolean
+  /** The versions that the last undo wrote, for the check of a redo. Key: `model:id`. */
+  undoVersions: Map<string, number | null>
+}
+
+interface Run {
+  id: string
+  command: string
+  args: Record<string, unknown>
+  context: Record<string, string>
+  status: RunStatus
+  progress: number | null
+  result: unknown
+  seq: number | null
+  job: JobStep[]
+}
+
+class HttpError extends Error {
+  constructor(
+    readonly status: number,
+    readonly errors: ErrorObject[],
+  ) {
+    super(errors[0]?.title ?? 'error')
+  }
+}
+
+const error = (
+  status: number,
+  code: ErrorObject['code'],
+  title: string,
+  extra: Partial<ErrorObject> = {},
+): ErrorObject => ({
+  status: String(status),
+  code,
+  title,
+  ...extra,
+})
+
+const notFound = (what: string) =>
+  new HttpError(404, [error(404, 'not-found', `${what} does not exist`)])
+
+/**
+ * An in-memory command server that speaks the command protocol (docs/protocol.md). Its
+ * `fetch` takes a `Request` and gives a `Response`, so a test or a demo uses it in place of a
+ * real server. It passes the command suite of `@scribe-ts/conformance` with `conformanceApp()`.
+ */
+export class FakeCommandServer {
+  readonly store = new FakeStore()
+  private log: LoggedCommand[] = []
+  private groups = new Map<string, GroupState>()
+  private runs = new Map<string, Run>()
+  private retries = new Map<string, { status: number; body: unknown; seq: number | null }>()
+  private seq = 0
+  private runCount = 0
+  private readonly mount: string
+
+  constructor(private readonly config: FakeServerConfig) {
+    this.mount = (config.mount ?? '/scribe').replace(/\/$/, '')
+    this.reset()
+  }
+
+  /** Puts the store and the log back to the seed. */
+  reset(): void {
+    this.store.clear()
+    this.log = []
+    this.groups.clear()
+    this.runs.clear()
+    this.retries.clear()
+    this.seq = 0
+    this.runCount = 0
+    this.config.seed?.(this.store)
+  }
+
+  fetch = async (request: Request): Promise<Response> => {
+    try {
+      return await this.route(request)
+    } catch (caught) {
+      if (caught instanceof HttpError) return this.json(caught.status, { errors: caught.errors })
+      const detail = caught instanceof Error ? caught.message : String(caught)
+      return this.json(500, {
+        errors: [error(500, 'command-failed', 'The command failed', { detail })],
+      })
+    }
+  }
+
+  private async route(request: Request): Promise<Response> {
+    const url = new URL(request.url)
+    if (!url.pathname.startsWith(this.mount)) throw notFound(url.pathname)
+    const path = url.pathname.slice(this.mount.length) || '/'
+    const user =
+      (this.config.testRoutes && request.headers.get('x-test-user')) ||
+      this.config.defaultUser ||
+      'ada'
+    const q = url.searchParams
+    const method = request.method.toUpperCase()
+
+    if (method === 'POST' && path === '/test/reset' && this.config.testRoutes) {
+      this.reset()
+      return new Response(null, { status: 204 })
+    }
+    if (method === 'GET' && path === '/commands') return this.catalog(user, q)
+    const options = /^\/commands\/([^/]+)\/options$/.exec(path)
+    if (method === 'GET' && options?.[1])
+      return this.options(user, decodeURIComponent(options[1]), q)
+    if (method === 'POST' && path === '/command-runs') return this.run(user, request)
+    const runPath = /^\/command-runs\/([^/]+)$/.exec(path)
+    if (method === 'GET' && runPath?.[1]) return this.poll(decodeURIComponent(runPath[1]))
+    if (method === 'GET' && path === '/history-entries') return this.history(q)
+    if (method === 'POST' && (path === '/undos' || path === '/redos'))
+      return this.undoOrRedo(user, request, path === '/undos')
+    throw notFound(`${method} ${path}`)
+  }
+
+  // --- catalog and options ---------------------------------------------------------------
+
+  private catalog(user: string, q: URLSearchParams): Response {
+    const filter = q.get('filter[context]')
+    const have =
+      filter === null
+        ? null
+        : filter
+            .split(',')
+            .map(key => key.trim())
+            .filter(Boolean)
+    const data = this.config.commands
+      .filter(command => command.allowed?.(user, {}) ?? true)
+      .filter(command => have === null || (command.needs ?? []).every(key => have.includes(key)))
+      .map(command => this.resource(command))
+    return this.json(200, { data })
+  }
+
+  private resource(command: FakeCommand): CommandResource {
+    return {
+      type: 'commands',
+      id: command.id,
+      attributes: {
+        title: command.title,
+        ...(command.section ? { section: command.section } : {}),
+        ...(command.aliases ? { aliases: command.aliases } : {}),
+        ...(command.keys ? { keys: command.keys } : {}),
+        needs: command.needs ?? [],
+        arguments: command.arguments ?? { type: 'object', properties: {} },
+        ...(command.steps ? { steps: command.steps } : {}),
+        undoable: command.undoable ?? false,
+      },
+    }
+  }
+
+  private options(user: string, id: string, q: URLSearchParams): Response {
+    const command = this.command(id)
+    if (!(command.allowed?.(user, {}) ?? true))
+      throw new HttpError(403, [error(403, 'forbidden', 'Not allowed')])
+    const step = q.get('filter[step]') ?? ''
+    const text = q.get('filter[q]') ?? ''
+    const all = command.options?.(step, text, this.store) ?? []
+    const { page, next } = this.page(all, q, cursor => {
+      const params = new URLSearchParams({ 'filter[step]': step, 'filter[q]': text })
+      params.set('page[size]', String(this.size(q)))
+      params.set('page[cursor]', cursor)
+      return `${this.mount}/commands/${encodeURIComponent(id)}/options?${params}`
+    })
+    const data = page.map((attributes, index) => ({
+      type: 'command-options',
+      id: `${id}:${step}:${attributes.value}:${index}`,
+      attributes,
+    }))
+    return this.json(200, { data, links: { next } })
+  }
+
+  // --- runs --------------------------------------------------------------------------------
+
+  private async run(user: string, request: Request): Promise<Response> {
+    const body = (await request.json().catch(() => null)) as {
+      data?: {
+        attributes?: {
+          command?: string
+          arguments?: Record<string, unknown>
+          context?: Record<string, string>
+        }
+      }
+    } | null
+    const attributes = body?.data?.attributes ?? {}
+    const command = this.command(String(attributes.command ?? ''))
+    const context = attributes.context ?? {}
+    const args = attributes.arguments ?? {}
+    if (!(command.allowed?.(user, context) ?? true))
+      throw new HttpError(403, [error(403, 'forbidden', 'Not allowed')])
+    const missing = (command.needs ?? []).filter(key => !context[key])
+    if (missing.length > 0)
+      throw new HttpError(422, [
+        error(422, 'invalid-arguments', 'Missing context', {
+          detail: `The command needs ${missing.join(', ')}.`,
+          source: { pointer: '/data/attributes/context' },
+        }),
+      ])
+    const problems = checkSchema(command.arguments ?? { type: 'object' }, args)
+    if (problems.length > 0)
+      throw new HttpError(
+        422,
+        problems.map(problem =>
+          error(422, 'invalid-arguments', 'Invalid argument', {
+            detail: `${problem.path.slice(1) || 'arguments'} ${problem.detail}`,
+            source: { pointer: `/data/attributes/arguments${problem.path}` },
+          }),
+        ),
+      )
+    const headers = readCommandHeaders(name => request.headers.get(name))
+    if (!headers.ok) throw new HttpError(400, headers.errors)
+    const { group, clientId, ifMatch } = headers.value
+
+    const retryKey = clientId ? `${user}:${clientId}` : null
+    const previous = retryKey ? this.retries.get(retryKey) : undefined
+    if (previous) return this.json(200, previous.body, previous.seq)
+
+    const run: Run = {
+      id: `r${++this.runCount}`,
+      command: command.id,
+      args,
+      context,
+      status: 'done',
+      progress: null,
+      result: null,
+      seq: null,
+      job: [],
+    }
+    this.store.recording = []
+    let outcome
+    try {
+      outcome = command.run?.({ args, context, user, ifMatch, store: this.store }) ?? {}
+    } catch (caught) {
+      this.rollback(this.store.recording)
+      this.store.recording = null
+      if (caught instanceof StaleError)
+        throw new HttpError(409, [
+          error(409, 'stale', 'The record changed', { meta: { ...caught.meta } }),
+        ])
+      throw caught
+    }
+    const changes = this.store.recording
+    this.store.recording = null
+    if (changes.length > 0) {
+      const scope = headers.value.command?.scope ?? this.config.scopeOf?.(command, context) ?? null
+      run.seq = this.append(command.id, scope ?? '', group, user, changes)
+    }
+    let status = 201
+    if ('job' in outcome) {
+      run.job = [...outcome.job]
+      run.status = 'queued'
+      status = 202
+    } else run.result = outcome.result ?? null
+    this.runs.set(run.id, run)
+    const document = { data: this.runResource(run) }
+    if (retryKey) this.retries.set(retryKey, { status, body: document, seq: run.seq })
+    return this.json(status, document, run.seq)
+  }
+
+  private poll(id: string): Response {
+    const run = this.runs.get(id)
+    if (!run) throw notFound(`Run ${id}`)
+    const step = run.job.shift()
+    if (step) {
+      run.status = step.status
+      run.progress = step.progress ?? null
+      if (step.result !== undefined) run.result = step.result
+    }
+    return this.json(200, { data: this.runResource(run) })
+  }
+
+  private runResource(run: Run) {
+    return {
+      type: 'command-runs',
+      id: run.id,
+      attributes: {
+        command: run.command,
+        arguments: run.args,
+        context: run.context,
+        status: run.status,
+        progress: run.progress,
+        result: run.result,
+        seq: run.seq,
+        error: null,
+      },
+    }
+  }
+
+  // --- log, history, undo --------------------------------------------------------------------
+
+  private append(
+    command: string,
+    scope: string,
+    group: string | null,
+    actor: string,
+    changes: Change[],
+  ): number {
+    const seq = ++this.seq
+    this.log.push({
+      seq,
+      command,
+      scope,
+      group,
+      actor,
+      createdAt: new Date(0).toISOString(),
+      changes,
+    })
+    for (const change of changes)
+      this.store.lastWrites.set(this.store.key(change.model, change.objectId), { actor, seq })
+    return seq
+  }
+
+  private groupKey(command: LoggedCommand): string {
+    return command.group ?? `seq-${command.seq}`
+  }
+
+  private groupState(key: string): GroupState {
+    let state = this.groups.get(key)
+    if (!state) this.groups.set(key, (state = { undone: false, undoVersions: new Map() }))
+    return state
+  }
+
+  private entries(scope: string) {
+    const byGroup = new Map<string, LoggedCommand[]>()
+    for (const command of this.log.filter(c => c.scope === scope)) {
+      const key = this.groupKey(command)
+      byGroup.set(key, [...(byGroup.get(key) ?? []), command])
+    }
+    return [...byGroup.entries()]
+      .map(([key, members]) => this.entry(key, members))
+      .sort((a, b) => b.attributes.seq - a.attributes.seq)
+  }
+
+  private entry(key: string, members: LoggedCommand[]) {
+    const last = members[members.length - 1] as LoggedCommand
+    const state = this.groupState(key)
+    const changes = members.flatMap(member => member.changes)
+    const attributes: HistoryEntryAttributes = {
+      seq: last.seq,
+      command: last.command,
+      scope: last.scope,
+      group: last.group,
+      actor: { id: last.actor },
+      createdAt: last.createdAt,
+      undone: state.undone,
+      undoable: state.undone ? false : this.atLogged(changes),
+      changes,
+    }
+    return { type: 'history-entries' as const, id: key, attributes }
+  }
+
+  /** True when each record is still at the version that the log wrote. */
+  private atLogged(changes: Change[]): boolean {
+    return this.latestChanges(changes).every(change => {
+      const row = this.store.get(change.model, change.objectId)
+      return change.op === 'delete' ? row === undefined : row?.version === change.versionAfter
+    })
+  }
+
+  /** The last change of each record in a list of changes. */
+  private latestChanges(changes: Change[]): Change[] {
+    const latest = new Map<string, Change>()
+    for (const change of changes) latest.set(this.store.key(change.model, change.objectId), change)
+    return [...latest.values()]
+  }
+
+  private history(q: URLSearchParams): Response {
+    const scope = q.get('filter[scope]')
+    if (!scope)
+      throw new HttpError(422, [
+        error(422, 'invalid-arguments', 'filter[scope] is required', {
+          source: { parameter: 'filter[scope]' },
+        }),
+      ])
+    const { page, next } = this.page(this.entries(scope), q, cursor => {
+      const params = new URLSearchParams({ 'filter[scope]': scope })
+      params.set('page[size]', String(this.size(q)))
+      params.set('page[cursor]', cursor)
+      return `${this.mount}/history-entries?${params}`
+    })
+    return this.json(200, { data: page, links: { next } })
+  }
+
+  private async undoOrRedo(_user: string, request: Request, undo: boolean): Promise<Response> {
+    const body = (await request.json().catch(() => null)) as {
+      data?: { attributes?: { entry?: string } }
+    } | null
+    const key = String(body?.data?.attributes?.entry ?? '')
+    const members = this.log.filter(command => this.groupKey(command) === key)
+    if (members.length === 0) throw notFound(`History entry ${key}`)
+    const state = this.groupState(key)
+    if (state.undone === undo)
+      throw new HttpError(409, [
+        error(
+          409,
+          'not-writable',
+          undo ? 'The entry is already undone' : 'The entry is not undone',
+        ),
+      ])
+    const changes = members.flatMap(member => member.changes)
+    if (undo) {
+      if (!this.atLogged(changes)) throw this.staleFor(changes)
+      for (const change of [...changes].reverse()) this.revert(change, state)
+    } else {
+      for (const change of this.latestChanges(changes)) {
+        const row = this.store.get(change.model, change.objectId)
+        const expected = state.undoVersions.get(this.store.key(change.model, change.objectId))
+        if ((row?.version ?? null) !== (expected ?? null)) throw this.staleFor(changes)
+      }
+      for (const change of changes) this.reapply(change)
+    }
+    state.undone = undo
+    return this.json(201, { data: this.entry(key, members) })
+  }
+
+  private staleFor(changes: Change[]): HttpError {
+    const moved = this.latestChanges(changes).find(change => {
+      const row = this.store.get(change.model, change.objectId)
+      return change.op === 'delete' ? row !== undefined : row?.version !== change.versionAfter
+    })
+    const last = moved
+      ? this.store.lastWrites.get(this.store.key(moved.model, moved.objectId))
+      : undefined
+    const row = moved ? this.store.get(moved.model, moved.objectId) : undefined
+    return new HttpError(409, [
+      error(409, 'stale', 'A record changed after this entry', {
+        meta: {
+          actor: last ? { id: last.actor } : null,
+          seq: last?.seq ?? null,
+          version: row?.version ?? null,
+        },
+      }),
+    ])
+  }
+
+  private revert(change: Change, state: GroupState): void {
+    const key = this.store.key(change.model, change.objectId)
+    const current = this.store.get(change.model, change.objectId)
+    if (change.op === 'create') {
+      this.store.remove(change.model, change.objectId)
+      state.undoVersions.set(key, null)
+      return
+    }
+    if (change.op === 'delete') {
+      const row = { ...(change.before as Row), version: (change.versionBefore ?? 0) + 1 }
+      this.store.put(change.model, row)
+      state.undoVersions.set(key, row.version)
+      return
+    }
+    const row = { ...(current as Row), ...change.before, version: (current?.version ?? 0) + 1 }
+    this.store.put(change.model, row)
+    state.undoVersions.set(key, row.version)
+  }
+
+  private reapply(change: Change): void {
+    const current = this.store.get(change.model, change.objectId)
+    if (change.op === 'delete') {
+      this.store.remove(change.model, change.objectId)
+      return
+    }
+    const base = change.op === 'create' ? (change.after as Row) : (current as Row)
+    this.store.put(change.model, {
+      ...base,
+      ...(change.op === 'update' ? change.after : {}),
+      version: (current?.version ?? 0) + 1,
+    })
+  }
+
+  /** Undoes the changes of a run that failed, newest first. */
+  private rollback(changes: Change[] | null): void {
+    for (const change of [...(changes ?? [])].reverse()) {
+      if (change.op === 'create') this.store.remove(change.model, change.objectId)
+      else if (change.op === 'delete') this.store.put(change.model, change.before as Row)
+      else {
+        const current = this.store.get(change.model, change.objectId) as Row
+        this.store.put(change.model, {
+          ...current,
+          ...change.before,
+          version: change.versionBefore ?? current.version,
+        })
+      }
+    }
+  }
+
+  // --- helpers ------------------------------------------------------------------------------
+
+  private command(id: string): FakeCommand {
+    const command = this.config.commands.find(c => c.id === id)
+    if (!command) throw notFound(`Command ${id}`)
+    return command
+  }
+
+  private size(q: URLSearchParams): number {
+    const size = Number(q.get('page[size]') ?? 20)
+    return Number.isInteger(size) && size > 0 ? Math.min(size, 100) : 20
+  }
+
+  private page<T>(
+    all: T[],
+    q: URLSearchParams,
+    link: (cursor: string) => string,
+  ): { page: T[]; next: string | null } {
+    const size = this.size(q)
+    const start = Number(q.get('page[cursor]') ?? 0) || 0
+    const page = all.slice(start, start + size)
+    const next = start + size < all.length ? link(String(start + size)) : null
+    return { page, next }
+  }
+
+  private json(status: number, body: unknown, seq: number | null = null): Response {
+    const headers = new Headers({ 'content-type': MEDIA_TYPE })
+    if (seq !== null) headers.set(HEADERS.seq, String(seq))
+    return new Response(JSON.stringify(body), { status, headers })
+  }
+}
