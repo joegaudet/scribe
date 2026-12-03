@@ -18,6 +18,7 @@ docs/site/404.html
 # The stories page (Jig), built by `pnpm stories:build` and `pnpm site:build`.
 test-app/dist-jig/
 docs/site/stories/
+docs/site/demo/
 # Copied in by `pnpm site:css`.
 docs/site/joinery/
 
