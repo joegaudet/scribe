@@ -20,6 +20,8 @@ SCHEMA = {k: v for k, v in DATA["schema"].items() if k != "name"}
 @pytest.fixture(scope="module")
 def execute():
     with psycopg.connect(os.environ["SCRIBE_DJANGO_PG_URL"], autocommit=True) as conn:
+        conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+        conn.execute("CREATE EXTENSION IF NOT EXISTS pg_trgm")
         conn.execute("DROP TABLE IF EXISTS books_pytest")
         conn.execute(
             """CREATE TABLE books_pytest (id text PRIMARY KEY, title text, author text,

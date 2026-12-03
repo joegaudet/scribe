@@ -14,8 +14,11 @@ BOOKS_INDEXES = {"books": SearchIndex(table="books", strategy="hybrid", **_schem
 
 
 def load_books(session: Session) -> None:
-    """Puts the books table back to the fixture rows. The database has `vector` and `pg_trgm`."""
+    """Puts the books table back to the fixture rows. It makes the `vector` and `pg_trgm`
+    extensions first, because a new database does not have them."""
     connection = session.connection()
+    connection.exec_driver_sql("CREATE EXTENSION IF NOT EXISTS vector")
+    connection.exec_driver_sql("CREATE EXTENSION IF NOT EXISTS pg_trgm")
     connection.exec_driver_sql("DROP TABLE IF EXISTS books")
     connection.exec_driver_sql(
         """CREATE TABLE books (id text PRIMARY KEY, title text NOT NULL,

@@ -16,6 +16,8 @@ INDEXES = {"books": SearchIndex(table="books", strategy="hybrid", **_schema)}
 def load_books() -> None:
     """Puts the books table back to the fixture rows. The database has `vector` and `pg_trgm`."""
     with connection.cursor() as cursor:
+        cursor.execute("CREATE EXTENSION IF NOT EXISTS vector")
+        cursor.execute("CREATE EXTENSION IF NOT EXISTS pg_trgm")
         cursor.execute("DROP TABLE IF EXISTS books")
         cursor.execute(
             """CREATE TABLE books (id text PRIMARY KEY, title text NOT NULL,
