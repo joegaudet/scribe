@@ -7,7 +7,7 @@ module Scribe
       command = Scribe.config.find_command(attributes["command"].to_s)
       raise HttpError.one(404, "not-found", "Command #{attributes['command']} does not exist") unless command
 
-      context = attributes["context"] || {}
+      context = attributes["context"].is_a?(Hash) ? attributes["context"] : {}
       args = attributes["arguments"] || {}
       forbidden! unless command.allowed?(scribe_user, context)
       check_needs(command, context)

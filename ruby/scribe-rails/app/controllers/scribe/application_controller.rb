@@ -30,9 +30,19 @@ module Scribe
       {}
     end
 
-    def attributes = document.is_a?(Hash) ? (document.dig("data", "attributes") || {}) : {}
+    def attributes
+      data = document.is_a?(Hash) ? document["data"] : nil
+      value = data.is_a?(Hash) ? data["attributes"] : nil
+      value.is_a?(Hash) ? value : {}
+    end
 
-    def filter(name) = request.query_parameters.dig("filter", name)
+    # One value of a bracket parameter, for example `filter[q]`. Another shape gives nil.
+    def query(group, name)
+      values = request.query_parameters[group]
+      values.is_a?(Hash) ? values[name] : nil
+    end
+
+    def filter(name) = query("filter", name)
 
     def render_document(status, body, seq: nil)
       response.headers[Headers::SEQ] = seq.to_s if seq
@@ -44,11 +54,11 @@ module Scribe
     def forbidden! = raise(HttpError.one(403, "forbidden", "Not allowed"))
 
     def page_size
-      size = Integer(request.query_parameters.dig("page", "size") || 20, exception: false)
+      size = Integer(query("page", "size") || 20, exception: false)
       size&.positive? ? [size, 100].min : 20
     end
 
-    def page_start = Integer(request.query_parameters.dig("page", "cursor") || 0, exception: false).to_i
+    def page_start = Integer(query("page", "cursor") || 0, exception: false).to_i
 
     # The link of the next page: the same query with a new cursor.
     def next_link(path, query, cursor)

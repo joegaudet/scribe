@@ -43,6 +43,11 @@ RSpec.describe "The log, undo and redo", type: :request do
     expect(api(:get, "/history-entries").status).to eq(422)
   end
 
+  it "refuses a filter or a page that is not a hash, and does not fail" do
+    expect(api(:get, "/history-entries?filter=x&page=y").status).to eq(422)
+    expect(api(:get, "/commands?filter=x").status).to eq(200)
+  end
+
   it "checks If-Match, and answers 409 stale with the actor, seq and version" do
     first = run_command("note.rename", { title: "Alpha 2" }, { note: "1" }, headers: { "If-Match" => "1" })
     expect(first.status).to eq(201)

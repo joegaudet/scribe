@@ -18,6 +18,13 @@ RSpec.describe "Runs", type: :request do
     expect(titles.size).to eq(3)
   end
 
+  it "refuses a body of the wrong shape, and does not fail" do
+    expect(api(:post, "/command-runs", body: { data: "x" }).status).to eq(404)
+    api(:post, "/command-runs", body: { data: { attributes: { command: "note.rename", context: ["1"] } } })
+    expect(last_response.status).to eq(422)
+    expect(api(:post, "/undos", body: { data: [] }).status).to eq(404)
+  end
+
   it "refuses a run without the context that the command needs" do
     expect(run_command("note.rename", { title: "X" }).status).to eq(422)
     expect(json["errors"].first).to include("code" => "invalid-arguments",
