@@ -12,50 +12,50 @@ has an ADR in `docs/adr/`.
 
 ## Examples that this plan follows
 
-| Example                                   | Where                                                    | What Scribe takes from it                                                                                             |
-| ----------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Meridian provider layer                   | `~/dev/meridian`, ADRs 0006, 0007, 0008, 0013            | One interface for each capability, one package for each provider, a `define…()` object, `raw`, key or `baseUrl`.      |
-| Casefleet command palette (design only)   | `~/dev/product__commands/frontend/app/components/command` | States, section rank, steps with paged options, preview pane, cheatsheet, key rules. New code, no domain names.       |
-| Casefleet command log (design only)       | `~/dev/product__commands/cf_api/commands/README.md`       | `X-Command`, `X-Command-Group`, `X-Command-Client-Id`, `If-Match`, change rows with before and after, `Reverter`.     |
-| Benchdog polyglot repo                    | `~/dev/benchdog`                                         | `packages/`, `ruby/`, `python/` layout, one conformance suite for all servers, Node host adapters.                    |
-| Dovetail                                  | `~/dev/dovetail/docs/plan.md`                            | Plan shape, quality bar, Joinery components, site and guide milestones, `workbench` CLI work.                          |
-| cmdk / command-score                      | npm `cmdk`                                               | The idea of the fuzzy scorer. Scribe writes its own scorer.                                                           |
+| Example                                 | Where                                                     | What Scribe takes from it                                                                                         |
+| --------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Meridian provider layer                 | `~/dev/meridian`, ADRs 0006, 0007, 0008, 0013             | One interface for each capability, one package for each provider, a `define…()` object, `raw`, key or `baseUrl`.  |
+| Casefleet command palette (design only) | `~/dev/product__commands/frontend/app/components/command` | States, section rank, steps with paged options, preview pane, cheatsheet, key rules. New code, no domain names.   |
+| Casefleet command log (design only)     | `~/dev/product__commands/cf_api/commands/README.md`       | `X-Command`, `X-Command-Group`, `X-Command-Client-Id`, `If-Match`, change rows with before and after, `Reverter`. |
+| Benchdog polyglot repo                  | `~/dev/benchdog`                                          | `packages/`, `ruby/`, `python/` layout, one conformance suite for all servers, Node host adapters.                |
+| Dovetail                                | `~/dev/dovetail/docs/plan.md`                             | Plan shape, quality bar, Joinery components, site and guide milestones, `workbench` CLI work.                     |
+| cmdk / command-score                    | npm `cmdk`                                                | The idea of the fuzzy scorer. Scribe writes its own scorer.                                                       |
 
 ## Decisions
 
-| #   | Topic              | Decision                                                                                                                            |
-| --- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Repo               | One polyglot monorepo `joegaudet/scribe` for search, palette and servers. One site, one guide.                                      |
-| 2   | Name               | Scribe. npm `@scribe-ts/*`, gem `scribe-rails`, PyPI `scribe-django` and `scribe-fastapi`, Packagist `joegaudet/scribe-laravel`.    |
-| 3   | Coupling           | Search feeds the palette: the Search section and the options of command steps. Each part also works alone.                         |
-| 4   | Ember              | 6.12 and later. Stories live in `app/`.                                                                                             |
-| 5   | Providers          | Typesense, Meilisearch, Algolia, Postgres, Elasticsearch/OpenSearch, in-browser (Orama, MiniSearch), pgvector and Pinecone.        |
-| 6   | Postgres access    | Two adapters: `postgres` (calls the Scribe server endpoint) and `postgrest` (Neon Data API, Supabase, PostgREST RPC).              |
-| 7   | Keys               | The server packages mint scoped keys. Every adapter also accepts a `baseUrl` proxy.                                                 |
-| 8   | Search features    | Read only: query, filters, facets, highlights, sort, pages, typo settings, `raw`.                                                  |
-| 9   | Indexing           | The server packages ship model hooks, a reindex task and a background job for each engine.                                         |
-| 10  | Vectors            | pgvector with a host `embed(text)` function, and Pinecone. Typesense, Meilisearch and Elastic use their own hybrid modes.          |
-| 11  | Postgres strategy  | tsvector + pg_trgm, BM25 (ParadeDB `pg_search`, and Neon `lakebase_text`; see ADR 0003), pgvector hybrid with RRF.                  |
-| 12  | Adapter tests      | One conformance suite. Unit tests use fixtures. CI runs the suite against real engines in Docker. Algolia and Pinecone: fixtures. |
-| 13  | Search UI          | One yielding `<Search>` on Joinery, and a headless resource.                                                                       |
-| 14  | Results            | Plain `Hit<T>` objects with `raw`. An optional helper pushes hits into the WarpDrive store.                                        |
-| 15  | URL state          | An optional helper links query, filters and page to query params.                                                                  |
-| 16  | Types              | `search<Doc>()` and a `defineIndex()` schema that gives the hit type and facet names.                                              |
-| 17  | Palette features   | Steps with paged options and a preview pane, a cheatsheet, a context key registry, recents and ranking.                            |
-| 18  | Registry           | A `{{command-context}}` modifier gives context from the DOM. Commands are defined in modules with `defineCommand()`.               |
-| 19  | Matching           | A built-in fuzzy scorer, with recents and aliases. No dependency.                                                                  |
-| 20  | Undo               | In 1.0: a client undo stack, a server command log, a history panel and an undo refusal UI.                                         |
-| 21  | Command backend    | Catalog, step options, run, job and log.                                                                                           |
-| 22  | Protocol           | JSON:API. One OpenAPI file and one conformance suite.                                                                              |
-| 23  | Servers            | Rails, Django, FastAPI, Next.js, Node (Express, Fastify, Hono) and Laravel.                                                        |
-| 24  | Auth               | Host policy hooks: `allowed(user, context)` for each command. Adapters for Pundit, Django permissions and a plain function.         |
-| 25  | Demo host          | A free Neon project: Postgres, the Data API and one Neon Function for the command server. The site is static on GitHub Pages.      |
-| 26  | Server DSL         | Idiomatic for each stack: a Rails class, a Python decorator, `defineCommand()` in Node and Next, a Laravel class.                 |
-| 27  | Arguments          | JSON Schema. The client builds steps from it. Each server checks it.                                                               |
-| 28  | Long runs          | Run returns a job resource, and the palette polls it. With Dovetail, the server pushes job and history updates.                    |
-| 29  | Dogfood            | The guide uses the Scribe palette (Cmd+K) and the in-browser index. The marketing page shows the Neon demo.                        |
-| 30  | Mode               | Autonomous to release. Draft PRs. I return with the one release command.                                                           |
-| 31  | Quality bar        | Each component has a harness test and Jig stories. The project has a marketing site and a guide like the other projects.           |
+| #   | Topic             | Decision                                                                                                                          |
+| --- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Repo              | One polyglot monorepo `joegaudet/scribe` for search, palette and servers. One site, one guide.                                    |
+| 2   | Name              | Scribe. npm `@scribe-ts/*`, gem `scribe-rails`, PyPI `scribe-django` and `scribe-fastapi`, Packagist `joegaudet/scribe-laravel`.  |
+| 3   | Coupling          | Search feeds the palette: the Search section and the options of command steps. Each part also works alone.                        |
+| 4   | Ember             | 6.12 and later. Stories live in `app/`.                                                                                           |
+| 5   | Providers         | Typesense, Meilisearch, Algolia, Postgres, Elasticsearch/OpenSearch, in-browser (Orama, MiniSearch), pgvector and Pinecone.       |
+| 6   | Postgres access   | Two adapters: `postgres` (calls the Scribe server endpoint) and `postgrest` (Neon Data API, Supabase, PostgREST RPC).             |
+| 7   | Keys              | The server packages mint scoped keys. Every adapter also accepts a `baseUrl` proxy.                                               |
+| 8   | Search features   | Read only: query, filters, facets, highlights, sort, pages, typo settings, `raw`.                                                 |
+| 9   | Indexing          | The server packages ship model hooks, a reindex task and a background job for each engine.                                        |
+| 10  | Vectors           | pgvector with a host `embed(text)` function, and Pinecone. Typesense, Meilisearch and Elastic use their own hybrid modes.         |
+| 11  | Postgres strategy | tsvector + pg_trgm, BM25 (ParadeDB `pg_search`, and Neon `lakebase_text`; see ADR 0003), pgvector hybrid with RRF.                |
+| 12  | Adapter tests     | One conformance suite. Unit tests use fixtures. CI runs the suite against real engines in Docker. Algolia and Pinecone: fixtures. |
+| 13  | Search UI         | One yielding `<Search>` on Joinery, and a headless resource.                                                                      |
+| 14  | Results           | Plain `Hit<T>` objects with `raw`. An optional helper pushes hits into the WarpDrive store.                                       |
+| 15  | URL state         | An optional helper links query, filters and page to query params.                                                                 |
+| 16  | Types             | `search<Doc>()` and a `defineIndex()` schema that gives the hit type and facet names.                                             |
+| 17  | Palette features  | Steps with paged options and a preview pane, a cheatsheet, a context key registry, recents and ranking.                           |
+| 18  | Registry          | A `{{command-context}}` modifier gives context from the DOM. Commands are defined in modules with `defineCommand()`.              |
+| 19  | Matching          | A built-in fuzzy scorer, with recents and aliases. No dependency.                                                                 |
+| 20  | Undo              | In 1.0: a client undo stack, a server command log, a history panel and an undo refusal UI.                                        |
+| 21  | Command backend   | Catalog, step options, run, job and log.                                                                                          |
+| 22  | Protocol          | JSON:API. One OpenAPI file and one conformance suite.                                                                             |
+| 23  | Servers           | Rails, Django, FastAPI, Next.js, Node (Express, Fastify, Hono) and Laravel.                                                       |
+| 24  | Auth              | Host policy hooks: `allowed(user, context)` for each command. Adapters for Pundit, Django permissions and a plain function.       |
+| 25  | Demo host         | A free Neon project: Postgres, the Data API and one Neon Function for the command server. The site is static on GitHub Pages.     |
+| 26  | Server DSL        | Idiomatic for each stack: a Rails class, a Python decorator, `defineCommand()` in Node and Next, a Laravel class.                 |
+| 27  | Arguments         | JSON Schema. The client builds steps from it. Each server checks it.                                                              |
+| 28  | Long runs         | Run returns a job resource, and the palette polls it. With Dovetail, the server pushes job and history updates.                   |
+| 29  | Dogfood           | The guide uses the Scribe palette (Cmd+K) and the in-browser index. The marketing page shows the Neon demo.                       |
+| 30  | Mode              | Autonomous to release. Draft PRs. I return with the one release command.                                                          |
+| 31  | Quality bar       | Each component has a harness test and Jig stories. The project has a marketing site and a guide like the other projects.          |
 
 ## Quality bar for every component
 
@@ -79,52 +79,52 @@ it pass. No test calls a paid service. Live tests against hosted engines are opt
 
 ### Client (npm, `packages/`)
 
-| Package                         | Contents                                                                                     |
-| ------------------------------- | -------------------------------------------------------------------------------------------- |
-| `@scribe-ts/core`               | The `SearchProvider` interface, `defineScribe()`, `defineIndex()`, `Hit<T>`, the query model. |
-| `@scribe-ts/typesense`          | Typesense adapter. REST with `fetch`. Native hybrid search.                                  |
-| `@scribe-ts/meilisearch`        | Meilisearch adapter. Native hybrid search.                                                   |
-| `@scribe-ts/algolia`            | Algolia adapter.                                                                             |
-| `@scribe-ts/elasticsearch`      | Elasticsearch and OpenSearch adapter. One package, a `flavor` option.                        |
-| `@scribe-ts/postgres`           | Calls the Scribe server search endpoint (JSON:API).                                          |
-| `@scribe-ts/postgrest`          | Calls PostgREST RPC search functions (Neon Data API, Supabase). Ships the SQL functions.     |
-| `@scribe-ts/local`              | In-browser index: Orama or MiniSearch engine, chosen by an option.                           |
-| `@scribe-ts/pinecone`           | Pinecone vector adapter, with a host `embed()`.                                              |
-| `@scribe-ts/ember`              | `<Search>` and its parts, the search resource, the URL helper, the WarpDrive helper.         |
-| `@scribe-ts/palette`            | The palette, the key registry, `defineCommand()`, the scorer, the undo stack, history panel. |
-| `@scribe-ts/commands-client`    | The JSON:API client for the command protocol: catalog, options, run, jobs, history, undo.    |
-| `@scribe-ts/test-support`       | Harnesses, the fake search provider, the fake command server, fixtures.                      |
-| `@scribe-ts/conformance`        | The search adapter suite and the command server suite (HTTP, any language).                  |
-| `@scribe-ts/server`             | The framework-free Node command server, search endpoint, key minting and indexers.           |
-| `@scribe-ts/express`, `fastify`, `hono`, `next` | Host adapters for `@scribe-ts/server`.                                       |
+| Package                                         | Contents                                                                                      |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `@scribe-ts/core`                               | The `SearchProvider` interface, `defineScribe()`, `defineIndex()`, `Hit<T>`, the query model. |
+| `@scribe-ts/typesense`                          | Typesense adapter. REST with `fetch`. Native hybrid search.                                   |
+| `@scribe-ts/meilisearch`                        | Meilisearch adapter. Native hybrid search.                                                    |
+| `@scribe-ts/algolia`                            | Algolia adapter.                                                                              |
+| `@scribe-ts/elasticsearch`                      | Elasticsearch and OpenSearch adapter. One package, a `flavor` option.                         |
+| `@scribe-ts/postgres`                           | Calls the Scribe server search endpoint (JSON:API).                                           |
+| `@scribe-ts/postgrest`                          | Calls PostgREST RPC search functions (Neon Data API, Supabase). Ships the SQL functions.      |
+| `@scribe-ts/local`                              | In-browser index: Orama or MiniSearch engine, chosen by an option.                            |
+| `@scribe-ts/pinecone`                           | Pinecone vector adapter, with a host `embed()`.                                               |
+| `@scribe-ts/ember`                              | `<Search>` and its parts, the search resource, the URL helper, the WarpDrive helper.          |
+| `@scribe-ts/palette`                            | The palette, the key registry, `defineCommand()`, the scorer, the undo stack, history panel.  |
+| `@scribe-ts/commands-client`                    | The JSON:API client for the command protocol: catalog, options, run, jobs, history, undo.     |
+| `@scribe-ts/test-support`                       | Harnesses, the fake search provider, the fake command server, fixtures.                       |
+| `@scribe-ts/conformance`                        | The search adapter suite and the command server suite (HTTP, any language).                   |
+| `@scribe-ts/server`                             | The framework-free Node command server, search endpoint, key minting and indexers.            |
+| `@scribe-ts/express`, `fastify`, `hono`, `next` | Host adapters for `@scribe-ts/server`.                                                        |
 
 ### Servers (other languages)
 
-| Package                     | Where                 | Contents                                                                      |
-| --------------------------- | --------------------- | ----------------------------------------------------------------------------- |
-| `scribe-rails` (gem)        | `ruby/scribe-rails`   | Engine, `Scribe::Command`, log, reverters, search endpoint, key minting, indexers, Pundit adapter. |
-| `scribe-django` (PyPI)      | `python/scribe-django`| App, `@command`, log, reverters, search view, key minting, indexers, Django permission adapter.   |
-| `scribe-fastapi` (PyPI)     | `python/scribe-fastapi`| Router, `@command`, log (SQLAlchemy), search route, key minting, indexers.                       |
-| `joegaudet/scribe-laravel`  | `php/scribe-laravel`  | Service provider, command class, log, search route, key minting, Scout-style indexers, Gate adapter. |
+| Package                    | Where                   | Contents                                                                                             |
+| -------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| `scribe-rails` (gem)       | `ruby/scribe-rails`     | Engine, `Scribe::Command`, log, reverters, search endpoint, key minting, indexers, Pundit adapter.   |
+| `scribe-django` (PyPI)     | `python/scribe-django`  | App, `@command`, log, reverters, search view, key minting, indexers, Django permission adapter.      |
+| `scribe-fastapi` (PyPI)    | `python/scribe-fastapi` | Router, `@command`, log (SQLAlchemy), search route, key minting, indexers.                           |
+| `joegaudet/scribe-laravel` | `php/scribe-laravel`    | Service provider, command class, log, search route, key minting, Scout-style indexers, Gate adapter. |
 
 ## Server feature matrix
 
 Every cell is in 1.0. "Conf." means the command conformance suite checks it.
 
-| Feature               | Node + Next | Rails | Django | FastAPI | Laravel | Conf. |
-| --------------------- | ----------- | ----- | ------ | ------- | ------- | ----- |
-| Command catalog       | yes         | yes   | yes    | yes     | yes     | yes   |
-| Step options (paged)  | yes         | yes   | yes    | yes     | yes     | yes   |
-| Run                   | yes         | yes   | yes    | yes     | yes     | yes   |
-| Jobs and polling      | yes         | yes   | yes    | yes     | yes     | yes   |
-| Command log           | yes         | yes   | yes    | yes     | yes     | yes   |
-| Write wrapper + `record()` | middleware | concern | mixin | dependency | middleware | yes |
-| Undo and redo         | yes         | yes   | yes    | yes     | yes     | yes   |
-| History               | yes         | yes   | yes    | yes     | yes     | yes   |
-| Policy hooks          | fn          | Pundit, fn | perms, fn | fn  | Gate, fn | yes |
-| Postgres search endpoint | yes      | yes   | yes    | yes     | yes     | yes   |
-| Scoped key minting    | yes         | yes   | yes    | yes     | yes     | yes   |
-| Indexers              | all engines | all engines | all engines | all engines | all engines | no (engine suites) |
+| Feature                    | Node + Next | Rails       | Django      | FastAPI     | Laravel     | Conf.              |
+| -------------------------- | ----------- | ----------- | ----------- | ----------- | ----------- | ------------------ |
+| Command catalog            | yes         | yes         | yes         | yes         | yes         | yes                |
+| Step options (paged)       | yes         | yes         | yes         | yes         | yes         | yes                |
+| Run                        | yes         | yes         | yes         | yes         | yes         | yes                |
+| Jobs and polling           | yes         | yes         | yes         | yes         | yes         | yes                |
+| Command log                | yes         | yes         | yes         | yes         | yes         | yes                |
+| Write wrapper + `record()` | middleware  | concern     | mixin       | dependency  | middleware  | yes                |
+| Undo and redo              | yes         | yes         | yes         | yes         | yes         | yes                |
+| History                    | yes         | yes         | yes         | yes         | yes         | yes                |
+| Policy hooks               | fn          | Pundit, fn  | perms, fn   | fn          | Gate, fn    | yes                |
+| Postgres search endpoint   | yes         | yes         | yes         | yes         | yes         | yes                |
+| Scoped key minting         | yes         | yes         | yes         | yes         | yes         | yes                |
+| Indexers                   | all engines | all engines | all engines | all engines | all engines | no (engine suites) |
 
 "All engines" means Typesense, Meilisearch, Algolia, Elasticsearch/OpenSearch, Postgres
 (tsvector columns and triggers) and Pinecone (with the host `embed()`).

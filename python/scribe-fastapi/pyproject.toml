@@ -1,0 +1,26 @@
+[project]
+name = "scribe-fastapi"
+version = "0.0.0"
+description = "Scribe for FastAPI: the command router, the command log with undo, the search route, scoped search keys and indexers."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Joe Gaudet", email = "joe@joegaudet.com" }]
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115", "sqlalchemy>=2.0"]
+
+[project.urls]
+Homepage = "https://joegaudet.com/scribe/"
+Source = "https://github.com/joegaudet/scribe/tree/main/python/scribe-fastapi"
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scribe_fastapi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

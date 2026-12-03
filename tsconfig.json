@@ -1,0 +1,59 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/algolia"
+    },
+    {
+      "path": "./packages/commands-client"
+    },
+    {
+      "path": "./packages/conformance"
+    },
+    {
+      "path": "./packages/core"
+    },
+    {
+      "path": "./packages/elasticsearch"
+    },
+    {
+      "path": "./packages/express"
+    },
+    {
+      "path": "./packages/fastify"
+    },
+    {
+      "path": "./packages/hono"
+    },
+    {
+      "path": "./packages/local"
+    },
+    {
+      "path": "./packages/meilisearch"
+    },
+    {
+      "path": "./packages/next"
+    },
+    {
+      "path": "./packages/pinecone"
+    },
+    {
+      "path": "./packages/postgres"
+    },
+    {
+      "path": "./packages/postgrest"
+    },
+    {
+      "path": "./packages/protocol"
+    },
+    {
+      "path": "./packages/server"
+    },
+    {
+      "path": "./packages/test-support"
+    },
+    {
+      "path": "./packages/typesense"
+    }
+  ]
+}

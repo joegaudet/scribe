@@ -24,14 +24,14 @@ Proposed (plan, 2026-12-03).
 Most logged writes go through the host's own endpoints, not through a Scribe route. So each
 stack has a write wrapper:
 
-| Stack   | Wrapper                                   |
-| ------- | ----------------------------------------- |
-| Rails   | A controller concern                      |
-| Django  | A DRF viewset mixin and a view decorator  |
-| FastAPI | A dependency                              |
-| Node    | Middleware for Express, Fastify and Hono  |
-| Next.js | A route handler wrapper                   |
-| Laravel | Middleware                                |
+| Stack   | Wrapper                                  |
+| ------- | ---------------------------------------- |
+| Rails   | A controller concern                     |
+| Django  | A DRF viewset mixin and a view decorator |
+| FastAPI | A dependency                             |
+| Node    | Middleware for Express, Fastify and Hono |
+| Next.js | A route handler wrapper                  |
+| Laravel | Middleware                               |
 
 - The wrapper reads the headers of ADR 0009, opens a command, and runs the write in one
   transaction. On success, it writes the log row in the same transaction and sets

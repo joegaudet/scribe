@@ -1,0 +1,62 @@
+{
+  "name": "@scribe-ts/server",
+  "version": "0.0.0",
+  "description": "The Scribe command server and search endpoint for Node: catalog, runs, the command log, undo, key minting and indexers.",
+  "license": "MIT",
+  "author": "Joe Gaudet <joe@joegaudet.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/scribe.git",
+    "directory": "packages/server"
+  },
+  "homepage": "https://joegaudet.com/scribe/",
+  "bugs": "https://github.com/joegaudet/scribe/issues",
+  "keywords": [
+    "search",
+    "command-palette",
+    "ember"
+  ],
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc --build --force && tsup",
+    "prepack": "node ../../scripts/legal-files.mjs . && tsup"
+  },
+  "dependencies": {
+    "@scribe-ts/core": "workspace:*",
+    "@scribe-ts/protocol": "workspace:*",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "peerDependencies": {
+    "pg": ">= 8"
+  },
+  "peerDependenciesMeta": {
+    "pg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
