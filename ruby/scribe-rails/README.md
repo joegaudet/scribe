@@ -75,6 +75,38 @@ its name as `tsvector: "search"`:
 execute Scribe::Search::PostgresIndex.tsvector_column_sql(table: "books", fields: %w[title author])
 ```
 
+## Indexers
+
+An indexer sends the documents of a model to a search engine (ADR 0062). The engines are
+`Scribe::Indexers::Typesense`, `Meilisearch`, `Algolia`, `Elasticsearch` (also OpenSearch) and
+`Pinecone`. They call the REST API of the engine with `Net::HTTP`.
+
+```ruby
+Scribe.configure do |config|
+  config.indexers = {
+    "books" => Scribe::Indexer.new(
+      engine: Scribe::Indexers::Typesense.new(url: ENV["TYPESENSE_URL"], api_key: ENV["TYPESENSE_ADMIN_KEY"], collection: "books"),
+      map: ->(book) { { id: book.id, title: book.title, author: book.author } },
+      batch_size: 100,
+      source: -> { Book.all }
+    )
+  }
+end
+
+class Book < ApplicationRecord
+  include Scribe::Indexed
+  scribe_index "books" # an upsert after each commit of a save, a delete after a destroy
+end
+```
+
+- `bin/rails scribe:reindex[books]` sends all the records again.
+- `Scribe::ReindexJob.perform_later("books")` does the same in a job.
+- In a job command, `indexer.reindex(Book.all) { |fraction| progress(fraction) }` shows the
+  progress.
+- `update_all` skips the callbacks. Run a reindex after a bulk update.
+- `Pinecone` takes `embed:` (a proc of the text, that gives the vector) and `text:` (a proc of
+  the document). Scribe ships no embedder.
+
 ## Commands
 
 A command is a subclass of `Scribe::Command`. The class macros give its catalog entry. `call`

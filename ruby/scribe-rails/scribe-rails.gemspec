@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
   spec.metadata["bug_tracker_uri"] = "https://github.com/joegaudet/scribe/issues"
   spec.metadata["rubygems_mfa_required"] = "true"
 
-  spec.files = Dir["lib/**/*.{rb,tt}", "app/**/*.rb", "config/**/*.rb", "db/**/*.rb", "LICENSE", "README.md"]
+  spec.files = Dir["lib/**/*.{rb,tt,rake}", "app/**/*.rb", "config/**/*.rb", "db/**/*.rb", "LICENSE", "README.md"]
   spec.require_paths = ["lib"]
 
   spec.add_dependency "railties", ">= 7.1", "< 9"

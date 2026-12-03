@@ -1,0 +1,8 @@
+{
+  "took": 7,
+  "errors": false,
+  "items": [
+    { "index": { "_index": "books", "_id": "1", "status": 201, "result": "created" } },
+    { "index": { "_index": "books", "_id": "2", "status": 201, "result": "created" } }
+  ]
+}

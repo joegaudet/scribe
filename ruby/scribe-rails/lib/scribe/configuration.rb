@@ -17,6 +17,9 @@ module Scribe
     # user; false gives 403) and `filter` (a proc of the user that gives a filter, joined to the
     # query filter with `and`).
     attr_accessor :search
+    # The indexers, by name: `Scribe::Indexer` objects. `Scribe::Indexed` and the task
+    # `scribe:reindex` find them here.
+    attr_accessor :indexers
 
     def initialize
       @commands = []
@@ -26,6 +29,7 @@ module Scribe
       @user_id = ->(user) { user.respond_to?(:id) ? user.id.to_s : user&.to_s }
       @tokens = nil
       @search = {}
+      @indexers = {}
       @reverters = {}
     end
 
