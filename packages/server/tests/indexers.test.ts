@@ -3,7 +3,10 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
+  algoliaEngine,
   defineIndexer,
+  elasticsearchEngine,
+  pineconeEngine,
   meilisearchEngine,
   typesenseEngine,
   type IndexEngine,
@@ -200,5 +203,124 @@ describe('meilisearchEngine', () => {
       url: 'http://meili:7700/indexes/books/documents/delete-batch',
       body: '["1","2"]',
     })
+  })
+})
+
+describe('algoliaEngine', () => {
+  it('adds records by objectID in one batch and waits for the task', async () => {
+    const { fetch, requests } = recorded(
+      [200, fixture('algolia-batch.json')],
+      [200, fixture('algolia-task-published.json')],
+    )
+    const engine = algoliaEngine({ appId: 'app', apiKey: 'k', index: 'books', fetch, pollMs: 0 })
+    await engine.upsert([
+      { id: '1', title: 'Dune' },
+      { id: '2', title: 'Foundation' },
+    ])
+    expect(requests.map(r => `${r.method} ${r.url}`)).toEqual([
+      'POST https://app.algolia.net/1/indexes/books/batch',
+      'GET https://app.algolia.net/1/indexes/books/task/1514562690001',
+    ])
+    expect(JSON.parse(requests[0]?.body ?? '')).toEqual({
+      requests: [
+        { action: 'addObject', body: { objectID: '1', title: 'Dune' } },
+        { action: 'addObject', body: { objectID: '2', title: 'Foundation' } },
+      ],
+    })
+    expect(requests[0]?.headers.get('x-algolia-application-id')).toBe('app')
+    expect(requests[0]?.headers.get('x-algolia-api-key')).toBe('k')
+  })
+
+  it('deletes each record by its objectID', async () => {
+    const { fetch, requests } = recorded([200, fixture('algolia-delete.json')])
+    const engine = algoliaEngine({ appId: 'app', apiKey: 'k', index: 'books', fetch, wait: false })
+    await engine.delete(['a/b'])
+    expect(`${requests[0]?.method} ${requests[0]?.url}`).toBe(
+      'DELETE https://app.algolia.net/1/indexes/books/a%2Fb',
+    )
+  })
+})
+
+describe('elasticsearchEngine', () => {
+  it('upserts with index actions of the bulk API', async () => {
+    const { fetch, requests } = recorded([200, fixture('elastic-bulk.json')])
+    const engine = elasticsearchEngine({
+      url: 'http://es:9200',
+      index: 'books',
+      headers: { authorization: 'ApiKey x' },
+      refresh: 'wait_for',
+      fetch,
+    })
+    await engine.upsert([
+      { id: '1', title: 'Dune' },
+      { id: '2', title: 'Foundation' },
+    ])
+    expect(requests[0]).toMatchObject({
+      method: 'POST',
+      url: 'http://es:9200/books/_bulk?refresh=wait_for',
+      body:
+        '{"index":{"_id":"1"}}\n{"id":"1","title":"Dune"}\n' +
+        '{"index":{"_id":"2"}}\n{"id":"2","title":"Foundation"}\n',
+    })
+    expect(requests[0]?.headers.get('content-type')).toBe('application/x-ndjson')
+    expect(requests[0]?.headers.get('authorization')).toBe('ApiKey x')
+  })
+
+  it('throws the first error of a bulk answer with errors', async () => {
+    const { fetch } = recorded([200, fixture('elastic-bulk-error.json')])
+    const engine = elasticsearchEngine({ url: 'http://es:9200', index: 'books', fetch })
+    await expect(engine.upsert([{ id: '1' }, { id: '2' }])).rejects.toThrow(/failed to parse/)
+  })
+
+  it('deletes with delete actions, and a missing document is not an error', async () => {
+    const { fetch, requests } = recorded([
+      200,
+      '{"took":1,"errors":false,"items":[{"delete":{"_id":"9","status":404,"result":"not_found"}}]}',
+    ])
+    const engine = elasticsearchEngine({ url: 'http://es:9200', index: 'books', fetch })
+    await engine.delete(['9'])
+    expect(requests[0]?.body).toBe('{"delete":{"_id":"9"}}\n')
+  })
+})
+
+describe('pineconeEngine', () => {
+  it('embeds each document and upserts the vectors with metadata', async () => {
+    const { fetch, requests } = recorded([200, fixture('pinecone-upsert.json')])
+    const engine = pineconeEngine({
+      host: 'https://books-abc.svc.pinecone.io',
+      apiKey: 'k',
+      namespace: 'books',
+      embed: async text => [text.length, 1],
+      text: doc => String(doc['title']),
+      fetch,
+    })
+    await engine.upsert([
+      { id: '1', title: 'Dune', year: 1965, nested: { a: 1 } },
+      { id: '2', title: 'Foundation', tags: ['a', 'b'] },
+    ])
+    expect(requests[0]?.url).toBe('https://books-abc.svc.pinecone.io/vectors/upsert')
+    expect(requests[0]?.headers.get('api-key')).toBe('k')
+    expect(requests[0]?.headers.get('x-pinecone-api-version')).toBe('2026-07')
+    expect(JSON.parse(requests[0]?.body ?? '')).toEqual({
+      namespace: 'books',
+      vectors: [
+        { id: '1', values: [4, 1], metadata: { title: 'Dune', year: 1965 } },
+        { id: '2', values: [10, 1], metadata: { title: 'Foundation', tags: ['a', 'b'] } },
+      ],
+    })
+  })
+
+  it('deletes vectors by id', async () => {
+    const { fetch, requests } = recorded([200, '{}'])
+    const engine = pineconeEngine({
+      host: 'https://books-abc.svc.pinecone.io',
+      apiKey: 'k',
+      embed: async () => [1],
+      text: () => '',
+      fetch,
+    })
+    await engine.delete(['1', '2'])
+    expect(requests[0]?.url).toBe('https://books-abc.svc.pinecone.io/vectors/delete')
+    expect(JSON.parse(requests[0]?.body ?? '')).toEqual({ ids: ['1', '2'] })
   })
 })

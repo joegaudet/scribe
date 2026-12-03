@@ -78,9 +78,17 @@ other servers (Rails, Python, Laravel) copy them, so this ADR writes them down.
 
 - `defineIndexer({ engine, map, batchSize })` gives `upsert`, `delete` and `reindex`. `reindex`
   is an async generator of the progress, so it is also the `job` of a command.
-- Engines in this track: Typesense (JSONL import with `action=upsert`, and a delete by an
-  `id` filter) and Meilisearch (add or replace, delete by batch, then a wait for the task).
-  Postgres is `tsvectorColumnSql`.
+- Typesense: a JSONL import with `action=upsert`, and a delete by an `id` filter. The import
+  answers 200 when a line fails, so the engine checks each line.
+- Meilisearch: add or replace, and delete by batch. The engine waits for each task.
+- Algolia: a batch of `addObject` (it replaces the record with the same `objectID`), then a
+  wait for the task. The batch page does not document the body of `deleteObject`, so a delete
+  sends `DELETE /1/indexes/{index}/{objectID}` for each id.
+- Elasticsearch and OpenSearch: the `_bulk` API with `index` and `delete` actions. A delete of a
+  missing document (404) is not an error.
+- Pinecone: the host `embed()` makes the vector. The metadata keeps only strings, numbers,
+  booleans and lists of strings, as Pinecone requires.
+- Postgres: `tsvectorColumnSql`.
 
 ### The conformance runs
 
@@ -93,4 +101,4 @@ other servers (Rails, Python, Laravel) copy them, so this ADR writes them down.
 
 - The Rails, Python and Laravel tracks copy the SQL of `packages/server/src/search/postgres.ts`
   and `packages/postgrest/migrations/0001_scribe_search.sql`.
-- The Algolia, Elasticsearch, OpenSearch and Pinecone indexers are still to do.
+- No indexer runs against a real engine in this track. The tests use recorded answers.

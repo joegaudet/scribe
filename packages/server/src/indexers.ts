@@ -7,6 +7,13 @@
 // - Meilisearch delete documents by batch:
 //   https://www.meilisearch.com/docs/reference/api/documents/delete-documents-by-batch
 // - Meilisearch get task: https://www.meilisearch.com/docs/reference/api/async-task-management/get-task
+// - Algolia batch: https://www.algolia.com/doc/rest-api/search/batch/
+// - Algolia get task: https://www.algolia.com/doc/rest-api/search/get-task/
+// - Algolia delete a record: https://www.algolia.com/doc/rest-api/search/delete-object/
+// - Elasticsearch bulk: https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk
+// - OpenSearch bulk: https://docs.opensearch.org/latest/api-reference/document-apis/bulk/
+// - Pinecone upsert: https://docs.pinecone.io/reference/api/latest/data-plane/upsert
+// - Pinecone delete: https://docs.pinecone.io/reference/api/latest/data-plane/delete
 import type { Doc } from '@scribe-ts/core'
 
 /** A document of an index: an `id` and the fields that the engine stores. */
@@ -177,5 +184,169 @@ export function meilisearchEngine(options: MeilisearchEngineOptions): IndexEngin
     upsert: docs =>
       send(`${base}?${new URLSearchParams({ primaryKey: options.primaryKey ?? 'id' })}`, docs),
     delete: ids => send(`${base}/delete-batch`, ids),
+  }
+}
+
+const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+
+export interface AlgoliaEngineOptions {
+  appId: string
+  /** A key with the ACL addObject and deleteObject. Keep it on the server. */
+  apiKey: string
+  index: string
+  /** True (the default): wait until each task is published. */
+  wait?: boolean
+  /** The time between two checks of a task, in milliseconds. The default is 100. */
+  pollMs?: number
+  fetch?: Fetch
+}
+
+export function algoliaEngine(options: AlgoliaEngineOptions): IndexEngine {
+  const fetchFn = options.fetch ?? ((input, init) => fetch(input, init))
+  const base = `https://${options.appId}.algolia.net/1/indexes/${encodeURIComponent(options.index)}`
+  const headers = {
+    'x-algolia-application-id': options.appId,
+    'x-algolia-api-key': options.apiKey,
+    'content-type': 'application/json',
+  }
+  async function settle(taskID: number) {
+    if (options.wait === false) return
+    for (;;) {
+      const poll = await fetchFn(`${base}/task/${taskID}`, { headers })
+      if (!poll.ok) throw await failed('algolia', poll)
+      if (((await poll.json()) as { status: string }).status === 'published') return
+      await wait(options.pollMs ?? 100)
+    }
+  }
+  return {
+    name: 'algolia',
+    async upsert(docs) {
+      // addObject replaces the record with the same objectID.
+      const requests = docs.map(({ id, ...rest }) => ({
+        action: 'addObject',
+        body: { objectID: id, ...rest },
+      }))
+      const response = await fetchFn(`${base}/batch`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ requests }),
+      })
+      if (!response.ok) throw await failed('algolia', response)
+      await settle(((await response.json()) as { taskID: number }).taskID)
+    },
+    async delete(ids) {
+      // The batch page does not document the body of deleteObject, so each id has a request.
+      for (const id of ids) {
+        const response = await fetchFn(`${base}/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers,
+        })
+        if (!response.ok) throw await failed('algolia', response)
+        await settle(((await response.json()) as { taskID: number }).taskID)
+      }
+    },
+  }
+}
+
+export interface ElasticsearchEngineOptions {
+  /** The cluster URL of Elasticsearch or OpenSearch, for example `http://localhost:9200`. */
+  url: string
+  index: string
+  /** For example `authorization: ApiKey <key>`. */
+  headers?: Record<string, string>
+  /** The `refresh` parameter of the bulk API. The default is the engine default (false). */
+  refresh?: 'true' | 'false' | 'wait_for'
+  fetch?: Fetch
+}
+
+interface BulkAnswer {
+  errors: boolean
+  items: Record<string, { status: number; error?: { reason?: string } }>[]
+}
+
+export function elasticsearchEngine(options: ElasticsearchEngineOptions): IndexEngine {
+  const fetchFn = options.fetch ?? ((input, init) => fetch(input, init))
+  const query = options.refresh ? `?${new URLSearchParams({ refresh: options.refresh })}` : ''
+  const url = `${options.url.replace(/\/$/, '')}/${encodeURIComponent(options.index)}/_bulk${query}`
+  async function bulk(lines: unknown[]) {
+    const response = await fetchFn(url, {
+      method: 'POST',
+      headers: { ...options.headers, 'content-type': 'application/x-ndjson' },
+      // The last line must end with a newline.
+      body: lines.map(line => `${JSON.stringify(line)}\n`).join(''),
+    })
+    if (!response.ok) throw await failed('elasticsearch', response)
+    const answer = (await response.json()) as BulkAnswer
+    if (!answer.errors) return
+    // A delete of a missing document gives 404: the document is not in the index, as wanted.
+    const error = answer.items
+      .flatMap(item => Object.entries(item))
+      .find(([action, result]) => result.error && !(action === 'delete' && result.status === 404))
+    if (error) throw new Error(`elasticsearch: ${error[1].error?.reason ?? 'a bulk action failed'}`)
+  }
+  return {
+    name: 'elasticsearch',
+    // An index action adds or replaces the document with the same _id.
+    upsert: docs => bulk(docs.flatMap(doc => [{ index: { _id: doc.id } }, doc])),
+    delete: ids => bulk(ids.map(id => ({ delete: { _id: id } }))),
+  }
+}
+
+export interface PineconeEngineOptions {
+  /** The host of the index, for example `https://books-abc.svc.pinecone.io`. */
+  host: string
+  apiKey: string
+  namespace?: string
+  /** The embedder of the host (ADR 0004). Scribe ships no model. */
+  embed(text: string): Promise<number[]>
+  /** The text of a document to embed. */
+  text(doc: IndexDocument): string
+  fetch?: Fetch
+}
+
+const PINECONE_VERSION = '2026-07'
+
+/** Pinecone metadata: a string, a number, a boolean, or a list of strings. */
+function metadataOf(doc: IndexDocument): Record<string, unknown> {
+  const metadata: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(doc)) {
+    if (key === 'id' || key.startsWith('$')) continue
+    const plain = ['string', 'number', 'boolean'].includes(typeof value)
+    const strings = Array.isArray(value) && value.every(item => typeof item === 'string')
+    if (plain || strings) metadata[key] = value
+  }
+  return metadata
+}
+
+export function pineconeEngine(options: PineconeEngineOptions): IndexEngine {
+  const fetchFn = options.fetch ?? ((input, init) => fetch(input, init))
+  const host = options.host.replace(/\/$/, '')
+  const namespace = options.namespace ? { namespace: options.namespace } : {}
+  async function post(path: string, body: unknown) {
+    const response = await fetchFn(`${host}${path}`, {
+      method: 'POST',
+      headers: {
+        'Api-Key': options.apiKey,
+        'X-Pinecone-Api-Version': PINECONE_VERSION,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    })
+    if (!response.ok) throw await failed('pinecone', response)
+  }
+  return {
+    name: 'pinecone',
+    async upsert(docs) {
+      // One request takes 1000 vectors at most: keep the batch size of the indexer below it.
+      const vectors = await Promise.all(
+        docs.map(async doc => ({
+          id: doc.id,
+          values: await options.embed(options.text(doc)),
+          metadata: metadataOf(doc),
+        })),
+      )
+      await post('/vectors/upsert', { ...namespace, vectors })
+    },
+    delete: ids => post('/vectors/delete', { ...namespace, ids }),
   }
 }

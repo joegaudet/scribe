@@ -57,8 +57,9 @@ export const server = createServer({
 
 `defineIndexer({ engine, map, batchSize })` sends the records of the host to a search engine:
 `upsert`, `delete`, and `reindex`, which is also the `job` of a command. The engines are
-`typesenseEngine()` and `meilisearchEngine()`. They use `fetch` and an admin key, so they run
-only on the server.
+`typesenseEngine()`, `meilisearchEngine()`, `algoliaEngine()`, `elasticsearchEngine()` (also
+OpenSearch) and `pineconeEngine()` (with the `embed()` of the host). They use `fetch` and an
+admin key, so they run only on the server. For Postgres, `tsvectorColumnSql()` is the indexer.
 
 ## The store
 
