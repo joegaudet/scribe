@@ -34,6 +34,34 @@ Also done:
 - `X-Test-User` and `POST /test/reset` exist only in the test app of each server. Each
   language track checks the built gem, wheel or Composer archive with `grep` before the merge.
 
+## M12, M13 and M14 (integration session, 2026-12-03)
+
+- CI: the build race is fixed (the root builds the declarations once). CI starts Postgres with
+  pgvector, ParadeDB, PostgREST, Typesense, Meilisearch, Elasticsearch and OpenSearch, so the
+  live conformance entries run: 746 cases. The Python Postgres tests now make their extensions.
+- M12: the Neon project `scribe-demo` (`green-butterfly-58406365`, branch
+  `br-restless-surf-bdngs3z7`) has the 212 books, the log, the indexes and the Data API.
+  `demo/neon` has the Function. ADR 0014 has the results. `bm25-lakebase` passes the search
+  suite on Neon (16 of 16).
+- M13: the landing page (`docs/site/index.html`) on the Meridian pattern, with the live demo
+  (`test-app/app/demo`, `pnpm demo:build`), `llms.txt` and the social card. The guide has the
+  sections getting-started, search, palette, servers and testing. Pages is on (Actions).
+- M14: `release.sh` of the `oss-release` skill has a Packagist step (split, tag, submit). The
+  versions are 1.0.0 (`.changeset/scribe-1-0.md`). The Workbench card is on
+  `feat/joe/workbench-scribe` in `~/dev/wt-site-scribe`.
+- `~/dev/ship-scribe.sh` deploys the Function with the user's Neon login, makes the Data API
+  trust the Function tokens, makes the nightly trigger, runs the smoke test, then runs
+  `release.sh --merge feat/joe/scribe-v1 --site ~/dev/wt-site-scribe`.
+
+Still open:
+
+- The `workbench` CLI cannot see gems, wheels or Composer packages. The Dovetail session has
+  gem support on `feat/joe/workbench-cli-gems` (`~/dev/wt-site-dovetail-cli`). Wheels and
+  Composer packages come after that branch merges. Add `joegaudet/scribe:~/dev/scribe` to
+  `repos.txt` then. Another session has changes in that folder that it did not commit.
+- The protocol gaps in the list above (history entry ids, policy on undo, a missing
+  `filter[step]`, `semantic` checks, a history entry id in the run `meta`).
+
 ## Track merges
 
 | Track | Branch                  | State                                                        |
