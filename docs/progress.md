@@ -40,9 +40,17 @@ Also done:
 | ----- | ----------------------- | ------------------------------------------------------------ |
 | Rails | `feat/joe/scribe-rails` | Merged. M9 commands and tokens. 86 RSpec examples. ADR 0060. |
 
-Last full gate (after the search guide merge): all 11 steps pass. Unit (Vitest) 287 tests and
-21 script tests; Ember 39 tests; guide 17 tests; RSpec 86 examples; pytest 57 (Django) and 22
-(FastAPI); Pest 71 tests; conformance 233 cases.
+Last full gate (after the Node server merge, 2026-12-03): all 11 steps pass.
+
+| Step        | Count                                                       |
+| ----------- | ----------------------------------------------------------- |
+| unit        | Vitest 595 tests; script tests 21                           |
+| ember       | 39 tests                                                    |
+| guide       | 17 tests                                                    |
+| ruby        | 86 examples                                                 |
+| python      | 57 (Django), 22 (FastAPI)                                   |
+| php         | 71 tests, 237 assertions                                    |
+| conformance | 361 cases (no engine URLs set; the live entries do not run) |
 
 Open items for the integration session (from the track reports):
 
@@ -54,6 +62,16 @@ Open items for the integration session (from the track reports):
 - Some tests import other workspace packages by relative path, because the packages do not
   have each other as devDependencies (conformance and the adapters, palette and
   test-support). Each import has a `shortcut:` comment.
+- CI (`ci.yml`) needs Docker services for the live entries: pgvector (`SCRIBE_PG_URL`),
+  ParadeDB (`SCRIBE_PARADEDB_URL`; it needs `CREATE EXTENSION vector` first), PostgREST
+  (`SCRIBE_POSTGREST_URL`), Typesense, Meilisearch, Elasticsearch and OpenSearch
+  (`docker/docker-compose.yml`). Neon `lakebase_text` is opt-in (`SCRIBE_LAKEBASE_URL`).
+- Neon deprecates `pg_search`. M12 uses `bm25-lakebase` on Neon.
+- `pnpm build` can race in a clean checkout: `tsc --build` of a package also builds the
+  packages that it references, while `pnpm -r` builds them too. One CI run failed this way.
+- Wave 2 of the language tracks: the search endpoint on Postgres (copy the SQL of
+  `packages/server/src/search/postgres.ts`) and the indexers, for Rails, Django, FastAPI and
+  Laravel.
 - The search suite has no hybrid case. Algolia does not declare `filters`, because one case
   mixes a facet filter and a numeric filter in one `or`.
 
@@ -88,11 +106,11 @@ Neon project), M13 (site, guide, stories) and M14 (release tooling in `~/.claude
 | M1 Search core, in-browser provider | done                                                 |
 | M2 Search UI                        | done                                                 |
 | M3 Palette                          | done                                                 |
-| M4 Node command server, client      |                                                      |
-| M5 Undo, redo, history              |                                                      |
+| M4 Node command server, client      | done                                                 |
+| M5 Undo, redo, history              | done (Dovetail push not done)                        |
 | M6 Hosted search adapters           |                                                      |
-| M7 Postgres search                  |                                                      |
-| M8 Scoped keys, indexers (Node)     |                                                      |
+| M7 Postgres search                  | done (lakebase not run live)                         |
+| M8 Scoped keys, indexers (Node)     | done (indexers on fixtures only)                     |
 | M9 Rails                            | commands, tokens (search endpoint, indexers: wave 2) |
 | M10 Django, FastAPI                 |                                                      |
 | M11 Laravel                         |                                                      |

@@ -125,6 +125,11 @@
   gap: 0.25rem;
 }
 
+/* The muted text of the Joinery key is below 4.5:1 on the muted fill at 12px. */
+.scribe-palette-keys kbd {
+  color: var(--foreground);
+}
+
 .scribe-palette-empty,
 .scribe-cheatsheet-empty {
   padding: 1.5rem 0.5rem;

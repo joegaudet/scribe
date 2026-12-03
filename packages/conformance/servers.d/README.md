@@ -18,4 +18,5 @@ other file. The suite reads each `*.json` file.
 Without `search` or `tokens`, the suite runs only the command cases. A track adds `search` and
 `tokens` when its server has them.
 
-Fixed ports: Node 4100, Rails 4101, Django 4102, FastAPI 4103, Laravel 4104.
+Fixed ports: Node 4100 (Express), 4105 (Fastify), 4106 (Hono), 4108 (Next.js) and 4109 (Postgres);
+Rails 4101, Django 4102, FastAPI 4103, Laravel 4104.
