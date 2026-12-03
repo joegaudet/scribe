@@ -46,6 +46,44 @@ export interface PostgresIndex {
   keyword?: 'fts' | 'bm25-paradedb'
   /** The text search configuration of `fts`. The default is `simple` (no stemming). */
   language?: string
+  /**
+   * A stored tsvector column of the searchable fields (`tsvectorColumnSql`). `fts` uses it,
+   * and its GIN index, when the query searches all the searchable fields.
+   */
+  tsvector?: string
+}
+
+const PLAIN = /^[a-z_][a-z0-9_]*$/
+
+/**
+ * The Postgres indexer (plan decision 9): SQL that adds a stored tsvector column of the
+ * searchable fields, and a GIN index on it. Postgres updates a generated column on each write,
+ * so no trigger is necessary, and bulk updates also keep it up to date.
+ */
+export function tsvectorColumnSql(options: {
+  table: string
+  fields: readonly string[]
+  column?: string
+  language?: string
+}): string {
+  const column = options.column ?? 'search'
+  const language = options.language ?? 'simple'
+  const names = [...options.table.split('.'), ...options.fields, column, language]
+  if (!names.every(name => PLAIN.test(name)))
+    throw new TypeError('tsvectorColumnSql: each name must be a plain lower-case identifier.')
+  const weights = ['A', 'B', 'C', 'D']
+  const expression = options.fields
+    .map(
+      (field, i) =>
+        `setweight(to_tsvector('${language}'::regconfig, coalesce(${ident(field)}::text, '')), '${weights[Math.min(i, 3)]}')`,
+    )
+    .join(' || ')
+  const bare = options.table.split('.').pop() as string
+  return [
+    `ALTER TABLE ${table(options.table)} ADD COLUMN IF NOT EXISTS ${ident(column)} tsvector`,
+    `  GENERATED ALWAYS AS (${expression}) STORED;`,
+    `CREATE INDEX IF NOT EXISTS ${ident(`${bare}_${column}_idx`)} ON ${table(options.table)} USING gin (${ident(column)});`,
+  ].join('\n')
 }
 
 export interface PostgresSearchOptions {
@@ -172,12 +210,15 @@ function fts(
 ): Keyword {
   const config = `${params.p(index.language ?? 'simple')}::regconfig`
   const weights = ['A', 'B', 'C', 'D']
-  const vector = fields
-    .map(
-      (f, i) =>
-        `setweight(to_tsvector(${config}, coalesce(t.${ident(f)}::text, '')), '${weights[Math.min(i, 3)]}')`,
-    )
-    .join(' || ')
+  const stored = index.tsvector && fields.join() === index.schema.searchable.join()
+  const vector = stored
+    ? `t.${ident(index.tsvector as string)}`
+    : fields
+        .map(
+          (f, i) =>
+            `setweight(to_tsvector(${config}, coalesce(t.${ident(f)}::text, '')), '${weights[Math.min(i, 3)]}')`,
+        )
+        .join(' || ')
   const text = `concat_ws(' ', ${fields.map(f => `t.${ident(f)}::text`).join(', ')})`
   const tsTerm = (term: string, last: boolean) =>
     `to_tsquery(${config}, ${params.p(last ? `${term}:*` : term)})`
@@ -276,7 +317,9 @@ async function run(
   const from = `${table(index.table)} t`
   const vectorColumn = index.schema.vector ? `t.${ident(index.schema.vector)}` : ''
   // The document leaves out the vector: it is large, and the client does not show it.
-  const doc = `to_jsonb(t)${index.schema.vector ? ` - ${`'${index.schema.vector.replace(/'/g, "''")}'`}` : ''}`
+  // The document leaves out the stored tsvector too.
+  const hidden = [index.schema.vector, index.tsvector].filter((name): name is string => !!name)
+  const doc = `to_jsonb(t)${hidden.map(name => ` - '${name.replace(/'/g, "''")}'`).join('')}`
 
   // 1. The hits of the page.
   const params = new Params()

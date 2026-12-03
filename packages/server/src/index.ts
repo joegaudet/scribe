@@ -23,3 +23,14 @@ export { postgresStore } from './postgres-store'
 export type { Pool, Queryable } from './postgres-store'
 export { postgresSearch } from './search/postgres'
 export type { PostgresIndex, PostgresSearchOptions, Strategy } from './search/postgres'
+export { defineIndexer, meilisearchEngine, typesenseEngine } from './indexers'
+export type {
+  IndexDocument,
+  IndexEngine,
+  Indexer,
+  IndexerOptions,
+  IndexSource,
+  MeilisearchEngineOptions,
+  TypesenseEngineOptions,
+} from './indexers'
+export { tsvectorColumnSql } from './search/postgres'

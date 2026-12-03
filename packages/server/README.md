@@ -47,6 +47,19 @@ export const server = createServer({
 - `POST /search-results` for the indexes of the host, and `POST /search-tokens` (scoped keys
   for Typesense, Meilisearch and Algolia, ADR 0002).
 
+## Search
+
+`postgresSearch({ pool, indexes })` is a search provider on Postgres tables, for
+`POST /search-results`. The strategies are `fts`, `vector`, `hybrid` and `bm25-paradedb`
+(ADR 0003, ADR 0020). `tsvectorColumnSql()` adds a stored tsvector column with a GIN index.
+
+## Indexers
+
+`defineIndexer({ engine, map, batchSize })` sends the records of the host to a search engine:
+`upsert`, `delete`, and `reindex`, which is also the `job` of a command. The engines are
+`typesenseEngine()` and `meilisearchEngine()`. They use `fetch` and an admin key, so they run
+only on the server.
+
 ## The store
 
 `memoryStore()` keeps the log in memory. Its rollback cannot roll back the writes of the host,
