@@ -1,0 +1,12 @@
+{
+  "$comment": "The conformance app of scribe-rails (ruby/scribe-rails/spec/dummy) with the log and the books index in Postgres with pgvector (hybrid strategy). Example: SCRIBE_RAILS_PG_URL=postgres://postgres:scribe@127.0.0.1:55433/scribe_rails.",
+  "name": "rails-postgres",
+  "kind": "http",
+  "url": "http://127.0.0.1:4111/scribe",
+  "start": "bundle exec puma -b tcp://127.0.0.1:4111 spec/dummy/config.ru",
+  "cwd": "ruby/scribe-rails",
+  "env": { "RAILS_ENV": "test", "SCRIBE_DUMMY_PG": "1" },
+  "requires": ["SCRIBE_RAILS_PG_URL"],
+  "timeout": 120,
+  "tokens": true
+}

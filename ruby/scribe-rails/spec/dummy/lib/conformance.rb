@@ -11,13 +11,17 @@ module Conformance
 
   module_function
 
+  # True for servers.d/rails-postgres.json.
+  def postgres? = ENV["SCRIBE_DUMMY_PG"] == "1"
+
   def database
     path = ENV.fetch("SCRIBE_DUMMY_DATABASE", "tmp/conformance.sqlite3")
     path == ":memory:" ? nil : File.expand_path(path, File.expand_path("..", __dir__))
   end
 
-  # Each boot starts from an empty database file.
+  # Each boot starts from an empty database: a new file, or empty Postgres tables.
   def remove_database!
+    return if postgres?
     return unless database
 
     FileUtils.mkdir_p(File.dirname(database))
@@ -26,6 +30,10 @@ module Conformance
 
   def migrate!
     ActiveRecord::Migration.verbose = false
+    if postgres?
+      connection = ActiveRecord::Base.connection
+      connection.tables.each { |table| connection.drop_table(table, force: :cascade) }
+    end
     paths = [Scribe::Rails::Engine.root.join("db/migrate").to_s, Rails.root.join("db/migrate").to_s]
     ActiveRecord::MigrationContext.new(paths).migrate
   end
