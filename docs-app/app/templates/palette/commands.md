@@ -137,7 +137,7 @@ The Search section runs a search for the typed text, 150 ms after the last key. 
 ```gts
 import { module, test } from 'qunit'
 import { setupRenderingTest } from 'ember-qunit'
-import { render } from '@ember/test-helpers'
+import { render, settled } from '@ember/test-helpers'
 import { ember } from '@harnessed-ts/ember'
 import { CommandPalette, PaletteMachine } from '@scribe-ts/palette'
 import { PaletteHarness } from '@scribe-ts/test-support'
@@ -151,9 +151,11 @@ module('Commands', function (hooks) {
     await render(<template><CommandPalette @palette={{palette}} /></template>)
     const h = new PaletteHarness(ember())
     palette.open()
+    await settled()
     await h.labels.should.eql([])
     palette.close()
     palette.open({ values: { note: '1' }, surfaces: [] })
+    await settled()
     await h.sections.should.eql(['Page'])
     await h.labels.should.eql(['Pin the note'])
   })

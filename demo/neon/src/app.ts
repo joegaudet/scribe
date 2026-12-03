@@ -23,7 +23,13 @@ import {
 import { anonymousToken, publicJwks } from './token.ts'
 
 /** The pages that may call the demo. */
-export const ORIGINS = ['https://joegaudet.com', 'http://localhost:4200', 'http://localhost:5173']
+export const ORIGINS = [
+  'https://joegaudet.com',
+  // GitHub Pages also serves the page on http, with no redirect.
+  'http://joegaudet.com',
+  'http://localhost:4200',
+  'http://localhost:5173',
+]
 /** The most books on one shelf. */
 export const SHELF_LIMIT = 25
 /** The most writes of one visitor in one minute. */
