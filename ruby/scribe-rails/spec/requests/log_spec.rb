@@ -1,0 +1,161 @@
+# frozen_string_literal: true
+
+RSpec.describe "The log, undo and redo", type: :request do
+  it "logs a write: X-Command-Seq and a history entry with the change" do
+    response = run_command("note.create", { title: "Delta" })
+    expect(response.status).to eq(201)
+    expect(json.dig("data", "attributes", "result")).to eq("id" => "4")
+    seq = response.headers["X-Command-Seq"]
+    expect(seq).to match(/\A\d+\z/)
+    entry = history.first
+    expect(entry["type"]).to eq("history-entries")
+    expect(entry["attributes"]).to include(
+      "command" => "note.create", "seq" => seq.to_i, "undone" => false, "undoable" => true,
+      "actor" => { "id" => "ada" }, "scope" => "notes:1", "group" => nil
+    )
+    change = entry.dig("attributes", "changes").first
+    expect(change).to include("model" => "note", "objectId" => "4", "op" => "create",
+                              "versionBefore" => nil, "versionAfter" => 1)
+    expect(change.dig("after", "title")).to eq("Delta")
+  end
+
+  it "keeps only the changed fields of an update" do
+    run_command("note.rename", { title: "A2" }, { note: "1" })
+    change = history.first.dig("attributes", "changes").first
+    expect(change).to include("op" => "update", "before" => { "title" => "Alpha" }, "after" => { "title" => "A2" },
+                              "versionBefore" => 1, "versionAfter" => 2)
+  end
+
+  it "does not log a command that writes nothing" do
+    run_command("nav.home")
+    expect(last_response.headers["X-Command-Seq"]).to be_nil
+    expect(history).to eq([])
+  end
+
+  it "takes the scope of X-Command over the scope of the command" do
+    run_command("note.create", { title: "D" }, nil, headers: { "X-Command" => "note.create; scope=notes:2" })
+    expect(history).to eq([])
+    api(:get, "/history-entries?filter[scope]=notes:2")
+    expect(json["data"].size).to eq(1)
+  end
+
+  it "refuses the history without a scope" do
+    expect(api(:get, "/history-entries").status).to eq(422)
+  end
+
+  it "refuses a filter or a page that is not a hash, and does not fail" do
+    expect(api(:get, "/history-entries?filter=x&page=y").status).to eq(422)
+    expect(api(:get, "/commands?filter=x").status).to eq(200)
+  end
+
+  it "checks If-Match, and answers 409 stale with the actor, seq and version" do
+    first = run_command("note.rename", { title: "Alpha 2" }, { note: "1" }, headers: { "If-Match" => "1" })
+    expect(first.status).to eq(201)
+    seq = first.headers["X-Command-Seq"].to_i
+    run_command("note.rename", { title: "Alpha 3" }, { note: "1" }, headers: { "If-Match" => 'W/"1"' }, user: "bob")
+    expect(last_response.status).to eq(409)
+    expect(json["errors"].first).to include(
+      "code" => "stale", "meta" => { "actor" => { "id" => "ada" }, "seq" => seq, "version" => 2 }
+    )
+    expect(titles("alpha")).to eq(["Alpha 2"])
+  end
+
+  it "joins commands with the same group into one history entry" do
+    headers = { "X-Command-Group" => uuid(2) }
+    run_command("note.rename", { title: "A2" }, { note: "1" }, headers: headers)
+    run_command("note.rename", { title: "B2" }, { note: "2" }, headers: headers)
+    entries = history
+    expect(entries.size).to eq(1)
+    expect(entries.first.dig("attributes", "group")).to eq(uuid(2))
+    expect(entries.first.dig("attributes", "changes").size).to eq(2)
+  end
+
+  it "gives history newest first, in pages" do
+    %w[N1 N2 N3].each { |title| run_command("note.create", { title: title }) }
+    api(:get, "/history-entries?filter[scope]=notes:1&page[size]=2")
+    seqs = json["data"].map { |e| e.dig("attributes", "seq") }
+    expect(seqs.size).to eq(2)
+    expect(seqs.first).to be > seqs.last
+    cursor = Rack::Utils.parse_query(URI(json.dig("links", "next")).query)["page[cursor]"]
+    api(:get, "/history-entries?filter[scope]=notes:1&page[size]=2&page[cursor]=#{cursor}")
+    expect(json["data"].size).to eq(1)
+    expect(json.dig("links", "next")).to be_nil
+  end
+
+  it "undoes and redoes a create" do
+    run_command("note.create", { title: "Delta" })
+    entry = history.first["id"]
+    expect(undo(entry).status).to eq(201)
+    expect(json.dig("data", "attributes", "undone")).to be(true)
+    expect(titles).not_to include("Delta")
+    expect(undo(entry, "redos").status).to eq(201)
+    expect(json.dig("data", "attributes", "undone")).to be(false)
+    expect(titles).to include("Delta")
+  end
+
+  it "undoes a delete: the row comes back with its id" do
+    run_command("note.delete", {}, { note: "2" })
+    expect(titles).to eq(%w[Alpha Gamma])
+    undo(history.first["id"])
+    api(:get, "/commands/note.open/options?filter[step]=note&filter[q]=beta")
+    expect(json.dig("data", 0, "attributes", "value")).to eq("2")
+  end
+
+  it "undoes and redoes an update, and checks the versions of the undo on redo" do
+    run_command("note.rename", { title: "A2" }, { note: "1" })
+    entry = history.first["id"]
+    undo(entry)
+    expect(titles("alpha")).to eq(["Alpha"])
+    expect(undo(entry, "redos").status).to eq(201)
+    expect(titles("a2")).to eq(["A2"])
+  end
+
+  it "refuses a redo when a record changed after the undo" do
+    run_command("note.rename", { title: "A2" }, { note: "1" })
+    entry = history.first["id"]
+    undo(entry)
+    run_command("note.rename", { title: "A3" }, { note: "1" })
+    expect(undo(entry, "redos").status).to eq(409)
+    expect(error_codes).to eq(["stale"])
+  end
+
+  it "undoes a group in one step" do
+    headers = { "X-Command-Group" => uuid(3) }
+    run_command("note.rename", { title: "A2" }, { note: "1" }, headers: headers)
+    run_command("note.rename", { title: "B2" }, { note: "2" }, headers: headers)
+    expect(undo(history.first["id"]).status).to eq(201)
+    expect(titles).to eq(%w[Alpha Beta Gamma])
+  end
+
+  it "refuses an undo when a record changed after the entry" do
+    run_command("note.rename", { title: "A2" }, { note: "1" })
+    old = history.first["id"]
+    run_command("note.rename", { title: "A3" }, { note: "1" }, user: "bob")
+    expect(history.find { |e| e["id"] == old }.dig("attributes", "undoable")).to be(false)
+    expect(undo(old).status).to eq(409)
+    expect(json["errors"].first).to include("code" => "stale")
+    expect(json["errors"].first.dig("meta", "actor")).to eq("id" => "bob")
+    expect(titles("a3")).to eq(["A3"])
+  end
+
+  it "refuses to undo an entry twice, and to redo an entry that is not undone" do
+    run_command("note.create", { title: "Delta" })
+    entry = history.first["id"]
+    expect(undo(entry, "redos").status).to eq(409)
+    expect(error_codes).to eq(["not-writable"])
+    undo(entry)
+    expect(undo(entry).status).to eq(409)
+    expect(error_codes).to eq(["not-writable"])
+  end
+
+  it "answers 404 for an undo of an entry that does not exist" do
+    expect(undo("nope").status).to eq(404)
+  end
+
+  it "undoes a purge of all notes" do
+    run_command("admin.purge")
+    expect(titles).to eq([])
+    undo(history.first["id"])
+    expect(titles).to eq(%w[Alpha Beta Gamma])
+  end
+end

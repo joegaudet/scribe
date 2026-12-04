@@ -1,0 +1,19 @@
+# SQLite by default. `SCRIBE_DUMMY_PG=1` (servers.d/rails-postgres.json) uses Postgres at
+# `SCRIBE_RAILS_PG_URL`, with the `books` search index.
+default: &default
+<% if ENV["SCRIBE_DUMMY_PG"] == "1" %>
+  adapter: postgresql
+  url: <%= ENV.fetch("SCRIBE_RAILS_PG_URL") %>
+<% else %>
+  adapter: sqlite3
+  database: "<%= ENV.fetch("SCRIBE_DUMMY_DATABASE", "tmp/conformance.sqlite3") %>"
+  timeout: 5000
+<% end %>
+  pool: 5
+
+development:
+  <<: *default
+test:
+  <<: *default
+production:
+  <<: *default

@@ -1,0 +1,335 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/pinecone/books/query",
+      "body": {
+        "vector": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.57735, 0, 0, 0, 0, 0, 0,
+          -0.57735, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.57735, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "topK": 20,
+        "includeMetadata": true
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "matches": [
+          {
+            "id": "3",
+            "score": 0.999999,
+            "metadata": {
+              "title": "Neuromancer",
+              "author": "William Gibson",
+              "genre": "science-fiction",
+              "year": 1984,
+              "pages": 271
+            }
+          },
+          {
+            "id": "15",
+            "score": 0.258199,
+            "metadata": {
+              "title": "The Murder of Roger Ackroyd",
+              "author": "Agatha Christie",
+              "genre": "mystery",
+              "year": 1926,
+              "pages": 312
+            }
+          },
+          {
+            "id": "5",
+            "score": 0.235702,
+            "metadata": {
+              "title": "The Time Machine",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": 1895,
+              "pages": 118
+            }
+          },
+          {
+            "id": "1",
+            "score": 0,
+            "metadata": {
+              "title": "Dune",
+              "author": "Frank Herbert",
+              "genre": "science-fiction",
+              "year": 1965,
+              "pages": 412
+            }
+          },
+          {
+            "id": "2",
+            "score": 0,
+            "metadata": {
+              "title": "Foundation",
+              "author": "Isaac Asimov",
+              "genre": "science-fiction",
+              "year": 1951,
+              "pages": 255
+            }
+          },
+          {
+            "id": "4",
+            "score": 0,
+            "metadata": {
+              "title": "The Left Hand of Darkness",
+              "author": "Ursula K. Le Guin",
+              "genre": "science-fiction",
+              "year": 1969,
+              "pages": 304
+            }
+          },
+          {
+            "id": "6",
+            "score": 0,
+            "metadata": {
+              "title": "The War of the Worlds",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": 1898,
+              "pages": 192
+            }
+          },
+          {
+            "id": "7",
+            "score": 0,
+            "metadata": {
+              "title": "Frankenstein",
+              "author": "Mary Shelley",
+              "genre": "classic",
+              "year": 1818,
+              "pages": 280
+            }
+          },
+          {
+            "id": "8",
+            "score": 0,
+            "metadata": {
+              "title": "Pride and Prejudice",
+              "author": "Jane Austen",
+              "genre": "classic",
+              "year": 1813,
+              "pages": 432
+            }
+          },
+          {
+            "id": "9",
+            "score": 0,
+            "metadata": {
+              "title": "Moby Dick",
+              "author": "Herman Melville",
+              "genre": "classic",
+              "year": 1851,
+              "pages": 635
+            }
+          },
+          {
+            "id": "10",
+            "score": 0,
+            "metadata": {
+              "title": "Middlemarch",
+              "author": "George Eliot",
+              "genre": "classic",
+              "year": 1871,
+              "pages": 880
+            }
+          },
+          {
+            "id": "11",
+            "score": 0,
+            "metadata": {
+              "title": "Great Expectations",
+              "author": "Charles Dickens",
+              "genre": "classic",
+              "year": 1861,
+              "pages": 505
+            }
+          },
+          {
+            "id": "13",
+            "score": 0,
+            "metadata": {
+              "title": "The Hound of the Baskervilles",
+              "author": "Arthur Conan Doyle",
+              "genre": "mystery",
+              "year": 1902,
+              "pages": 256
+            }
+          },
+          {
+            "id": "14",
+            "score": 0,
+            "metadata": {
+              "title": "The Moonstone",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": 1868,
+              "pages": 528
+            }
+          },
+          {
+            "id": "16",
+            "score": 0,
+            "metadata": {
+              "title": "The Maltese Falcon",
+              "author": "Dashiell Hammett",
+              "genre": "mystery",
+              "year": 1930,
+              "pages": 217
+            }
+          },
+          {
+            "id": "17",
+            "score": 0,
+            "metadata": {
+              "title": "The Woman in White",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": 1859,
+              "pages": 720
+            }
+          },
+          {
+            "id": "18",
+            "score": 0,
+            "metadata": {
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": 1937,
+              "pages": 310
+            }
+          },
+          {
+            "id": "19",
+            "score": 0,
+            "metadata": {
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": 1968,
+              "pages": 183
+            }
+          },
+          {
+            "id": "20",
+            "score": 0,
+            "metadata": {
+              "title": "The Last Unicorn",
+              "author": "Peter S. Beagle",
+              "genre": "fantasy",
+              "year": 1968,
+              "pages": 248
+            }
+          },
+          {
+            "id": "21",
+            "score": 0,
+            "metadata": {
+              "title": "Alice in Wonderland",
+              "author": "Lewis Carroll",
+              "genre": "fantasy",
+              "year": 1865,
+              "pages": 96
+            }
+          }
+        ],
+        "namespace": "",
+        "usage": {
+          "readUnits": 5
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/pinecone/books/query",
+      "body": {
+        "vector": [
+          0, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, -0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, -0.5, 0
+        ],
+        "topK": 3,
+        "includeMetadata": true,
+        "filter": {
+          "genre": {
+            "$eq": "fantasy"
+          }
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "matches": [
+          {
+            "id": "19",
+            "score": 1,
+            "metadata": {
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": 1968,
+              "pages": 183
+            }
+          },
+          {
+            "id": "18",
+            "score": 0,
+            "metadata": {
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": 1937,
+              "pages": 310
+            }
+          },
+          {
+            "id": "20",
+            "score": 0,
+            "metadata": {
+              "title": "The Last Unicorn",
+              "author": "Peter S. Beagle",
+              "genre": "fantasy",
+              "year": 1968,
+              "pages": 248
+            }
+          }
+        ],
+        "namespace": "",
+        "usage": {
+          "readUnits": 5
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/pinecone/no-such-index/query",
+      "body": {
+        "vector": [
+          0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0
+        ],
+        "topK": 20,
+        "includeMetadata": true
+      }
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "code": 5,
+        "message": "Not Found",
+        "details": []
+      }
+    }
+  }
+]

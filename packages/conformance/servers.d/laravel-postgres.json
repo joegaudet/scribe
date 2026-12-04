@@ -1,0 +1,13 @@
+{
+  "$comment": "The conformance app of scribe-laravel on Postgres with pgvector and pg_trgm (hybrid strategy). Example: SCRIBE_LARAVEL_PG_URL=postgres://postgres:scribe@127.0.0.1:55433/scribe_laravel.",
+  "name": "laravel-postgres",
+  "kind": "http",
+  "url": "http://127.0.0.1:4114/scribe",
+  "start": "sh workbench/serve.sh",
+  "cwd": "php/scribe-laravel",
+  "env": { "SCRIBE_LARAVEL_DB": "pgsql", "PORT": "4114" },
+  "timeout": 60,
+  "requires": ["SCRIBE_LARAVEL_PG_URL"],
+  "search": { "features": ["text", "facets", "highlight", "typo", "sort", "filters", "vector"] },
+  "tokens": true
+}

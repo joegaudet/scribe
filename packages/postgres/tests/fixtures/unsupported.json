@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "status": "422",
+      "code": "unsupported",
+      "title": "postgres does not support vector."
+    }
+  ]
+}

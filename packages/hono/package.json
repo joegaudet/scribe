@@ -1,0 +1,59 @@
+{
+  "name": "@scribe-ts/hono",
+  "version": "0.0.0",
+  "description": "Hono adapter for the Scribe server.",
+  "license": "MIT",
+  "author": "Joe Gaudet <joe@joegaudet.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/scribe.git",
+    "directory": "packages/hono"
+  },
+  "homepage": "https://joegaudet.com/scribe/",
+  "bugs": "https://github.com/joegaudet/scribe/issues",
+  "keywords": [
+    "search",
+    "command-palette",
+    "ember"
+  ],
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc --build && tsup",
+    "prepack": "node ../../scripts/legal-files.mjs . && tsup"
+  },
+  "dependencies": {
+    "@scribe-ts/server": "workspace:*"
+  },
+  "peerDependencies": {
+    "hono": ">= 4"
+  },
+  "peerDependenciesMeta": {
+    "hono": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "tsup": "^8.5.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "order": [
+    "commands",
+    "keys-and-cheatsheet",
+    "steps-and-preview",
+    "server-commands",
+    "undo-and-history"
+  ]
+}

@@ -1,0 +1,64 @@
+/* The landing page demo. It reads the Joinery tokens, like every Scribe component. */
+.scribe-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: 1.5rem;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+@media (max-width: 760px) {
+  .scribe-demo {
+    grid-template-columns: 1fr;
+  }
+}
+.scribe-demo-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.scribe-demo-detail,
+.scribe-demo-author,
+.scribe-demo-muted {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.scribe-demo-semantic {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-block: 0.5rem;
+  font-size: 0.875rem;
+}
+.scribe-demo-results {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (max-width: 520px) {
+  .scribe-demo-results {
+    grid-template-columns: 1fr;
+  }
+}
+.scribe-demo-results a {
+  color: inherit;
+}
+.scribe-demo-shelf {
+  border-left: 1px solid var(--border);
+  padding-left: 1.5rem;
+}
+@media (max-width: 760px) {
+  .scribe-demo-shelf {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+.scribe-demo-shelf h2,
+.scribe-demo-shelf h3 {
+  margin-block: 0 0.5rem;
+}
+.scribe-demo-shelf ul {
+  padding-left: 1.25rem;
+}

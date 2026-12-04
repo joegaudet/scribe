@@ -1,0 +1,211 @@
+/* The Scribe palette, the cheatsheet and the history panel. Only Joinery tokens give colors. */
+
+.scribe-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+.scribe-palette {
+  position: fixed;
+  z-index: 51;
+  top: 12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(40rem, calc(100vw - 2rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 16px 48px color-mix(in oklab, var(--foreground) 18%, transparent);
+  font-size: 0.875rem;
+}
+
+.scribe-palette-inline {
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: 40rem;
+  box-shadow: none;
+}
+
+.scribe-palette-step {
+  padding: 0.5rem 0.75rem 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.scribe-palette-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.scribe-palette-input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.scribe-palette-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.scribe-palette-error {
+  margin: 0.5rem;
+  width: auto;
+}
+
+.scribe-palette-running {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.scribe-palette-progress {
+  flex: 1;
+}
+
+.scribe-palette-body {
+  display: flex;
+  max-height: 22rem;
+}
+
+.scribe-palette-list {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 0.25rem;
+}
+
+.scribe-palette-heading {
+  padding: 0.5rem 0.5rem 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.scribe-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: calc(var(--radius) - 2px);
+  cursor: default;
+}
+
+.scribe-palette-item[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.scribe-palette-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scribe-palette-keys {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+/* The muted text of the Joinery key is below 4.5:1 on the muted fill at 12px. */
+.scribe-palette-keys kbd {
+  color: var(--foreground);
+}
+
+.scribe-palette-empty,
+.scribe-cheatsheet-empty {
+  padding: 1.5rem 0.5rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.scribe-palette-more {
+  display: flex;
+  justify-content: center;
+  padding: 0.25rem;
+}
+
+.scribe-palette-preview {
+  width: 40%;
+  overflow-y: auto;
+  padding: 0.75rem;
+  border-left: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.scribe-palette-preview dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.scribe-palette-preview dd {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.scribe-cheatsheet,
+.scribe-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--foreground);
+  background: var(--background);
+  font-size: 0.875rem;
+}
+
+.scribe-cheatsheet-section {
+  margin: 0.5rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.scribe-cheatsheet-list,
+.scribe-history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scribe-cheatsheet-row,
+.scribe-history-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.scribe-history-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.scribe-history-undone {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+.scribe-history-empty {
+  color: var(--muted-foreground);
+}

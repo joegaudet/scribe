@@ -1,0 +1,9 @@
+{
+  "$comment": "scribe-fastapi: the conformance app of tests/conformance, on SQLite.",
+  "name": "fastapi",
+  "kind": "http",
+  "url": "http://127.0.0.1:4103/scribe",
+  "start": "uv run --frozen uvicorn tests.conformance.app:app --host 127.0.0.1 --port 4103",
+  "cwd": "python/scribe-fastapi",
+  "tokens": true
+}

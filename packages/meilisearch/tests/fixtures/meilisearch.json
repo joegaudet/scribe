@@ -1,0 +1,2367 @@
+[
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "Neuromancer",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "3",
+            "title": "Neuromancer",
+            "author": "William Gibson",
+            "genre": "science-fiction",
+            "year": 1984,
+            "pages": 271,
+            "_formatted": {
+              "id": "3",
+              "title": "Neuromancer",
+              "author": "William Gibson",
+              "genre": "science-fiction",
+              "year": "1984",
+              "pages": "271"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "Neuromancer",
+        "processingTimeMs": 9,
+        "hitsPerPage": 20,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 1,
+        "requestUid": "01a23d17-0934-7182-a108-400cd896f1e5"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "Dickens",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "11",
+            "title": "Great Expectations",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1861,
+            "pages": 505,
+            "_formatted": {
+              "id": "11",
+              "title": "Great Expectations",
+              "author": "Charles Dickens",
+              "genre": "classic",
+              "year": "1861",
+              "pages": "505"
+            },
+            "_rankingScore": 0.7121212121212122
+          },
+          {
+            "id": "12",
+            "title": "A Tale of Two Cities",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1859,
+            "pages": 489,
+            "_formatted": {
+              "id": "12",
+              "title": "A Tale of Two Cities",
+              "author": "Charles Dickens",
+              "genre": "classic",
+              "year": "1859",
+              "pages": "489"
+            },
+            "_rankingScore": 0.7121212121212122
+          }
+        ],
+        "query": "Dickens",
+        "processingTimeMs": 0,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 2,
+        "requestUid": "01a23d17-0954-7771-9680-7a2338f2ec6c"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "Founda",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "2",
+            "title": "Foundation",
+            "author": "Isaac Asimov",
+            "genre": "science-fiction",
+            "year": 1951,
+            "pages": 255,
+            "_formatted": {
+              "id": "2",
+              "title": "Foundation",
+              "author": "Isaac Asimov",
+              "genre": "science-fiction",
+              "year": "1951",
+              "pages": "255"
+            },
+            "_rankingScore": 0.9810606060606061
+          }
+        ],
+        "query": "Founda",
+        "processingTimeMs": 0,
+        "hitsPerPage": 20,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 1,
+        "requestUid": "01a23d17-096e-7072-b0cb-c065a733e8d6"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "1",
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "genre": "science-fiction",
+            "year": 1965,
+            "pages": 412,
+            "_formatted": {
+              "id": "1",
+              "title": "Dune",
+              "author": "Frank Herbert",
+              "genre": "science-fiction",
+              "year": "1965",
+              "pages": "412"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "2",
+            "title": "Foundation",
+            "author": "Isaac Asimov",
+            "genre": "science-fiction",
+            "year": 1951,
+            "pages": 255,
+            "_formatted": {
+              "id": "2",
+              "title": "Foundation",
+              "author": "Isaac Asimov",
+              "genre": "science-fiction",
+              "year": "1951",
+              "pages": "255"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "3",
+            "title": "Neuromancer",
+            "author": "William Gibson",
+            "genre": "science-fiction",
+            "year": 1984,
+            "pages": 271,
+            "_formatted": {
+              "id": "3",
+              "title": "Neuromancer",
+              "author": "William Gibson",
+              "genre": "science-fiction",
+              "year": "1984",
+              "pages": "271"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "4",
+            "title": "The Left Hand of Darkness",
+            "author": "Ursula K. Le Guin",
+            "genre": "science-fiction",
+            "year": 1969,
+            "pages": 304,
+            "_formatted": {
+              "id": "4",
+              "title": "The Left Hand of Darkness",
+              "author": "Ursula K. Le Guin",
+              "genre": "science-fiction",
+              "year": "1969",
+              "pages": "304"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "5",
+            "title": "The Time Machine",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1895,
+            "pages": 118,
+            "_formatted": {
+              "id": "5",
+              "title": "The Time Machine",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": "1895",
+              "pages": "118"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "6",
+            "title": "The War of the Worlds",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1898,
+            "pages": 192,
+            "_formatted": {
+              "id": "6",
+              "title": "The War of the Worlds",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": "1898",
+              "pages": "192"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "7",
+            "title": "Frankenstein",
+            "author": "Mary Shelley",
+            "genre": "classic",
+            "year": 1818,
+            "pages": 280,
+            "_formatted": {
+              "id": "7",
+              "title": "Frankenstein",
+              "author": "Mary Shelley",
+              "genre": "classic",
+              "year": "1818",
+              "pages": "280"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "8",
+            "title": "Pride and Prejudice",
+            "author": "Jane Austen",
+            "genre": "classic",
+            "year": 1813,
+            "pages": 432,
+            "_formatted": {
+              "id": "8",
+              "title": "Pride and Prejudice",
+              "author": "Jane Austen",
+              "genre": "classic",
+              "year": "1813",
+              "pages": "432"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "9",
+            "title": "Moby Dick",
+            "author": "Herman Melville",
+            "genre": "classic",
+            "year": 1851,
+            "pages": 635,
+            "_formatted": {
+              "id": "9",
+              "title": "Moby Dick",
+              "author": "Herman Melville",
+              "genre": "classic",
+              "year": "1851",
+              "pages": "635"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "10",
+            "title": "Middlemarch",
+            "author": "George Eliot",
+            "genre": "classic",
+            "year": 1871,
+            "pages": 880,
+            "_formatted": {
+              "id": "10",
+              "title": "Middlemarch",
+              "author": "George Eliot",
+              "genre": "classic",
+              "year": "1871",
+              "pages": "880"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "11",
+            "title": "Great Expectations",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1861,
+            "pages": 505,
+            "_formatted": {
+              "id": "11",
+              "title": "Great Expectations",
+              "author": "Charles Dickens",
+              "genre": "classic",
+              "year": "1861",
+              "pages": "505"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "12",
+            "title": "A Tale of Two Cities",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1859,
+            "pages": 489,
+            "_formatted": {
+              "id": "12",
+              "title": "A Tale of Two Cities",
+              "author": "Charles Dickens",
+              "genre": "classic",
+              "year": "1859",
+              "pages": "489"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "13",
+            "title": "The Hound of the Baskervilles",
+            "author": "Arthur Conan Doyle",
+            "genre": "mystery",
+            "year": 1902,
+            "pages": 256,
+            "_formatted": {
+              "id": "13",
+              "title": "The Hound of the Baskervilles",
+              "author": "Arthur Conan Doyle",
+              "genre": "mystery",
+              "year": "1902",
+              "pages": "256"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "14",
+            "title": "The Moonstone",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1868,
+            "pages": 528,
+            "_formatted": {
+              "id": "14",
+              "title": "The Moonstone",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1868",
+              "pages": "528"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "15",
+            "title": "The Murder of Roger Ackroyd",
+            "author": "Agatha Christie",
+            "genre": "mystery",
+            "year": 1926,
+            "pages": 312,
+            "_formatted": {
+              "id": "15",
+              "title": "The Murder of Roger Ackroyd",
+              "author": "Agatha Christie",
+              "genre": "mystery",
+              "year": "1926",
+              "pages": "312"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "16",
+            "title": "The Maltese Falcon",
+            "author": "Dashiell Hammett",
+            "genre": "mystery",
+            "year": 1930,
+            "pages": 217,
+            "_formatted": {
+              "id": "16",
+              "title": "The Maltese Falcon",
+              "author": "Dashiell Hammett",
+              "genre": "mystery",
+              "year": "1930",
+              "pages": "217"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "17",
+            "title": "The Woman in White",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1859,
+            "pages": 720,
+            "_formatted": {
+              "id": "17",
+              "title": "The Woman in White",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1859",
+              "pages": "720"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "18",
+            "title": "The Hobbit",
+            "author": "J. R. R. Tolkien",
+            "genre": "fantasy",
+            "year": 1937,
+            "pages": 310,
+            "_formatted": {
+              "id": "18",
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": "1937",
+              "pages": "310"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "19",
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "_formatted": {
+              "id": "19",
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "183"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "20",
+            "title": "The Last Unicorn",
+            "author": "Peter S. Beagle",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 248,
+            "_formatted": {
+              "id": "20",
+              "title": "The Last Unicorn",
+              "author": "Peter S. Beagle",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "248"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "21",
+            "title": "Alice in Wonderland",
+            "author": "Lewis Carroll",
+            "genre": "fantasy",
+            "year": 1865,
+            "pages": 96,
+            "_formatted": {
+              "id": "21",
+              "title": "Alice in Wonderland",
+              "author": "Lewis Carroll",
+              "genre": "fantasy",
+              "year": "1865",
+              "pages": "96"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "22",
+            "title": "The Wonderful Wizard of Oz",
+            "author": "L. Frank Baum",
+            "genre": "fantasy",
+            "year": 1900,
+            "pages": 154,
+            "_formatted": {
+              "id": "22",
+              "title": "The Wonderful Wizard of Oz",
+              "author": "L. Frank Baum",
+              "genre": "fantasy",
+              "year": "1900",
+              "pages": "154"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "23",
+            "title": "Treasure Island",
+            "author": "Robert Louis Stevenson",
+            "genre": "classic",
+            "year": 1883,
+            "pages": 292,
+            "_formatted": {
+              "id": "23",
+              "title": "Treasure Island",
+              "author": "Robert Louis Stevenson",
+              "genre": "classic",
+              "year": "1883",
+              "pages": "292"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "24",
+            "title": "Dracula",
+            "author": "Bram Stoker",
+            "genre": "classic",
+            "year": 1897,
+            "pages": 418,
+            "_formatted": {
+              "id": "24",
+              "title": "Dracula",
+              "author": "Bram Stoker",
+              "genre": "classic",
+              "year": "1897",
+              "pages": "418"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 1,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 24,
+        "requestUid": "01a23d17-097a-7c11-89f2-26c3d2314d9c"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "xylophonequartz",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [],
+        "query": "xylophonequartz",
+        "processingTimeMs": 3,
+        "hitsPerPage": 20,
+        "page": 1,
+        "totalPages": 0,
+        "totalHits": 0,
+        "requestUid": "01a23d17-0988-7f32-a31b-3dd0f2c80f9d"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "genre = \"mystery\"",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "13",
+            "title": "The Hound of the Baskervilles",
+            "author": "Arthur Conan Doyle",
+            "genre": "mystery",
+            "year": 1902,
+            "pages": 256,
+            "_formatted": {
+              "id": "13",
+              "title": "The Hound of the Baskervilles",
+              "author": "Arthur Conan Doyle",
+              "genre": "mystery",
+              "year": "1902",
+              "pages": "256"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "14",
+            "title": "The Moonstone",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1868,
+            "pages": 528,
+            "_formatted": {
+              "id": "14",
+              "title": "The Moonstone",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1868",
+              "pages": "528"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "15",
+            "title": "The Murder of Roger Ackroyd",
+            "author": "Agatha Christie",
+            "genre": "mystery",
+            "year": 1926,
+            "pages": 312,
+            "_formatted": {
+              "id": "15",
+              "title": "The Murder of Roger Ackroyd",
+              "author": "Agatha Christie",
+              "genre": "mystery",
+              "year": "1926",
+              "pages": "312"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "16",
+            "title": "The Maltese Falcon",
+            "author": "Dashiell Hammett",
+            "genre": "mystery",
+            "year": 1930,
+            "pages": 217,
+            "_formatted": {
+              "id": "16",
+              "title": "The Maltese Falcon",
+              "author": "Dashiell Hammett",
+              "genre": "mystery",
+              "year": "1930",
+              "pages": "217"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "17",
+            "title": "The Woman in White",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1859,
+            "pages": 720,
+            "_formatted": {
+              "id": "17",
+              "title": "The Woman in White",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1859",
+              "pages": "720"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 5,
+        "requestUid": "01a23d17-09b3-7bc3-9499-03c14168feda"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "genre IN [\"fantasy\", \"mystery\"]",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "13",
+            "title": "The Hound of the Baskervilles",
+            "author": "Arthur Conan Doyle",
+            "genre": "mystery",
+            "year": 1902,
+            "pages": 256,
+            "_formatted": {
+              "id": "13",
+              "title": "The Hound of the Baskervilles",
+              "author": "Arthur Conan Doyle",
+              "genre": "mystery",
+              "year": "1902",
+              "pages": "256"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "14",
+            "title": "The Moonstone",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1868,
+            "pages": 528,
+            "_formatted": {
+              "id": "14",
+              "title": "The Moonstone",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1868",
+              "pages": "528"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "15",
+            "title": "The Murder of Roger Ackroyd",
+            "author": "Agatha Christie",
+            "genre": "mystery",
+            "year": 1926,
+            "pages": 312,
+            "_formatted": {
+              "id": "15",
+              "title": "The Murder of Roger Ackroyd",
+              "author": "Agatha Christie",
+              "genre": "mystery",
+              "year": "1926",
+              "pages": "312"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "16",
+            "title": "The Maltese Falcon",
+            "author": "Dashiell Hammett",
+            "genre": "mystery",
+            "year": 1930,
+            "pages": 217,
+            "_formatted": {
+              "id": "16",
+              "title": "The Maltese Falcon",
+              "author": "Dashiell Hammett",
+              "genre": "mystery",
+              "year": "1930",
+              "pages": "217"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "17",
+            "title": "The Woman in White",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1859,
+            "pages": 720,
+            "_formatted": {
+              "id": "17",
+              "title": "The Woman in White",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1859",
+              "pages": "720"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "18",
+            "title": "The Hobbit",
+            "author": "J. R. R. Tolkien",
+            "genre": "fantasy",
+            "year": 1937,
+            "pages": 310,
+            "_formatted": {
+              "id": "18",
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": "1937",
+              "pages": "310"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "19",
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "_formatted": {
+              "id": "19",
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "183"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "20",
+            "title": "The Last Unicorn",
+            "author": "Peter S. Beagle",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 248,
+            "_formatted": {
+              "id": "20",
+              "title": "The Last Unicorn",
+              "author": "Peter S. Beagle",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "248"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "21",
+            "title": "Alice in Wonderland",
+            "author": "Lewis Carroll",
+            "genre": "fantasy",
+            "year": 1865,
+            "pages": 96,
+            "_formatted": {
+              "id": "21",
+              "title": "Alice in Wonderland",
+              "author": "Lewis Carroll",
+              "genre": "fantasy",
+              "year": "1865",
+              "pages": "96"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "22",
+            "title": "The Wonderful Wizard of Oz",
+            "author": "L. Frank Baum",
+            "genre": "fantasy",
+            "year": 1900,
+            "pages": 154,
+            "_formatted": {
+              "id": "22",
+              "title": "The Wonderful Wizard of Oz",
+              "author": "L. Frank Baum",
+              "genre": "fantasy",
+              "year": "1900",
+              "pages": "154"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 10,
+        "requestUid": "01a23d17-09be-7252-b2f6-a577c87c73db"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "(year >= 1900 AND year < 1950)",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "13",
+            "title": "The Hound of the Baskervilles",
+            "author": "Arthur Conan Doyle",
+            "genre": "mystery",
+            "year": 1902,
+            "pages": 256,
+            "_formatted": {
+              "id": "13",
+              "title": "The Hound of the Baskervilles",
+              "author": "Arthur Conan Doyle",
+              "genre": "mystery",
+              "year": "1902",
+              "pages": "256"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "15",
+            "title": "The Murder of Roger Ackroyd",
+            "author": "Agatha Christie",
+            "genre": "mystery",
+            "year": 1926,
+            "pages": 312,
+            "_formatted": {
+              "id": "15",
+              "title": "The Murder of Roger Ackroyd",
+              "author": "Agatha Christie",
+              "genre": "mystery",
+              "year": "1926",
+              "pages": "312"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "16",
+            "title": "The Maltese Falcon",
+            "author": "Dashiell Hammett",
+            "genre": "mystery",
+            "year": 1930,
+            "pages": 217,
+            "_formatted": {
+              "id": "16",
+              "title": "The Maltese Falcon",
+              "author": "Dashiell Hammett",
+              "genre": "mystery",
+              "year": "1930",
+              "pages": "217"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "18",
+            "title": "The Hobbit",
+            "author": "J. R. R. Tolkien",
+            "genre": "fantasy",
+            "year": 1937,
+            "pages": 310,
+            "_formatted": {
+              "id": "18",
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": "1937",
+              "pages": "310"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "22",
+            "title": "The Wonderful Wizard of Oz",
+            "author": "L. Frank Baum",
+            "genre": "fantasy",
+            "year": 1900,
+            "pages": 154,
+            "_formatted": {
+              "id": "22",
+              "title": "The Wonderful Wizard of Oz",
+              "author": "L. Frank Baum",
+              "genre": "fantasy",
+              "year": "1900",
+              "pages": "154"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 5,
+        "requestUid": "01a23d17-09c5-7e20-931f-3ccd5211502a"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "(author = \"H. G. Wells\" OR pages > 700)",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "5",
+            "title": "The Time Machine",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1895,
+            "pages": 118,
+            "_formatted": {
+              "id": "5",
+              "title": "The Time Machine",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": "1895",
+              "pages": "118"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "6",
+            "title": "The War of the Worlds",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1898,
+            "pages": 192,
+            "_formatted": {
+              "id": "6",
+              "title": "The War of the Worlds",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": "1898",
+              "pages": "192"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "10",
+            "title": "Middlemarch",
+            "author": "George Eliot",
+            "genre": "classic",
+            "year": 1871,
+            "pages": 880,
+            "_formatted": {
+              "id": "10",
+              "title": "Middlemarch",
+              "author": "George Eliot",
+              "genre": "classic",
+              "year": "1871",
+              "pages": "880"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "17",
+            "title": "The Woman in White",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1859,
+            "pages": 720,
+            "_formatted": {
+              "id": "17",
+              "title": "The Woman in White",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1859",
+              "pages": "720"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 4,
+        "requestUid": "01a23d17-09cc-7ac1-b231-2deacf53d0ed"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "(genre = \"classic\" AND NOT (author = \"Charles Dickens\"))",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "7",
+            "title": "Frankenstein",
+            "author": "Mary Shelley",
+            "genre": "classic",
+            "year": 1818,
+            "pages": 280,
+            "_formatted": {
+              "id": "7",
+              "title": "Frankenstein",
+              "author": "Mary Shelley",
+              "genre": "classic",
+              "year": "1818",
+              "pages": "280"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "8",
+            "title": "Pride and Prejudice",
+            "author": "Jane Austen",
+            "genre": "classic",
+            "year": 1813,
+            "pages": 432,
+            "_formatted": {
+              "id": "8",
+              "title": "Pride and Prejudice",
+              "author": "Jane Austen",
+              "genre": "classic",
+              "year": "1813",
+              "pages": "432"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "9",
+            "title": "Moby Dick",
+            "author": "Herman Melville",
+            "genre": "classic",
+            "year": 1851,
+            "pages": 635,
+            "_formatted": {
+              "id": "9",
+              "title": "Moby Dick",
+              "author": "Herman Melville",
+              "genre": "classic",
+              "year": "1851",
+              "pages": "635"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "10",
+            "title": "Middlemarch",
+            "author": "George Eliot",
+            "genre": "classic",
+            "year": 1871,
+            "pages": 880,
+            "_formatted": {
+              "id": "10",
+              "title": "Middlemarch",
+              "author": "George Eliot",
+              "genre": "classic",
+              "year": "1871",
+              "pages": "880"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "23",
+            "title": "Treasure Island",
+            "author": "Robert Louis Stevenson",
+            "genre": "classic",
+            "year": 1883,
+            "pages": 292,
+            "_formatted": {
+              "id": "23",
+              "title": "Treasure Island",
+              "author": "Robert Louis Stevenson",
+              "genre": "classic",
+              "year": "1883",
+              "pages": "292"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "24",
+            "title": "Dracula",
+            "author": "Bram Stoker",
+            "genre": "classic",
+            "year": 1897,
+            "pages": 418,
+            "_formatted": {
+              "id": "24",
+              "title": "Dracula",
+              "author": "Bram Stoker",
+              "genre": "classic",
+              "year": "1897",
+              "pages": "418"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 6,
+        "requestUid": "01a23d17-09d1-7171-bf73-895234f7cdc2"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "year < 1900",
+        "facets": ["genre"],
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 1
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "5",
+            "title": "The Time Machine",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1895,
+            "pages": 118,
+            "_formatted": {
+              "id": "5",
+              "title": "The Time Machine",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": "1895",
+              "pages": "118"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 1,
+        "page": 1,
+        "totalPages": 13,
+        "totalHits": 13,
+        "facetDistribution": {
+          "genre": {
+            "classic": 8,
+            "fantasy": 1,
+            "mystery": 2,
+            "science-fiction": 2
+          }
+        },
+        "facetStats": {},
+        "requestUid": "01a23d17-09d7-7912-9536-1095c05cdf28"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "genre = \"fantasy\"",
+        "sort": ["pages:asc"],
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "21",
+            "title": "Alice in Wonderland",
+            "author": "Lewis Carroll",
+            "genre": "fantasy",
+            "year": 1865,
+            "pages": 96,
+            "_formatted": {
+              "id": "21",
+              "title": "Alice in Wonderland",
+              "author": "Lewis Carroll",
+              "genre": "fantasy",
+              "year": "1865",
+              "pages": "96"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "22",
+            "title": "The Wonderful Wizard of Oz",
+            "author": "L. Frank Baum",
+            "genre": "fantasy",
+            "year": 1900,
+            "pages": 154,
+            "_formatted": {
+              "id": "22",
+              "title": "The Wonderful Wizard of Oz",
+              "author": "L. Frank Baum",
+              "genre": "fantasy",
+              "year": "1900",
+              "pages": "154"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "19",
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "_formatted": {
+              "id": "19",
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "183"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "20",
+            "title": "The Last Unicorn",
+            "author": "Peter S. Beagle",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 248,
+            "_formatted": {
+              "id": "20",
+              "title": "The Last Unicorn",
+              "author": "Peter S. Beagle",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "248"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "18",
+            "title": "The Hobbit",
+            "author": "J. R. R. Tolkien",
+            "genre": "fantasy",
+            "year": 1937,
+            "pages": 310,
+            "_formatted": {
+              "id": "18",
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": "1937",
+              "pages": "310"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 1,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 5,
+        "requestUid": "01a23d17-09dd-7eb2-b535-90dcf3b11c63"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "genre = \"fantasy\"",
+        "sort": ["pages:desc"],
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 100
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "18",
+            "title": "The Hobbit",
+            "author": "J. R. R. Tolkien",
+            "genre": "fantasy",
+            "year": 1937,
+            "pages": 310,
+            "_formatted": {
+              "id": "18",
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": "1937",
+              "pages": "310"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "20",
+            "title": "The Last Unicorn",
+            "author": "Peter S. Beagle",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 248,
+            "_formatted": {
+              "id": "20",
+              "title": "The Last Unicorn",
+              "author": "Peter S. Beagle",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "248"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "19",
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "_formatted": {
+              "id": "19",
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "183"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "22",
+            "title": "The Wonderful Wizard of Oz",
+            "author": "L. Frank Baum",
+            "genre": "fantasy",
+            "year": 1900,
+            "pages": 154,
+            "_formatted": {
+              "id": "22",
+              "title": "The Wonderful Wizard of Oz",
+              "author": "L. Frank Baum",
+              "genre": "fantasy",
+              "year": "1900",
+              "pages": "154"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "21",
+            "title": "Alice in Wonderland",
+            "author": "Lewis Carroll",
+            "genre": "fantasy",
+            "year": 1865,
+            "pages": 96,
+            "_formatted": {
+              "id": "21",
+              "title": "Alice in Wonderland",
+              "author": "Lewis Carroll",
+              "genre": "fantasy",
+              "year": "1865",
+              "pages": "96"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 100,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 5,
+        "requestUid": "01a23d17-09e4-7ea1-b71a-8334f4c95462"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "sort": ["year:asc"],
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 2,
+        "hitsPerPage": 5
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "11",
+            "title": "Great Expectations",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1861,
+            "pages": 505,
+            "_formatted": {
+              "id": "11",
+              "title": "Great Expectations",
+              "author": "Charles Dickens",
+              "genre": "classic",
+              "year": "1861",
+              "pages": "505"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "21",
+            "title": "Alice in Wonderland",
+            "author": "Lewis Carroll",
+            "genre": "fantasy",
+            "year": 1865,
+            "pages": 96,
+            "_formatted": {
+              "id": "21",
+              "title": "Alice in Wonderland",
+              "author": "Lewis Carroll",
+              "genre": "fantasy",
+              "year": "1865",
+              "pages": "96"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "14",
+            "title": "The Moonstone",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1868,
+            "pages": 528,
+            "_formatted": {
+              "id": "14",
+              "title": "The Moonstone",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1868",
+              "pages": "528"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "10",
+            "title": "Middlemarch",
+            "author": "George Eliot",
+            "genre": "classic",
+            "year": 1871,
+            "pages": 880,
+            "_formatted": {
+              "id": "10",
+              "title": "Middlemarch",
+              "author": "George Eliot",
+              "genre": "classic",
+              "year": "1871",
+              "pages": "880"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "23",
+            "title": "Treasure Island",
+            "author": "Robert Louis Stevenson",
+            "genre": "classic",
+            "year": 1883,
+            "pages": 292,
+            "_formatted": {
+              "id": "23",
+              "title": "Treasure Island",
+              "author": "Robert Louis Stevenson",
+              "genre": "classic",
+              "year": "1883",
+              "pages": "292"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 5,
+        "page": 2,
+        "totalPages": 5,
+        "totalHits": 24,
+        "requestUid": "01a23d17-09ee-7b83-bf8d-ce4ad7e1b1d8"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "Earthsea",
+        "attributesToHighlight": ["title"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "19",
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "_formatted": {
+              "id": "19",
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "183"
+            },
+            "_rankingScore": 0.9393939393939394
+          }
+        ],
+        "query": "Earthsea",
+        "processingTimeMs": 0,
+        "hitsPerPage": 20,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 1,
+        "requestUid": "01a23d17-09f3-74e1-b250-265327cd10b8"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/multi-search",
+      "body": {
+        "queries": [
+          {
+            "indexUid": "books",
+            "q": "Dracula",
+            "attributesToHighlight": ["*"],
+            "highlightPreTag": "",
+            "highlightPostTag": "",
+            "showRankingScore": true,
+            "page": 1,
+            "hitsPerPage": 20
+          },
+          {
+            "indexUid": "books",
+            "q": "Hobbit",
+            "attributesToHighlight": ["*"],
+            "highlightPreTag": "",
+            "highlightPostTag": "",
+            "showRankingScore": true,
+            "page": 1,
+            "hitsPerPage": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "indexUid": "books",
+            "hits": [
+              {
+                "id": "24",
+                "title": "Dracula",
+                "author": "Bram Stoker",
+                "genre": "classic",
+                "year": 1897,
+                "pages": 418,
+                "_formatted": {
+                  "id": "24",
+                  "title": "Dracula",
+                  "author": "Bram Stoker",
+                  "genre": "classic",
+                  "year": "1897",
+                  "pages": "418"
+                },
+                "_rankingScore": 1
+              }
+            ],
+            "query": "Dracula",
+            "processingTimeMs": 0,
+            "hitsPerPage": 20,
+            "page": 1,
+            "totalPages": 1,
+            "totalHits": 1,
+            "requestUid": "01a23d17-0a01-7ef0-99fa-9352a89c6f6b"
+          },
+          {
+            "indexUid": "books",
+            "hits": [
+              {
+                "id": "18",
+                "title": "The Hobbit",
+                "author": "J. R. R. Tolkien",
+                "genre": "fantasy",
+                "year": 1937,
+                "pages": 310,
+                "_formatted": {
+                  "id": "18",
+                  "title": "The Hobbit",
+                  "author": "J. R. R. Tolkien",
+                  "genre": "fantasy",
+                  "year": "1937",
+                  "pages": "310"
+                },
+                "_rankingScore": 0.9621212121212122
+              }
+            ],
+            "query": "Hobbit",
+            "processingTimeMs": 0,
+            "hitsPerPage": 20,
+            "page": 1,
+            "totalPages": 1,
+            "totalHits": 1,
+            "requestUid": "01a23d17-0a01-7ef0-99fa-9352a89c6f6b"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "vector": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.57735, 0, 0, 0, 0, 0, 0,
+          -0.57735, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.57735, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        ],
+        "hybrid": {
+          "embedder": "default",
+          "semanticRatio": 1
+        },
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "3",
+            "title": "Neuromancer",
+            "author": "William Gibson",
+            "genre": "science-fiction",
+            "year": 1984,
+            "pages": 271,
+            "_formatted": {
+              "id": "3",
+              "title": "Neuromancer",
+              "author": "William Gibson",
+              "genre": "science-fiction",
+              "year": "1984",
+              "pages": "271"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "15",
+            "title": "The Murder of Roger Ackroyd",
+            "author": "Agatha Christie",
+            "genre": "mystery",
+            "year": 1926,
+            "pages": 312,
+            "_formatted": {
+              "id": "15",
+              "title": "The Murder of Roger Ackroyd",
+              "author": "Agatha Christie",
+              "genre": "mystery",
+              "year": "1926",
+              "pages": "312"
+            },
+            "_rankingScore": 0.629099428653717
+          },
+          {
+            "id": "5",
+            "title": "The Time Machine",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1895,
+            "pages": 118,
+            "_formatted": {
+              "id": "5",
+              "title": "The Time Machine",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": "1895",
+              "pages": "118"
+            },
+            "_rankingScore": 0.6178511381149292
+          },
+          {
+            "id": "1",
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "genre": "science-fiction",
+            "year": 1965,
+            "pages": 412,
+            "_formatted": {
+              "id": "1",
+              "title": "Dune",
+              "author": "Frank Herbert",
+              "genre": "science-fiction",
+              "year": "1965",
+              "pages": "412"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "2",
+            "title": "Foundation",
+            "author": "Isaac Asimov",
+            "genre": "science-fiction",
+            "year": 1951,
+            "pages": 255,
+            "_formatted": {
+              "id": "2",
+              "title": "Foundation",
+              "author": "Isaac Asimov",
+              "genre": "science-fiction",
+              "year": "1951",
+              "pages": "255"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "4",
+            "title": "The Left Hand of Darkness",
+            "author": "Ursula K. Le Guin",
+            "genre": "science-fiction",
+            "year": 1969,
+            "pages": 304,
+            "_formatted": {
+              "id": "4",
+              "title": "The Left Hand of Darkness",
+              "author": "Ursula K. Le Guin",
+              "genre": "science-fiction",
+              "year": "1969",
+              "pages": "304"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "6",
+            "title": "The War of the Worlds",
+            "author": "H. G. Wells",
+            "genre": "science-fiction",
+            "year": 1898,
+            "pages": 192,
+            "_formatted": {
+              "id": "6",
+              "title": "The War of the Worlds",
+              "author": "H. G. Wells",
+              "genre": "science-fiction",
+              "year": "1898",
+              "pages": "192"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "7",
+            "title": "Frankenstein",
+            "author": "Mary Shelley",
+            "genre": "classic",
+            "year": 1818,
+            "pages": 280,
+            "_formatted": {
+              "id": "7",
+              "title": "Frankenstein",
+              "author": "Mary Shelley",
+              "genre": "classic",
+              "year": "1818",
+              "pages": "280"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "8",
+            "title": "Pride and Prejudice",
+            "author": "Jane Austen",
+            "genre": "classic",
+            "year": 1813,
+            "pages": 432,
+            "_formatted": {
+              "id": "8",
+              "title": "Pride and Prejudice",
+              "author": "Jane Austen",
+              "genre": "classic",
+              "year": "1813",
+              "pages": "432"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "9",
+            "title": "Moby Dick",
+            "author": "Herman Melville",
+            "genre": "classic",
+            "year": 1851,
+            "pages": 635,
+            "_formatted": {
+              "id": "9",
+              "title": "Moby Dick",
+              "author": "Herman Melville",
+              "genre": "classic",
+              "year": "1851",
+              "pages": "635"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "10",
+            "title": "Middlemarch",
+            "author": "George Eliot",
+            "genre": "classic",
+            "year": 1871,
+            "pages": 880,
+            "_formatted": {
+              "id": "10",
+              "title": "Middlemarch",
+              "author": "George Eliot",
+              "genre": "classic",
+              "year": "1871",
+              "pages": "880"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "11",
+            "title": "Great Expectations",
+            "author": "Charles Dickens",
+            "genre": "classic",
+            "year": 1861,
+            "pages": 505,
+            "_formatted": {
+              "id": "11",
+              "title": "Great Expectations",
+              "author": "Charles Dickens",
+              "genre": "classic",
+              "year": "1861",
+              "pages": "505"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "13",
+            "title": "The Hound of the Baskervilles",
+            "author": "Arthur Conan Doyle",
+            "genre": "mystery",
+            "year": 1902,
+            "pages": 256,
+            "_formatted": {
+              "id": "13",
+              "title": "The Hound of the Baskervilles",
+              "author": "Arthur Conan Doyle",
+              "genre": "mystery",
+              "year": "1902",
+              "pages": "256"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "14",
+            "title": "The Moonstone",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1868,
+            "pages": 528,
+            "_formatted": {
+              "id": "14",
+              "title": "The Moonstone",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1868",
+              "pages": "528"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "16",
+            "title": "The Maltese Falcon",
+            "author": "Dashiell Hammett",
+            "genre": "mystery",
+            "year": 1930,
+            "pages": 217,
+            "_formatted": {
+              "id": "16",
+              "title": "The Maltese Falcon",
+              "author": "Dashiell Hammett",
+              "genre": "mystery",
+              "year": "1930",
+              "pages": "217"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "17",
+            "title": "The Woman in White",
+            "author": "Wilkie Collins",
+            "genre": "mystery",
+            "year": 1859,
+            "pages": 720,
+            "_formatted": {
+              "id": "17",
+              "title": "The Woman in White",
+              "author": "Wilkie Collins",
+              "genre": "mystery",
+              "year": "1859",
+              "pages": "720"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "18",
+            "title": "The Hobbit",
+            "author": "J. R. R. Tolkien",
+            "genre": "fantasy",
+            "year": 1937,
+            "pages": 310,
+            "_formatted": {
+              "id": "18",
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": "1937",
+              "pages": "310"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "19",
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "_formatted": {
+              "id": "19",
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "183"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "20",
+            "title": "The Last Unicorn",
+            "author": "Peter S. Beagle",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 248,
+            "_formatted": {
+              "id": "20",
+              "title": "The Last Unicorn",
+              "author": "Peter S. Beagle",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "248"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "21",
+            "title": "Alice in Wonderland",
+            "author": "Lewis Carroll",
+            "genre": "fantasy",
+            "year": 1865,
+            "pages": 96,
+            "_formatted": {
+              "id": "21",
+              "title": "Alice in Wonderland",
+              "author": "Lewis Carroll",
+              "genre": "fantasy",
+              "year": "1865",
+              "pages": "96"
+            },
+            "_rankingScore": 0.5
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 1,
+        "hitsPerPage": 20,
+        "page": 1,
+        "totalPages": 2,
+        "totalHits": 24,
+        "requestUid": "01a23d17-0a07-7262-ba94-eb1ae8fc5349",
+        "semanticHitCount": 20
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "",
+        "filter": "genre = \"fantasy\"",
+        "vector": [
+          0, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, -0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, -0.5, 0
+        ],
+        "hybrid": {
+          "embedder": "default",
+          "semanticRatio": 1
+        },
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 3
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "19",
+            "title": "A Wizard of Earthsea",
+            "author": "Ursula K. Le Guin",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 183,
+            "_formatted": {
+              "id": "19",
+              "title": "A Wizard of Earthsea",
+              "author": "Ursula K. Le Guin",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "183"
+            },
+            "_rankingScore": 1
+          },
+          {
+            "id": "18",
+            "title": "The Hobbit",
+            "author": "J. R. R. Tolkien",
+            "genre": "fantasy",
+            "year": 1937,
+            "pages": 310,
+            "_formatted": {
+              "id": "18",
+              "title": "The Hobbit",
+              "author": "J. R. R. Tolkien",
+              "genre": "fantasy",
+              "year": "1937",
+              "pages": "310"
+            },
+            "_rankingScore": 0.5
+          },
+          {
+            "id": "20",
+            "title": "The Last Unicorn",
+            "author": "Peter S. Beagle",
+            "genre": "fantasy",
+            "year": 1968,
+            "pages": 248,
+            "_formatted": {
+              "id": "20",
+              "title": "The Last Unicorn",
+              "author": "Peter S. Beagle",
+              "genre": "fantasy",
+              "year": "1968",
+              "pages": "248"
+            },
+            "_rankingScore": 0.5
+          }
+        ],
+        "query": "",
+        "processingTimeMs": 0,
+        "hitsPerPage": 3,
+        "page": 1,
+        "totalPages": 2,
+        "totalHits": 5,
+        "requestUid": "01a23d17-0a17-79f0-9a72-26d52b5c0c11",
+        "semanticHitCount": 3
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/no-such-index/search",
+      "body": {
+        "q": "x",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 404,
+      "body": {
+        "message": "Index `no-such-index` not found.",
+        "code": "index_not_found",
+        "type": "invalid_request",
+        "link": "https://docs.meilisearch.com/errors#index_not_found"
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/indexes/books/search",
+      "body": {
+        "q": "Dune",
+        "attributesToHighlight": ["*"],
+        "highlightPreTag": "",
+        "highlightPostTag": "",
+        "showRankingScore": true,
+        "page": 1,
+        "hitsPerPage": 20
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "hits": [
+          {
+            "id": "1",
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "genre": "science-fiction",
+            "year": 1965,
+            "pages": 412,
+            "_formatted": {
+              "id": "1",
+              "title": "Dune",
+              "author": "Frank Herbert",
+              "genre": "science-fiction",
+              "year": "1965",
+              "pages": "412"
+            },
+            "_rankingScore": 1
+          }
+        ],
+        "query": "Dune",
+        "processingTimeMs": 0,
+        "hitsPerPage": 20,
+        "page": 1,
+        "totalPages": 1,
+        "totalHits": 1,
+        "requestUid": "01a23d17-0a23-7e01-8f49-b85d35cea1fd"
+      }
+    }
+  }
+]

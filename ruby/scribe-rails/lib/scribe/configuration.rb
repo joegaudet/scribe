@@ -1,0 +1,67 @@
+# frozen_string_literal: true
+
+module Scribe
+  # The settings of the host app. Set them in an initializer with `Scribe.configure`.
+  class Configuration
+    # The command classes, or their names (names load on use, so code reload works).
+    attr_accessor :commands
+    # The current user of a request. A proc of the controller. Scribe ships no auth (ADR 0012).
+    attr_accessor :current_user
+    # The id of a user, as a string, for the log and the token id.
+    attr_accessor :user_id
+    # Token minting (ADR 0002): `keys`, `indexes`, `filter` (a proc of the user), and the
+    # optional `allowed` (a proc of the user, the provider and the index) and `ttl` (seconds).
+    attr_accessor :tokens
+    # The indexes of `POST /search-results`, by name. Each value has `index` (for example a
+    # `Scribe::Search::PostgresIndex`), and the optional policy hooks `allowed` (a proc of the
+    # user; false gives 403) and `filter` (a proc of the user that gives a filter, joined to the
+    # query filter with `and`).
+    attr_accessor :search
+    # The indexers, by name: `Scribe::Indexer` objects. `Scribe::Indexed` and the task
+    # `scribe:reindex` find them here.
+    attr_accessor :indexers
+
+    def initialize
+      @commands = []
+      @current_user = lambda do |controller|
+        controller.respond_to?(:current_user, true) ? controller.send(:current_user) : nil
+      end
+      @user_id = ->(user) { user.respond_to?(:id) ? user.id.to_s : user&.to_s }
+      @tokens = nil
+      @search = {}
+      @indexers = {}
+      @reverters = {}
+    end
+
+    def command_classes
+      Array(commands).map { |command| command.is_a?(String) ? command.constantize : command }
+    end
+
+    def find_command(id)
+      command_classes.find { |command| command.command_id == id }
+    end
+
+    # Registers the reverter of a model name (ADR 0010). A model without one gets a
+    # `Scribe::Reverter` of its Active Record class.
+    def register_reverter(model, reverter)
+      @reverters[model.to_s] = reverter
+    end
+
+    def reverter_for(change)
+      @reverters[change.model] || Reverter.new(change.record_type.constantize)
+    end
+  end
+
+  class << self
+    def config = @config ||= Configuration.new
+
+    def configure
+      yield config
+    end
+
+    # Records one write in the open command (ADR 0010). `before` and `after` are attribute
+    # hashes: no `before` is a create, no `after` is a delete. With no open command (a job, a
+    # console task), it does nothing.
+    def record(instance, before, after) = Log.record(instance, before, after)
+  end
+end

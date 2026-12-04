@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "type": "search-results",
+      "id": "0",
+      "attributes": {
+        "hits": [
+          {
+            "id": "1",
+            "document": {
+              "id": "1",
+              "title": "Dune",
+              "author": "Frank Herbert",
+              "genre": "science-fiction",
+              "year": 1965,
+              "pages": 412
+            },
+            "score": 0.11,
+            "highlights": { "title": [{ "text": "Dune", "match": true }] }
+          }
+        ],
+        "total": 1,
+        "totalExact": true,
+        "page": 1,
+        "perPage": 20,
+        "facets": { "genre": [{ "value": "science-fiction", "count": 1 }] },
+        "tookMs": 3
+      }
+    }
+  ]
+}

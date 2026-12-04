@@ -1,0 +1,40 @@
+[project]
+name = "scribe-fastapi"
+version = "1.0.0"
+description = "Scribe for FastAPI: the command router, the command log with undo, the search route, scoped search keys and indexers."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Joe Gaudet", email = "joe@joegaudet.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.121",
+    "jsonschema>=4.21",
+    "sqlalchemy>=2.0",
+]
+
+[project.urls]
+Homepage = "https://joegaudet.com/scribe/"
+Source = "https://github.com/joegaudet/scribe/tree/main/python/scribe-fastapi"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.17.1",
+    "psycopg[binary]>=3.2",
+    "pytest>=8.3",
+    "uvicorn>=0.30",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scribe_fastapi"]
+
+# The tests and the conformance app stay out of the sdist and the wheel.
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

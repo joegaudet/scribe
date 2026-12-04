@@ -1,0 +1,12 @@
+{
+  "$comment": "scribe-django: the conformance app of tests/conformance on Postgres, with the books index (hybrid strategy). Example: SCRIBE_DJANGO_PG_URL=postgres://postgres:scribe@127.0.0.1:55433/scribe_django.",
+  "name": "django-postgres",
+  "kind": "http",
+  "url": "http://127.0.0.1:4112/scribe",
+  "start": "uv run --frozen python -m tests.conformance.serve",
+  "cwd": "python/scribe-django",
+  "env": { "SCRIBE_CONFORMANCE_DB": "postgres", "PORT": "127.0.0.1:4112" },
+  "requires": ["SCRIBE_DJANGO_PG_URL"],
+  "search": { "features": ["text", "facets", "highlight", "typo", "sort", "filters", "vector"] },
+  "tokens": true
+}

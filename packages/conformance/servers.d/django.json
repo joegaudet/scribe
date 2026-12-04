@@ -1,0 +1,9 @@
+{
+  "$comment": "scribe-django: the conformance app of tests/conformance, on SQLite.",
+  "name": "django",
+  "kind": "http",
+  "url": "http://127.0.0.1:4102/scribe",
+  "start": "uv run --frozen python -m tests.conformance.serve",
+  "cwd": "python/scribe-django",
+  "tokens": true
+}

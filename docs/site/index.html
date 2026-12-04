@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scribe: search and a command palette for Ember</title>
+    <meta
+      name="description"
+      content="Scribe is one search component with providers that you can change, a command palette with undo and history, and command servers for Rails, Django, FastAPI, Next.js, Node and Laravel."
+    />
+    <link rel="canonical" href="https://joegaudet.com/scribe/" />
+    <!-- Link previews (Slack, X, LinkedIn, iMessage). The source of the card is docs/social-card.html. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Scribe" />
+    <meta property="og:title" content="Scribe: search and a command palette for Ember" />
+    <meta
+      property="og:description"
+      content="One search component, eight providers, a command palette with undo, and command servers for six back ends."
+    />
+    <meta property="og:url" content="https://joegaudet.com/scribe/" />
+    <meta property="og:image" content="https://joegaudet.com/scribe/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Scribe: search and a command palette for Ember. One search component, any provider, any back end."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css"
+    />
+    <!-- Code blocks are dark in both schemes, like an editor, so one theme. -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Site">
+      <div class="container">
+        <ul>
+          <li class="brand">
+            <a href="https://joegaudet.com/" class="brand-link"
+              ><img src="logo.svg" alt="" width="28" height="28" /><strong>Scribe</strong></a
+            >
+          </li>
+        </ul>
+        <ul>
+          <li class="wide-only"><a href="#search">Search</a></li>
+          <li class="wide-only"><a href="#palette">Palette</a></li>
+          <li class="wide-only"><a href="#servers">Servers</a></li>
+          <li><a href="guide/">Guide</a></li>
+          <li class="wide-only"><a href="stories/">Stories</a></li>
+          <li><a href="https://github.com/joegaudet/scribe">GitHub</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero-band">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">Scribe</p>
+          <h1>
+            Search and a command palette
+            <span class="gradient-text">for Ember</span>.
+          </h1>
+          <p class="hero-sub">
+            One <code>&lt;Search&gt;</code> component with providers that you can change. A command
+            palette with steps, a preview pane, key bindings, undo and history. Command servers for
+            Rails, Django, FastAPI, Next.js, Node and Laravel, with one protocol and one conformance
+            suite.
+          </p>
+          <div class="hero-actions">
+            <a href="guide/" role="button">Read the guide</a>
+            <a href="https://github.com/joegaudet/scribe" role="button" class="ghost">GitHub</a>
+          </div>
+          <div class="install" role="group" aria-label="Install command" tabindex="0">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>pnpm add @scribe-ts/core @scribe-ts/ember @scribe-ts/palette</code>
+          </div>
+          <p class="install-note">Ember 6.12 or later, Vite and Embroider.</p>
+        </div>
+
+        <div class="live-demo">
+          <iframe
+            src="demo/"
+            title="The Scribe demo: search 212 books, and keep a shelf with the command palette"
+            loading="lazy"
+          ></iframe>
+          <p>
+            The live demo runs on a free Neon project with 212 public-domain books from Project
+            Gutenberg. Change the provider, search by meaning, and press ⌘K. Each visitor has a
+            shelf that you can undo. The shelves go empty each night.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="search">
+        <p class="eyebrow">Search</p>
+        <h2>One component, any provider</h2>
+        <p>
+          <code>&lt;Search&gt;</code> yields its parts: the input, the results, the highlights, the
+          facets, the pages, and the empty and error states. The parts use Joinery components. Each
+          provider is one small package, so one line changes the search engine.
+        </p>
+        <pre><code class="language-handlebars">import { defineIndex, defineScribe } from '@scribe-ts/core'
+import { typesense } from '@scribe-ts/typesense'
+import { Search } from '@scribe-ts/ember'
+
+const books = defineIndex&lt;Book&gt;()({
+  name: 'books',
+  searchable: ['title', 'author'],
+  facets: ['genre'],
+})
+const scribe = defineScribe({ books: typesense({ url, key }) })
+
+&lt;template&gt;
+  &lt;Search @provider={{scribe.books}} @index={{books}} as |s|&gt;
+    &lt;s.Input placeholder="Search books" /&gt;
+    &lt;s.Facets @field="genre" @label="Genre" /&gt;
+    &lt;s.Results as |hit|&gt;
+      &lt;s.Hit&gt;&lt;s.Highlight @hit={{hit}} @field="title" /&gt;&lt;/s.Hit&gt;
+    &lt;/s.Results&gt;
+    &lt;s.Empty /&gt; &lt;s.Error /&gt; &lt;s.Pagination /&gt;
+  &lt;/Search&gt;
+&lt;/template&gt;</code></pre>
+
+        <h3>Eight providers</h3>
+        <ul>
+          <li>
+            <strong>Typesense, Meilisearch, Algolia, Elasticsearch and OpenSearch.</strong> Each
+            adapter calls the REST API of the engine with <code>fetch</code>, with no SDK.
+          </li>
+          <li>
+            <strong>Postgres.</strong> Full-text search with typo matches, BM25 (ParadeDB, or Neon
+            <code>lakebase_text</code>), pgvector, and hybrid search with reciprocal rank fusion.
+            Use a Scribe server, or use PostgREST or the Neon Data API with no server.
+          </li>
+          <li><strong>In the browser.</strong> Orama or MiniSearch, with no network.</li>
+          <li>
+            <strong>Pinecone</strong> for vectors. You give the <code>embed()</code> function.
+          </li>
+        </ul>
+        <p>
+          Each adapter passes one conformance suite, which CI runs against the real engines in
+          Docker. The demo above uses four providers on the same books.
+        </p>
+
+        <h3>Keys stay on the server</h3>
+        <p>
+          A server package mints scoped keys: Algolia secured keys, Typesense scoped keys and
+          Meilisearch tenant tokens. The key holds the filter of your policy, so each user finds
+          only the permitted records. Each adapter also accepts a proxy <code>baseUrl</code>.
+        </p>
+        <p class="more"><a href="guide/">Guide: search</a></p>
+      </section>
+
+      <section id="palette">
+        <p class="eyebrow">Command palette</p>
+        <h2>Commands, keys, steps and undo</h2>
+        <p>
+          Define a command in a module. The <code>{{commandContext}}</code> modifier gives it
+          context from the DOM. ⌘K opens the palette. A command can ask for arguments in steps, with
+          a preview pane. The options of a step come from a function, a search provider or the
+          server.
+        </p>
+        <pre><code class="language-javascript">import { defineCommand } from '@scribe-ts/palette'
+
+export const pin = defineCommand({
+  id: 'note.pin',
+  title: 'Pin the note',
+  keys: ['Mod+P'],   // ⌘P on macOS, Ctrl+P elsewhere
+  needs: ['note'],   // shows only when the context has a note
+  run: ({ context }) =&gt; notes.pin(context.note),
+  undo: (_result, { context }) =&gt; notes.unpin(context.note),
+})</code></pre>
+        <ul>
+          <li>
+            <strong>Sections and ranking:</strong> recent commands first, then the commands of the
+            page, "Go to", search hits and the app commands. A built-in fuzzy scorer ranks them.
+          </li>
+          <li>
+            <strong>Key bindings:</strong> a text field keeps its keys, and each surface of a page
+            has its own keys. If two commands use one key, the command with the most context wins.
+            The cheatsheet shows all keys.
+          </li>
+          <li>
+            <strong>Undo and history:</strong> local commands and server commands go on one undo
+            stack. The history panel shows each entry. If a newer change blocks an undo, the panel
+            shows the cause.
+          </li>
+        </ul>
+        <p class="more"><a href="guide/">Guide: the palette</a></p>
+      </section>
+
+      <section id="servers">
+        <p class="eyebrow">Servers</p>
+        <h2>Your back end, its own idiom</h2>
+        <p>
+          The server lists the permitted commands, gives the options of each step and runs the
+          commands. It logs each write for undo and redo. A long command is a job that the palette
+          polls. The protocol is JSON:API, and one conformance suite checks the six servers over
+          HTTP.
+        </p>
+        <pre><code class="language-ruby"># Rails
+class RenameNote &lt; Scribe::Command
+  id "note.rename"
+  title "Rename the note"
+  needs :note
+  arguments type: "object", properties: { title: { type: "string", maxLength: 80 } }, required: ["title"]
+  undoable
+  policy NotePolicy, :update?
+
+  def call
+    note = Note.find(context["note"])
+    check_version!(note) # If-Match
+    before = note.attributes
+    note.update!(title: arguments["title"])
+    record(note, before, note.attributes)
+    nil
+  end
+end</code></pre>
+        <pre><code class="language-python"># Django (FastAPI has the same decorator)
+@command("note.rename", "Rename the note", needs=["note"], undoable=True,
+         arguments={"type": "object", "properties": {"title": TITLE}, "required": ["title"]})
+def rename(ctx: RunContext) -&gt; None:
+    note = Note.objects.get(pk=ctx.context["note"])
+    check_version(note)
+    before = snapshot(note)
+    note.title = ctx.args["title"]
+    note.version += 1
+    note.save()
+    record(note, before, snapshot(note))</code></pre>
+        <p>
+          Node has <code>defineCommand()</code> with adapters for Express, Fastify, Hono and
+          Next.js. Laravel has a command class and a service provider. Each server also has the
+          Postgres search endpoint, scoped search keys and an indexer for each engine.
+        </p>
+        <p class="more"><a href="guide/">Guide: servers</a></p>
+      </section>
+
+      <section id="install">
+        <p class="eyebrow">Get started</p>
+        <h2>Install</h2>
+        <pre><code class="language-bash">pnpm add @scribe-ts/core @scribe-ts/ember @scribe-ts/palette @scribe-ts/commands-client
+pnpm add @scribe-ts/typesense   # or meilisearch, algolia, elasticsearch, postgres, postgrest, local, pinecone</code></pre>
+        <pre><code class="language-bash">bundle add scribe-rails                    # Rails
+uv add scribe-django                       # Django (or scribe-fastapi)
+composer require joegaudet/scribe-laravel  # Laravel
+pnpm add @scribe-ts/server @scribe-ts/hono # Node (or express, fastify, next)</code></pre>
+        <p class="more"><a href="guide/">Guide: installation</a></p>
+      </section>
+
+      <section id="more">
+        <p class="eyebrow">More</p>
+        <h2>Part of the Ember Workbench</h2>
+        <p>
+          Scribe is the search and command library of the
+          <a href="https://ember-workbench.dev/">Ember Workbench</a>. Its components use
+          <a href="https://joegaudet.com/joinery/">Joinery</a>, its palette runs on a
+          <a href="https://joegaudet.com/switchyard/">Switchyard</a> statechart, and its tests use
+          <a href="https://joegaudet.com/harnessed/">Harnessed</a>.
+        </p>
+        <ul>
+          <li><a href="guide/">Guide</a>: each package, each provider and each server.</li>
+          <li>
+            <a href="stories/">Stories</a>: each component has a story, made with
+            <a href="https://joegaudet.com/jig/">Jig</a>.
+          </li>
+          <li><a href="https://github.com/joegaudet/scribe">Source on GitHub</a>.</li>
+          <li><a href="llms.txt">llms.txt</a>, the rules for AI coding agents.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="container">
+      <small>
+        MIT © Joe Gaudet · <a href="guide/">Guide</a> · <a href="stories/">Stories</a> ·
+        <a href="https://github.com/joegaudet/scribe#readme">README</a>
+      </small>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-ruby.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-handlebars.min.js"></script>
+  </body>
+</html>
