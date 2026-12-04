@@ -1,6 +1,6 @@
 {
   "name": "@scribe-ts/express",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Express adapter for the Scribe server.",
   "license": "MIT",
   "author": "Joe Gaudet <joe@joegaudet.com>",
