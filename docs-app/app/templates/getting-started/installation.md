@@ -1,16 +1,11 @@
 # Installation
 
-Scribe has npm packages, a gem, two Python wheels and a Composer package. Install only the
-parts that your app uses.
-
-## Status
-
-All packages have the same version. The npm packages, the gem, the wheels and the Composer
-package are released together.
+All Scribe packages have the same version and release together. Install only the packages that
+your app uses.
 
 ## The npm packages
 
-Use an Ember app with Ember 6.12 or later and `@glimmer/component` 2 or later.
+The npm packages need Ember 6.12 or later and `@glimmer/component` 2 or later.
 
 | Package                      | Use it for                                                              |
 | ---------------------------- | ----------------------------------------------------------------------- |
@@ -27,8 +22,8 @@ pnpm add @scribe-ts/core @scribe-ts/ember @scribe-ts/palette
 pnpm add -D @scribe-ts/test-support
 ```
 
-`@scribe-ts/ember` has an optional peer dependency, `@warp-drive/core` 5.9 or later. You need
-it only for `pushHits`. Both Ember packages use `@ember-joinery/ember` for their parts.
+`@warp-drive/core` 5.9 or later is an optional peer dependency of `@scribe-ts/ember`.
+`pushHits` works with any store that has a `push()` method. Both Ember packages use `@ember-joinery/ember` for their parts.
 
 Add one package for each search provider:
 
@@ -45,9 +40,8 @@ Add one package for each search provider:
 
 ## The Node server
 
-`@scribe-ts/server` is the command server for Node. It has the commands, the log, the search
-route, the scoped key route and the indexers. It needs no web framework. Add a host adapter for
-your framework:
+`@scribe-ts/server` is the command server for Node. It needs no web framework. Add the host
+adapter for your framework:
 
 | Framework | Package              | Peer dependency |
 | --------- | -------------------- | --------------- |
@@ -60,12 +54,11 @@ your framework:
 pnpm add @scribe-ts/server @scribe-ts/express
 ```
 
-`pg` 8 or later is an optional peer dependency of `@scribe-ts/server`. Add it when you use
-`postgresStore` or `postgresSearch`.
+For `postgresStore` or `postgresSearch`, add `pg` 8 or later. It is an optional peer dependency.
 
 ## The Rails gem
 
-The gem is `scribe-rails`. It needs Ruby 3.3 or later, and Rails 7.1 or later (below 9).
+`scribe-rails` needs Ruby 3.3 or later, and Rails 7.1 or later (below 9).
 
 ```ruby
 # Gemfile
@@ -74,7 +67,7 @@ gem "scribe-rails"
 
 ## The Python wheels
 
-There are two wheels. Both need Python 3.11 or later.
+Both wheels need Python 3.11 or later.
 
 | Wheel            | Needs                                           |
 | ---------------- | ----------------------------------------------- |
@@ -86,12 +79,12 @@ pip install scribe-django
 pip install scribe-fastapi
 ```
 
-The Postgres search of both wheels uses the `psycopg` 3 driver. Install it in your app.
+For Postgres search, install the `psycopg` 3 driver in your app.
 
 ## The Composer package
 
-The package is `joegaudet/scribe-laravel`. It needs PHP 8.2 or later and Laravel 11 or 12.
-It is not `knuckleswtf/scribe`.
+`joegaudet/scribe-laravel` needs PHP 8.2 or later and Laravel 11 or 12. It is not
+`knuckleswtf/scribe`.
 
 ```bash
 composer require joegaudet/scribe-laravel
@@ -99,4 +92,4 @@ composer require joegaudet/scribe-laravel
 
 ## The next step
 
-Follow the [quick start](quick-start.md) to build a search box and a palette.
+Build a search box and a palette in the [quick start](quick-start.md).

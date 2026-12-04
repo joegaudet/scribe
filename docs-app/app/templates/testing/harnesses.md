@@ -1,12 +1,11 @@
 # Harnesses
 
-Scribe tests use harnesses. A harness is an object that knows the parts of one component. A test
-asks the harness for a value, and it checks the value with a `should` matcher from
-`@harnessed-ts/should`. A test does not query the DOM and does not use `assert.*` or
-`expect(...)`.
+Scribe tests use harnesses. A harness knows the parts of one component. A test asks the harness
+for a value and checks it with a `should` matcher of `@harnessed-ts/should`. Do not query the
+DOM, and do not use `assert.*` or `expect(...)`.
 
-`@scribe-ts/test-support` has all the harnesses, a fake search provider and a fake command
-server. Each Scribe component has one harness. The harnesses extend `ScribeHarness`.
+`@scribe-ts/test-support` has one harness for each Scribe component, a fake search provider and
+a fake command server.
 
 ```gts
 import { ember } from '@harnessed-ts/ember'
@@ -18,13 +17,13 @@ await search.results.hitCount.should.equal(1)
 await search.results.texts.should.eql(['A Wizard of Earthsea'])
 ```
 
-A method of a harness is also a property that you can chain with `.should`. So
+A harness method is also a property that you can chain with `.should`. So
 `search.results.hitCount.should.equal(1)` calls `hitCount()` and checks the answer.
 
 ## ScribeHarness
 
-`ScribeHarness` is the base of all the harnesses. It has two methods: `state()` gives the
-`data-state` attribute of the host, and `text()` gives the text of the host.
+`ScribeHarness` is the base of all the harnesses. `state()` gives the `data-state` attribute of
+the host, and `text()` gives the text of the host.
 
 `ScribeHarness.at(env, selector)` makes a harness for any element. Use it for an element of your
 own app, for example an `<output>` that shows what a command did:
@@ -37,8 +36,8 @@ await ScribeHarness.at(ember(), testId('outcome')).text.should.equal('note.open 
 
 ## The search harnesses
 
-`SearchHarness` is the harness of `<Search>`. It has one child harness for each part. The
-state of the search is `loading`, `ready` or `error`.
+`SearchHarness` has one child harness for each part of `<Search>`. Its state is `loading`,
+`ready` or `error`.
 
 | Harness                   | Methods and children                                                                            |
 | ------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -62,15 +61,14 @@ state of the search is `loading`, `ready` or `error`.
 | `CheatsheetHarness`   | `sections()`, `shortcuts()`, as `title: keys`.                                                                                                                                          |
 | `HistoryPanelHarness` | `entries()`, `undo()`, `redo()`, `canUndo()`, `refusal()`, `dismiss()`.                                                                                                                 |
 
-The palette is not in the DOM while it is closed. Use `await palette.should.be.absent()`.
+The palette is not in the DOM while it is closed, so use `await palette.should.be.absent()`.
 `PaletteHarness.state` is the state of the palette statechart: `commands`, `loading`, `ready`,
 `loading-more` or `running`.
 
 ## FakeSearchProvider
 
 `FakeSearchProvider` is a search provider in memory. It has the whole query model: filters,
-facets, highlights, sort, pages and typo tolerance of one edit. It passes the search suite of
-`@scribe-ts/conformance`. Give it the indexes by name:
+facets, highlights, sort, pages and typo tolerance of one edit. Give it the indexes by name:
 
 ```ts
 const provider = new FakeSearchProvider(
@@ -88,7 +86,7 @@ const provider = new FakeSearchProvider(
 
 The property `queries` has each query that the fake got. Use it to check what a component sent.
 
-This test uses the `failures` option and the harness of the error part:
+This test uses `failures` and the error harness:
 
 ```gts
 import { module, test } from 'qunit'
@@ -129,11 +127,10 @@ module('Search errors', function (hooks) {
 
 ## FakeCommandServer
 
-`FakeCommandServer` is a command server in memory. It speaks the
+`FakeCommandServer` is a command server in memory for the
 [command protocol](../servers/protocol.md). Its `fetch` takes a `Request` and gives a
-`Response`, so you give it to the commands client in place of the network.
-`conformanceApp()` gives the notes app of the protocol: the commands `nav.home`, `note.create`,
-`note.rename`, `note.delete`, `note.open`, `note.export` and `admin.purge`.
+`Response`, so give it to the commands client in place of the network. `conformanceApp()` gives
+the notes app of the [conformance suite](conformance.md).
 
 ```ts
 import { createCommandsClient } from '@scribe-ts/commands-client'
@@ -147,10 +144,10 @@ const client = createCommandsClient({
 })
 ```
 
-You can also write your own app. `FakeServerConfig` has `commands` (each with `run`, which gives
-a result or a `job` of steps), `seed(store)`, `scopeOf`, `mount`, `testRoutes`, `defaultUser`,
+To write your own app, use `FakeServerConfig`. It has `commands` (each with `run`, which gives a
+result or a `job` of steps), `seed(store)`, `scopeOf`, `mount`, `testRoutes`, `defaultUser`,
 `search` and `tokens`. `server.reset()` puts the store and the log back to the seed. With
 `testRoutes: true`, the server reads the header `X-Test-User` and has `POST /test/reset`.
 
-See [server commands](../palette/server-commands.md) and
-[undo and history](../palette/undo-and-history.md) for tests that use the fake server.
+For tests that use the fake server, see [server commands](../palette/server-commands.md) and
+[undo and history](../palette/undo-and-history.md).

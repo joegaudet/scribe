@@ -1,12 +1,12 @@
 # Steps and preview
 
-A command can ask for arguments before it runs. Each argument is a step. A step shows a list of
-options, and the user chooses one. A step can also show a preview pane for the active option.
+A command can ask for arguments before it runs. Each argument is a step: the user chooses one
+option from a list. A step can also show a preview of the active option.
 
 ## Define a step
 
-A step has a `name`, a `title` and `options`. The run gets the chosen value in `args`, under
-the `name`.
+A step has a `name`, a `title` and `options`. `run` gets the chosen value in `args`, under the
+`name`.
 
 ```ts
 import { defineCommand, type OptionLoader } from '@scribe-ts/palette'
@@ -42,12 +42,11 @@ export const paint = defineCommand({
 })
 ```
 
-A loader gets the typed text and a page object. The page object has the `cursor` of the page
-(`null` for the first page) and a `signal`. The loader gives `options` and `next`. `next` is
-the cursor of the next page, or `null` on the last page.
+A loader gets the typed text and a page object with `cursor` (`null` for the first page) and
+`signal`. It gives `options` and `next`: the cursor of the next page, or `null` on the last page.
 
-An option has a `label` and a `value`. It can also have a `description`, a short `kind` label
-and `preview` data.
+An option has a `label` and a `value`, and can have a `description`, a short `kind` label and
+`preview` data.
 
 ## Take the options from a search provider
 
@@ -69,33 +68,31 @@ export const readBook = defineCommand({
 })
 ```
 
-By default, the label of an option is the `title` of the document, or else its `name`, or
-else its id. The value is the id of the hit. The preview is a copy of the document. The option
-`toOption` makes the option of a hit in another way. The default `perPage` is 20.
+By default, the option label is the `title` of the document, else its `name`, else its id. The
+value is the hit id, and the preview is a copy of the document. Use `toOption` to make options
+in another way. The default `perPage` is 20.
 
 ## Several steps
 
-A command can have more than one step. The palette shows the steps in order. After the last
-step, the command runs.
+The palette shows the steps in order, and runs the command after the last step.
 
 - Enter on an option goes to the next step, or runs the command.
-- Escape goes back one step. At the first step, it goes back to the command list.
+- Escape goes back one step, or from the first step to the command list.
 - Typed text filters the options of the current step.
 - The "Show more" button loads the next page of options.
 
-The states of the palette are `closed`, `commands`, `loading`, `ready`, `loading-more` and
-`running`. The attribute `data-state` of the palette shows the state.
+The palette states are `closed`, `commands`, `loading`, `ready`, `loading-more` and `running`.
+The `data-state` attribute of the palette shows the state.
 
 ## The preview pane
 
-A step with `preview: true` shows a pane next to the list. The pane shows the `preview` object
-of the active option. The arrow keys change the active option, and the pane follows. A value
-that is not text shows as JSON.
+A step with `preview: true` shows a pane next to the list, with the `preview` object of the
+active option. The pane follows the arrow keys. A value that is not text shows as JSON.
 
 ## Test a step
 
 `PaletteHarness` has `stepTitle`, `labels`, `choose` and `showMore`. `h.preview` is the harness
-of the preview pane. Its `fields` are the strings `name: value`.
+of the preview pane. Its `fields` are `name: value` strings.
 
 ```gts
 import { module, test } from 'qunit'

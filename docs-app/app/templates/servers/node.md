@@ -1,12 +1,10 @@
 # Node
 
-`@scribe-ts/server` is the command server for Node. It has no web framework. It speaks the
+`@scribe-ts/server` is the command server for Node. It uses no web framework. It uses the
 [command protocol](protocol.md) on the Web `Request` and `Response`. A host adapter connects it
 to Express, Fastify, Hono or Next.js.
 
 ## Create the server
-
-`createServer` takes the commands, the log store and a function that gives the user.
 
 ```ts
 import { createServer, defineCommand, memoryStore, record } from '@scribe-ts/server'
@@ -37,9 +35,8 @@ export const server = createServer({
 })
 ```
 
-`defineCommand` here comes from `@scribe-ts/server`. It is not the function of
-`@scribe-ts/palette`. Both functions check the `id`. This one also refuses a command that has
-both `run` and `job`.
+This `defineCommand` comes from `@scribe-ts/server`, not from `@scribe-ts/palette`. Both check
+the `id`. This one also refuses a command that has both `run` and `job`.
 
 | Config option | Meaning                                                                     |
 | ------------- | --------------------------------------------------------------------------- |
@@ -57,9 +54,9 @@ A command has `id`, `title`, `section`, `aliases`, `keys`, `needs`, `arguments` 
 `steps`, `undoable`, `allowed`, `options`, `run` and `job`. The server checks the arguments with
 Ajv before the command runs.
 
-A step is `{ name, title, source: 'server' | 'search' | 'schema', index?, preview? }`. With the
-source `server`, the `options` hook of the command gives all options for the typed text. The
-server cuts them into pages.
+A step is `{ name, title, source: 'server' | 'search' | 'schema', index?, preview? }`. For the
+source `server`, the `options` hook gives all options for the typed text. The server cuts them
+into pages.
 
 ```ts
 defineCommand({
@@ -83,8 +80,7 @@ defineCommand({
 
 ## Mount it on a host
 
-Each adapter serves the Scribe routes. Each also has a write wrapper for the routes of your
-own app.
+Each adapter serves the Scribe routes and has a write wrapper for the routes of your app.
 
 ### Express
 
@@ -97,9 +93,9 @@ app.patch('/notes/:id', express.json(), scribeWrites(server), updateNote)
 app.use(scribeErrors(server))
 ```
 
-`scribeWrites` writes the log row before the answer goes out. The route must send its answer
-with one `res.end()`. `res.json()` and `res.send()` do this. `scribeErrors` turns a
-`StaleError` of a route into 409 `stale`.
+`scribeWrites` writes the log row before the answer goes out. So the route must send its answer
+with one `res.end()`, as `res.json()` and `res.send()` do. `scribeErrors` changes a `StaleError`
+of a route into 409 `stale`.
 
 ### Fastify
 
@@ -115,8 +111,8 @@ await app.register(async scope => {
 })
 ```
 
-The `scribe` plugin has the option `mount` (default `/scribe`). `scribeWrites` adds hooks to
-the scope that registers it. It also sets an error handler for `StaleError`.
+The `scribe` plugin has the option `mount` (default `/scribe`). `scribeWrites` adds hooks and a
+`StaleError` handler to the scope that registers it.
 
 ### Hono
 
@@ -131,8 +127,8 @@ app.patch('/notes/:id', scribeWrites(server), updateNote)
 
 ### Next.js
 
-Use the Node.js runtime. `record()` uses `AsyncLocalStorage`. The adapter does not depend on
-`next`.
+Use the Node.js runtime, because `record()` uses `AsyncLocalStorage`. The adapter does not
+depend on `next`.
 
 ```ts
 // app/scribe/[...path]/route.ts
@@ -146,35 +142,33 @@ export const PATCH = logged(server, async request => updateNote(request))
 
 ## The write wrapper and `record()`
 
-A write of your own app joins the log when it carries the `X-Command` header. The wrapper
-opens a command from the headers. Then you call `record(model, before, after)` next to each
-write. `before` is `null` for a create. `after` is `null` for a delete. An update keeps only the
-fields that changed.
+The wrapper opens a command from the [protocol headers](protocol.md). Call
+`record(model, before, after)` next to each write. `before` is `null` for a create, and `after`
+is `null` for a delete. An update keeps only the fields that changed. With no open command, for
+example in a job or a console task, `record()` does nothing.
 
-`record()` does nothing when no command is open, for example in a job or in a console task.
-The wrapper ends the write:
+| Answer status  | The wrapper                                  |
+| -------------- | -------------------------------------------- |
+| 400 or more    | Rolls back the write.                        |
+| Another status | Writes the log row and sets `X-Command-Seq`. |
 
-- A status of 400 or more rolls the write back.
-- Any other status writes the log row and sets `X-Command-Seq`.
-- A retry with the same `X-Command-Client-Id` and user answers the first result.
+Each logged record has a numeric `version` field. Each write adds one to it. In a command,
+`checkVersion(model, row)` throws a `StaleError`, and so 409 `stale`, when `If-Match` names
+another version.
 
-Each logged record has a numeric `version` field. Each write moves it up by one. In a command,
-`checkVersion(model, row)` throws a `StaleError` when `If-Match` names another version. The
-error gives 409 `stale`.
-
-`server.logged(request, handler)` is the wrapper for any host that uses the Web `Request` and
-`Response`. `server.open(request)` gives the parts: `replay`, `run(fn)` and `finish(status,
-body, contentType)`.
+For any host that uses the Web `Request` and `Response`, use `server.logged(request, handler)`.
+`server.open(request)` gives the parts: `replay`, `run(fn)` and
+`finish(status, body, contentType)`.
 
 ## The log tables and the migration
 
-`memoryStore()` keeps the log in memory. It is for tests, demos and one-process hosts. Its
-rollback cannot roll back the writes of your app. So the server reverts the recorded changes
-through the reverters.
+| Store                 | Use                                                                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `memoryStore()`       | Tests, demos and one-process hosts. Its rollback cannot roll back the writes of your app, so the server reverts the changes through the reverters. |
+| `postgresStore(pool)` | Postgres. `pool` is a `pg` pool, or an object with `query()` and `connect()`.                                                                      |
 
-`postgresStore(pool)` keeps the log in Postgres. `pool` is a `pg` pool, or an object with
-`query()` and `connect()`. Run `LOG_MIGRATION` once, or copy
-`packages/server/migrations/0001_scribe_log.sql` into your own migrations.
+For Postgres, run `LOG_MIGRATION` one time, or copy
+`packages/server/migrations/0001_scribe_log.sql` into your migrations.
 
 ```ts
 import pg from 'pg'
@@ -184,8 +178,6 @@ const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
 await pool.query(LOG_MIGRATION)
 const store = postgresStore(pool)
 ```
-
-The migration makes five tables:
 
 | Table             | Content                                                           |
 | ----------------- | ----------------------------------------------------------------- |
@@ -197,7 +189,7 @@ The migration makes five tables:
 
 ## Undo and reverters
 
-Undo and redo write through a reverter of each model. A reverter reads and writes rows with
+Undo and redo write through the reverter of each model. A reverter reads and writes rows with
 the code of your app. The server chooses each new version.
 
 ```ts
@@ -210,8 +202,7 @@ reverters: {
 }
 ```
 
-A command that has `undoable: true` and writes through `record()` can be undone. An undo is
-refused with 409 `stale` when a record is not at its logged version.
+A command can be undone when it has `undoable: true` and writes through `record()`.
 
 ## Jobs
 
@@ -229,16 +220,17 @@ defineCommand({
 })
 ```
 
-The run answers 202. With `jobs: 'background'`, the job starts at once in the process. With
-`jobs: 'poll'`, the server moves the job one step for each `GET` of the run. Use `poll` where
-work after the answer can stop, for example in a serverless function. The runs live in the
-memory of the process.
+The runs are in the memory of the process.
+
+| `jobs`       | The job                                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `background` | Starts at once in the process.                                                                                              |
+| `poll`       | Does one step for each `GET` of the run. Use it where work after the answer can stop, for example in a serverless function. |
 
 ## Policy hooks
 
-The server ships no authentication. The `user` function of the config gives the user. A command
-has the hook `allowed(user, context)`. The catalog lists only the commands that the hook allows.
-A run checks the hook again, and a refusal gives 403.
+The server has no authentication. The `user` function of the config gives the user. The
+command hook `allowed(user, context)` is the [policy hook](protocol.md).
 
 ```ts
 defineCommand({
@@ -251,8 +243,7 @@ defineCommand({
 
 ## The search endpoint
 
-The `search` option serves `POST /search-results`. Each key is the name of an index. A value has
-a `provider`, a `schema` and two optional hooks.
+The `search` option serves `POST /search-results`. Each key is the name of an index.
 
 ```ts
 import { postgresSearch } from '@scribe-ts/server'
@@ -281,15 +272,20 @@ createServer({
 })
 ```
 
-The `provider` is any `SearchProvider`. The `schema` lists the fields that the client can use.
-The server refuses a query on another field. `allowed` gives 403 when it returns `false`. `filter`
-gives a filter that the server joins to the query with `and`. A policy filter can use a
-column that the client `schema` does not have, if the Postgres index lists it in `filterable`. See
-[Postgres search](../search/postgres.md) for `postgresSearch`.
+| Field      | Meaning                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| `provider` | Any `SearchProvider`. See [Postgres search](../search/postgres.md) for `postgresSearch`. |
+| `schema`   | The fields that the client can use. The server refuses a query on another field.         |
+| `allowed`  | Optional. `false` gives 403.                                                             |
+| `filter`   | Optional. A policy filter that the server joins to the query with `and`.                 |
+
+A policy filter can use a column that is not in the client `schema`, if the Postgres index
+lists it in `filterable`.
 
 ## Scoped search tokens
 
-The `tokens` option serves `POST /search-tokens` for Typesense, Meilisearch and Algolia.
+The `tokens` option serves `POST /search-tokens`. The
+[protocol page](protocol.md) gives the options.
 
 ```ts
 createServer({
@@ -308,14 +304,10 @@ createServer({
 })
 ```
 
-The `filter` of a token has only `eq` terms, joined with `and`. `ttl` is the life of a token in
-seconds. The default is 3600. `keys` has the search key of each provider. Keep each key on the
-server.
-
 ## Indexers
 
 An indexer sends the records of your app to a search engine. `defineIndexer` takes an engine, a
-function `map` that makes the document of a record, and a `batchSize` (default 100).
+`map` function that makes the document of a record, and a `batchSize` (default 100).
 
 ```ts
 import { defineCommand, defineIndexer, typesenseEngine } from '@scribe-ts/server'
@@ -340,15 +332,13 @@ defineCommand({
 })
 ```
 
-The engines are `typesenseEngine`, `meilisearchEngine`, `algoliaEngine`, `elasticsearchEngine`
-(also for OpenSearch) and `pineconeEngine`. `pineconeEngine` takes the functions `embed` and `text` of
-your app, because Scribe ships no model. The engines use `fetch` and an admin key, so they run only
-on the server.
-
-`reindex(source)` yields the progress from 0 to 1. So it is the `job` of a command. The source
-has `count()` and `batches(size)`, an async iterable of arrays of records.
-
-For Postgres, `tsvectorColumnSql` is the indexer. See [Postgres search](../search/postgres.md).
+- The engines are `typesenseEngine`, `meilisearchEngine`, `algoliaEngine`,
+  `elasticsearchEngine` (also for OpenSearch) and `pineconeEngine`.
+- `pineconeEngine` takes the `embed` and `text` functions of your app. Scribe has no model.
+- The engines use `fetch` and an admin key. Use them only on the server.
+- `reindex(source)` yields the progress from 0 to 1, so it can be the `job` of a command. The
+  source has `count()` and `batches(size)`, an async iterable of arrays of records.
+- For Postgres, `tsvectorColumnSql` is the indexer. See [Postgres search](../search/postgres.md).
 
 ## Test the server
 

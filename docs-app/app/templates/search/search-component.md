@@ -51,22 +51,20 @@ const books = defineIndex<Book>()({
 | `s.Error`      | The error, with a message for each kind, and a "Try again" button.          |
 | `s.state`      | The state: `q`, `hits`, `total`, `page`, `status`, `error` and the actions. |
 
-The schema gives the types. `@field` of `s.Facets` must be a facet of the schema, and
-`@field` of `s.Highlight` must be a field of the document. A wrong name is a type error.
+`@field` of `s.Facets` must be a facet of the schema. `@field` of `s.Highlight` must be a field
+of the document. A wrong name is a type error.
 
 ## The state
 
-While a new request runs, the results keep the last hits and `s.state.status` is `loading`.
-A new request aborts the old request. When the component is destroyed, the last request
-stops.
+While a new request runs, the results keep the last hits and `s.state.status` is `loading`. A
+new request aborts the old request. When Ember destroys the component, the last request stops.
 
-`<Search>` reads its arguments once. To change the provider, the index or `@filter`, render a
-new `<Search>`.
+`<Search>` reads its arguments one time. To change the provider, the index or `@filter`, render
+a new `<Search>`.
 
 ## Tests
 
-`@scribe-ts/test-support` has a harness for each part. Use `SearchHarness` and the
-`@harnessed-ts/should` matchers:
+Use `SearchHarness` and the other [harnesses](../testing/harnesses.md):
 
 ```ts
 const search = new SearchHarness(ember())

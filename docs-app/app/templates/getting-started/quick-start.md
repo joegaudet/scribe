@@ -1,12 +1,12 @@
 # Quick start
 
-This page builds a small book app with a search box and a command palette. It uses the
-in-browser index, so it needs no server.
+This page builds a book app with a search box and a command palette. It uses the in-browser
+index, so it needs no server.
 
 ## Define the provider and the index
 
-`defineIndex` gives the type of a document and the names of the facets. `local` is a search
-provider that keeps the documents in the browser.
+`defineIndex` gives the document type and the facet names. The `local` provider keeps the
+documents in the browser.
 
 ```ts
 import { defineIndex, defineScribe } from '@scribe-ts/core'
@@ -57,8 +57,8 @@ import { books, scribe } from './scribe.ts'
 
 ## Add the palette
 
-A command comes from `defineCommand` of `@scribe-ts/palette`. The `needs` key makes the command
-show only when the page gives a `book`. The modifier `commandContext` gives that value.
+With `needs: ['book']`, the palette shows the command only when the page gives a `book`. The
+`commandContext` modifier gives that value.
 
 ```gts
 import { CommandPalette, PaletteMachine, commandContext, defineCommand } from '@scribe-ts/palette'
@@ -92,8 +92,8 @@ systems. The palette shows the Search section when the user types text.
 
 ## Test the app
 
-Use the harnesses of `@scribe-ts/test-support` and the `should` matchers of
-`@harnessed-ts/should`. A test gives a `FakeSearchProvider` to the same components.
+A test gives a `FakeSearchProvider` to the same components. It checks them with the
+[harnesses](../testing/harnesses.md) and the `should` matchers of `@harnessed-ts/should`.
 
 ```gts
 import { module, test } from 'qunit'

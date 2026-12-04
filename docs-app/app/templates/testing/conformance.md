@@ -1,14 +1,13 @@
 # Conformance
 
-Scribe has two conformance suites in `@scribe-ts/conformance`. The search suite checks search
-adapters. The command suite checks command servers over HTTP, in any language. A new adapter or
-server joins a suite when you add one file. You edit no other file.
+`@scribe-ts/conformance` has two suites. The search suite checks search adapters. The command
+suite checks command servers over HTTP, in any language. To add an adapter or a server to a
+suite, add one file. Do not edit other files.
 
 ## Add a search adapter
 
-A search adapter implements `SearchProvider` of `@scribe-ts/core`. The search suite runs each
-case against each provider of `packages/conformance/suite/providers.d/`. Add one file there. The
-default export is a `ProviderEntry`.
+Add one file to `packages/conformance/suite/providers.d/`. Its default export is a
+`ProviderEntry`. The search suite runs each case against each provider in that folder.
 
 ```ts
 import { local } from '../../../local/src/index.ts'
@@ -31,13 +30,13 @@ export default {
 
 These rules apply:
 
-- `make()` must not call the network. The suite reads `supports` of the provider when it
-  collects the cases.
-- A case runs only when the provider declares each feature of that case. The suite does not
-  skip a case. It does not register it.
-- A file with no default export is a helper module, and the suite does not run it.
-- A real engine needs `requires`, so the suite runs it only where the URL of the engine is set.
-  Unit tests of the adapter use recorded fixtures and the `fetch` option.
+- `make()` must not call the network, because the suite reads `supports` when it collects the
+  cases.
+- The suite registers a case only when the provider declares each feature of that case. So no
+  case shows as skipped.
+- A file with no default export is a helper module. The suite does not run it.
+- A real engine needs `requires`, so the suite runs it only where the engine URL is set. Unit
+  tests of the adapter use recorded fixtures and the `fetch` option.
 - The data set is `BOOKS` and the schema is `BOOKS_SCHEMA`. Each book has a vector `embedding`.
   The vector cases send `semantic.vector`, so no provider needs `embed()` in the suite.
 
@@ -49,8 +48,9 @@ volta run --node 24.11.1 pnpm conformance
 
 ## Add a command server
 
-A command server speaks the [command protocol](../servers/protocol.md). The command suite runs
-each case against each server of `packages/conformance/servers.d/`. Add one JSON file there.
+A command server speaks the [command protocol](../servers/protocol.md). Add one JSON file to
+`packages/conformance/servers.d/`. The command suite runs each case against each server in that
+folder.
 
 ```json
 {
@@ -82,8 +82,8 @@ each case, it calls `POST /test/reset`. At the end, it stops the process group.
 
 ## Ship the conformance app
 
-The suite needs a server with a known state. Each server ships a small app for this. The
-contract of the app is in `docs/protocol.md`. It has:
+Each server ships a small app with a known state for the suite. `docs/protocol.md` has the
+contract of the app. The app has:
 
 - A `note` model with `id`, `title`, `body` and `version`, and three seed rows.
 - The commands `nav.home`, `note.create`, `note.rename`, `note.delete`, `note.open`,
@@ -92,22 +92,22 @@ contract of the app is in `docs/protocol.md`. It has:
   `ada`. `bob` may not run `admin.purge`.
 - The route `POST /test/reset`. It puts the store and the log back to the seed rows.
 
-`X-Test-User` and `POST /test/reset` must exist only in the conformance app. They must not be
-in the package that you release.
+`X-Test-User` and `POST /test/reset` must exist only in the conformance app, not in the package
+that you release.
 
 A server with `search` also has the index `books`, with the `BOOKS` data set. A server in
 another language reads it from `packages/conformance/fixtures/books.json`. A server with
 `tokens` also configures the keys of the protocol for Typesense, Meilisearch and Algolia.
 
 Each server uses a fixed port: Node 4100 (Express), 4105 (Fastify), 4106 (Hono), 4108 (Next.js)
-and 4109 (Postgres); Rails 4101, Django 4102, FastAPI 4103 and Laravel 4104. Two runs of
-`pnpm conformance` at the same time collide on these ports.
+and 4109 (Postgres); Rails 4101, Django 4102, FastAPI 4103 and Laravel 4104. So do not run two
+`pnpm conformance` runs at the same time.
 
 ## The fake server and the suite
 
 `FakeCommandServer` of `@scribe-ts/test-support` has the entry `fake.json`, with the kind
-`in-process`. It is the reference for the protocol. Look at `fake-command-server/` in
-`@scribe-ts/test-support` when the contract is not clear.
+`in-process`. It is the reference for the protocol. When the contract is not clear, read
+`fake-command-server/` in `@scribe-ts/test-support`.
 
-The suite exports its parts. Use them in your own tests: `commandCases`, `searchCases`,
+The suite exports these parts for your own tests: `commandCases`, `searchCases`,
 `searchEndpointCases`, `tokenCases`, `endpointProvider` and `httpClient`.

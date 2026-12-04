@@ -1,12 +1,12 @@
 # Undo and history
 
-The palette keeps an undo stack. It holds local undos and server undos in one list, newest
-first. The history panel shows the list, and it shows why an undo was refused.
+The palette keeps one undo stack for local and server undos, newest first. The history panel
+shows the stack and the reason for each refused undo.
 
 ## The undo stack
 
-Create one `UndoStack`. Give it the commands client when you use server commands. Give it to
-the palette with the `undo` option.
+Create one `UndoStack` and give it to the palette with the `undo` option. For server commands,
+give the stack the commands client.
 
 ```ts
 import { PaletteMachine, UndoStack } from '@scribe-ts/palette'
@@ -24,11 +24,10 @@ After a run, the palette adds entries to the stack:
 
 - A local command with an `undo` function adds a local part. `undo` gets the return value of
   `run` and the context. Redo calls `run` again.
-- A server command that is `undoable` adds a server part, when the run has a scope and a log
-  number.
+- An `undoable` server command adds a server part when the run has a scope and a log number.
 - Parts of the same user action have the same `group` and make one entry.
 
-You can also add an entry yourself with `undo.push({ title, group, local, server })`.
+To add an entry yourself, call `undo.push({ title, group, local, server })`.
 
 ## Undo and redo
 
@@ -37,17 +36,17 @@ await undo.undo() // the newest entry that is not undone
 await undo.redo() // the oldest undone entry above the done ones
 ```
 
-Both methods give `true` when the undo or redo happened, and `false` when it did not. The
-stack has `entries`, `canUndo`, `canRedo`, `busy` and `refusal`. A new action drops the entries
-that the user undid, because the user cannot redo them now.
+Both methods give `true` when the undo or redo happened, else `false`. The stack has `entries`,
+`canUndo`, `canRedo`, `busy` and `refusal`. A new action drops the undone entries, so the user
+cannot redo them after that.
 
-A server part goes to the server. The client finds the history entry of the group with
-`client.findEntry`, and then it calls `client.undo` or `client.redo`. The server reverts all
+For a server part, the client finds the history entry of the group with `client.findEntry`,
+then calls `client.undo` or `client.redo`. The server reverts all
 commands of the group, newest change first.
 
 ## Refusals
 
-The server can refuse an undo. The stack keeps the entry and sets `refusal`. A refusal has a
+When the server refuses an undo, the stack keeps the entry and sets `refusal`. A refusal has a
 `reason`:
 
 | Reason         | Meaning                                                                |
@@ -56,7 +55,7 @@ The server can refuse an undo. The stack keeps the entry and sets `refusal`. A r
 | `not-writable` | The server cannot do it now. For example, the entry is already undone. |
 | `failed`       | A local undo threw an error, or the client failed.                     |
 
-A `stale` refusal has the `actor` that changed the record, and the `version`. Call
+A `stale` refusal also has the `actor` that changed the record and the `version`. Call
 `undo.dismiss()` to clear the refusal.
 
 ## The history panel
@@ -67,14 +66,14 @@ import { HistoryPanel } from '@scribe-ts/palette'
 <template><HistoryPanel @undo={{undo}} /></template>
 ```
 
-The panel shows the entries, newest first, with Undo and Redo buttons. An undone entry shows as
-undone. When the stack has a refusal, the panel shows an alert with a Dismiss button. The text
-comes from `refusalText`. With no entries, the panel says that there is no history.
+The panel shows the entries, newest first, with Undo and Redo buttons, and marks undone
+entries. For a refusal, it shows an alert with the `refusalText` text and a Dismiss button. With
+no entries, it says that there is no history.
 
 ## Test the history panel
 
 `HistoryPanelHarness` has `entries`, `undo`, `redo`, `canUndo`, `refusal` and `dismiss`. This
-test uses a local part and a server part. The fake server logs the server run.
+test uses a local part and a server part that the fake server logs.
 
 ```gts
 import { module, test } from 'qunit'
@@ -159,5 +158,5 @@ module('History panel', function (hooks) {
 
 The server keeps one log row for each command, and one change row for each record that the
 command wrote. A change row has the values before and after, and the versions. An undo checks
-that each record is still at its logged version. If it is not, the undo is refused with 409
+that each record is still at its logged version. If not, the server refuses the undo with 409
 `stale`. See the page of your [server](../servers/protocol.md).

@@ -2,8 +2,8 @@
 
 ## Query params
 
-`searchQueryParams()` links the query, the page and the facet refinements to three query
-params: `q`, `page` and `refine`. A default value is not in the URL.
+`searchQueryParams()` links the query, the page and the facet refinements to the query params
+`q`, `page` and `refine`. The URL does not contain a default value.
 
 ```ts
 import Controller from '@ember/controller'
@@ -27,12 +27,12 @@ export default class BooksController extends Controller {
 ```
 
 Give `this.search.q`, `this.search.page` and `this.search.refinements` to `@q`, `@page` and
-`@refinements` of `<Search>`, and give `this.update` to `@onChange`.
+`@refinements` of `<Search>`. Give `this.update` to `@onChange`.
 
 ## The WarpDrive store
 
-`pushHits(store, type)` gives a function for `@onResult`. It pushes each hit into the store as
-a JSON:API resource. The store is any object with a `push()` method, so WarpDrive is not a
+`pushHits(store, type)` gives an `@onResult` function that pushes each hit into the store as a
+JSON:API resource. The store can be any object with a `push()` method, so WarpDrive is not a
 dependency.
 
 ```gts
@@ -44,4 +44,4 @@ dependency.
 ## No markup
 
 `searchResource(this, { provider, index })` gives the state of `<Search>` with no markup. It
-stops when `this` is destroyed.
+stops when Ember destroys `this`.

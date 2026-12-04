@@ -1,11 +1,10 @@
 # Laravel
 
-`joegaudet/scribe-laravel` is the Scribe command server for Laravel. It is not
-`knuckleswtf/scribe`, the Laravel package that writes API documentation. The two packages have
-a similar name and do different work. Check the name before you run `composer require`.
+`joegaudet/scribe-laravel` is the Scribe command server for Laravel. It needs PHP 8.2 or later
+and Laravel 11 or 12.
 
-The Scribe package has the command catalog, the command log with undo, queued jobs, the search
-route, scoped search keys and indexers. It needs PHP 8.2 or later and Laravel 11 or 12.
+Do not confuse it with `knuckleswtf/scribe`, a Laravel package that writes API documentation.
+Make sure that you have the correct name before you run `composer require`.
 
 ## Install
 
@@ -14,15 +13,15 @@ composer require joegaudet/scribe-laravel
 php artisan migrate
 ```
 
-The service provider loads itself. It adds the routes of the command protocol below `/scribe`.
-It also loads the migration of the log tables.
+The service provider loads itself. It adds the routes of the [command protocol](protocol.md)
+below `/scribe`, and the migration of the log tables.
 
 | Config key          | Default   | Meaning                       |
 | ------------------- | --------- | ----------------------------- |
 | `scribe.path`       | `scribe`  | The mount path of the routes. |
 | `scribe.middleware` | `['api']` | The middleware of the routes. |
 
-Scribe ships no authentication. It takes the user from `$request->user()`. To change this, call
+Scribe has no authentication. It gets the user from `$request->user()`. To change this, call
 `Scribe::resolveUserUsing(fn (Request $request) => ...)`.
 
 ## Commands
@@ -67,15 +66,15 @@ final class RenameNote extends Command
 Scribe::commands([RenameNote::class]);
 ```
 
-A command class has these members: `$id`, `$title`, `$section`, `$aliases`, `$keys`, `$needs`,
-`$steps`, `$undoable` and `$ability`. It has these methods: `arguments()`, `allowed()`,
+A command class has the members `$id`, `$title`, `$section`, `$aliases`, `$keys`, `$needs`,
+`$steps`, `$undoable` and `$ability`. It has the methods `arguments()`, `allowed()`,
 `scope()`, `options()` and `handle()`.
 
 - `arguments()` is a JSON Schema. Scribe checks each run against it with `opis/json-schema`.
-- `handle()` gives the result of the run. For a long command, it gives a queued job.
-- `$steps` is a list of steps. A step is `['name' => ..., 'title' => ..., 'source' => 'server',
-'preview' => true]`. With the source `server`, `options($step, $q, $user)` gives the
-  options. Scribe cuts them into pages.
+- `handle()` gives the result of the run, or a queued job for a long command.
+- `$steps` is a list of steps, for example `['name' => ..., 'title' => ..., 'source' => 'server',
+'preview' => true]`. For the source `server`, `options($step, $q, $user)` gives the options.
+  Scribe cuts them into pages.
 
 ```php
 public array $steps = [['name' => 'note', 'title' => 'Choose a note', 'source' => 'server', 'preview' => true]];
@@ -93,21 +92,19 @@ public function options(string $step, string $q, mixed $user): iterable
 
 ## The write wrapper and `record()`
 
+Use the trait `Scribe\Laravel\Versioned` on a logged model. Each save adds one to `version`.
+
 Call `Scribe::record($model, $before, $after)` next to each write. `$before` is null for a
 create, and `$after` is null for a delete. The `version` field of each side gives the versions.
 Scribe does not use Eloquent observers for the log, because bulk updates skip them. With no
 open command, for example in a job or a console task, `record()` does nothing.
 
-`Scribe::ifMatch($model)` checks the version of the model against `If-Match`. A different
+`Scribe::ifMatch($model)` compares the version of the model with `If-Match`. A different
 version gives 409 `stale`.
 
-Use the trait `Scribe\Laravel\Versioned` on a logged model. Each save moves `version` up by one.
-
-The middleware `scribe.command` is the write wrapper. Put it on the write routes of your own
-app. It reads `X-Command`, `X-Command-Group`, `X-Command-Client-Id` and `If-Match`, and runs the
-route in one transaction. On a 2xx answer, it writes the log row and sets `X-Command-Seq`. On
-another answer, it rolls back the writes and the log. A request without `X-Command` is not
-logged.
+The middleware `scribe.command` is the write wrapper. Put it on the write routes of your app.
+It reads the protocol headers and runs the route in one transaction. A 2xx answer writes the
+log row and sets `X-Command-Seq`. Another answer rolls back the writes and the log.
 
 ```php
 Route::patch('notes/{note}', UpdateNote::class)->middleware('scribe.command');
@@ -115,7 +112,7 @@ Route::patch('notes/{note}', UpdateNote::class)->middleware('scribe.command');
 
 ## The log tables and the migration
 
-`php artisan migrate` runs the migration of the package. It makes three tables:
+`php artisan migrate` runs the migration of the package:
 
 | Table             | Content                                                |
 | ----------------- | ------------------------------------------------------ |
@@ -137,26 +134,24 @@ Scribe::reverter('note', new NoteReverter);
 ## Jobs
 
 `handle()` can give a queued job that uses the trait `Scribe\Laravel\Jobs\TracksRun`. The run
-answers 202 with the status `queued`. Scribe dispatches the job on the queue of your app. The
-job calls `$this->progress(0.5)` and `$this->finish($result)`. A failed job sets the run to
+answers 202 with the status `queued`, and Scribe dispatches the job on the queue of your app.
+The job calls `$this->progress(0.5)` and `$this->finish($result)`. A failed job sets the run to
 `failed`.
 
 ## Policy hooks
 
-A command is allowed when each of these allows the user:
+A command is allowed when each of these [policy hooks](protocol.md) allows the user:
 
 1. The Gate ability in `$ability`, if the command has one. The Gate gets the command and the
    context.
 2. Each closure of `Scribe::authorize(fn ($user, Command $command, array $context) => ...)`.
 3. The method `allowed($user, $context)` of the command.
 
-The catalog lists only the commands that are allowed. A run checks the hooks again.
-
 ## The search endpoint
 
-`POST /search-results` runs the search SQL on the tables that you register. It needs Postgres
-with `pg_trgm`, and `vector` (pgvector) for the `vector` and `hybrid` strategies. The
-strategies are `fts`, `vector` and `hybrid`. The BM25 strategies are only in the Node server.
+`POST /search-results` runs the search SQL on the tables that you register. The strategies are
+`fts`, `vector` and `hybrid`. The BM25 strategies are only in the Node server. It needs
+Postgres with `pg_trgm`, and `vector` (pgvector) for the `vector` and `hybrid` strategies.
 
 ```php
 use Scribe\Laravel\Search\SearchIndex;
@@ -174,16 +169,21 @@ Scribe::searchIndex('books', new SearchIndex(
 ));
 ```
 
-- `searchable` lists the most important field first.
-- A refusal of `allowed`, or of the Gate `ability`, gives 403. The Gate gets the index name.
-- `filter` gives a filter for the user. Scribe joins it to the query filter with `and`.
-- `connection` sets the database connection of an index. The default is the default connection.
-- `SearchIndex::tsvectorColumnSql('books', ['title', 'author'])` gives the SQL of a stored
-  tsvector column with a GIN index. Give its name as `tsvector: 'search'`.
+| Argument     | Meaning                                                                      |
+| ------------ | ---------------------------------------------------------------------------- |
+| `searchable` | The searchable fields, with the most important field first.                  |
+| `allowed`    | `false` gives 403.                                                           |
+| `ability`    | A Gate ability. The Gate gets the index name. A refusal gives 403.           |
+| `filter`     | A filter for the user. Scribe joins it to the query filter with `and`.       |
+| `connection` | The database connection of the index. The default is the default connection. |
+
+`SearchIndex::tsvectorColumnSql('books', ['title', 'author'])` gives the SQL of a stored
+tsvector column with a GIN index. Give its name as `tsvector: 'search'`. It needs no indexer.
 
 ## Scoped search tokens
 
-`POST /search-tokens` mints keys for Typesense, Meilisearch and Algolia.
+`POST /search-tokens` makes keys for Typesense, Meilisearch and Algolia. The
+[protocol page](protocol.md) gives the options.
 
 ```php
 use Scribe\Laravel\Tokens;
@@ -196,8 +196,8 @@ Scribe::tokens(new Tokens(
 ));
 ```
 
-The filter of a token is a list of `field => value` terms, joined with `and`. This differs from
-the filter of a search index. `ttl` is the life of a token in seconds. The default is 3600.
+The token `filter` is a list of `field => value` terms, joined with `and`. It is not the same
+form as the filter of a search index.
 
 ## Indexers
 
@@ -216,18 +216,17 @@ Scribe::indexer('books', new Indexer(
 ));
 ```
 
-- `Scribe::indexer()` adds model hooks. A save upserts the document, and a delete deletes it,
-  after the commit of the transaction.
+- `Scribe::indexer()` adds model hooks. After the commit, a save upserts the document and a
+  delete deletes it.
 - The undo and redo of Scribe write through Eloquent, so they also update the index.
 - `php artisan scribe:reindex [books]` sends all records again, in batches.
-- `reindex()` gives its progress to a closure. In a queued job of a command, that is the job
-  hook: `$indexer->reindex(fn (float $p) => $this->progress($p))`.
+- `reindex()` gives its progress to a closure. In a queued job of a command, use
+  `$indexer->reindex(fn (float $p) => $this->progress($p))`.
 - The engines are `TypesenseEngine`, `MeilisearchEngine`, `AlgoliaEngine`,
-  `ElasticsearchEngine` (also for OpenSearch) and `PineconeEngine`. `PineconeEngine` takes an
-  `embed` closure of your app, because Scribe ships no model.
-- On Postgres, use `SearchIndex::tsvectorColumnSql()`. It needs no indexer.
+  `ElasticsearchEngine` (also for OpenSearch) and `PineconeEngine`.
+- `PineconeEngine` takes an `embed` closure of your app. Scribe has no model.
 
 ## Test the server
 
-The `workbench/` folder of the package is the conformance app of the protocol. The conformance
-suite runs it over HTTP. See [conformance](../testing/conformance.md).
+The `workbench/` folder of the package is the conformance app. See
+[conformance](../testing/conformance.md).

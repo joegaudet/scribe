@@ -1,11 +1,11 @@
 # Commands
 
-A command is one action of the palette. You define it in a module, with `defineCommand`. The
-palette lists the commands that the current page allows.
+A command is one action of the palette. Define it in a module with `defineCommand`. The palette
+lists the commands that the current page allows.
 
-`@scribe-ts/palette` and `@scribe-ts/server` each export a function with the name
-`defineCommand`. They are not the same. This page uses the one of `@scribe-ts/palette`, which
-runs in the browser. [The Node server page](../servers/node.md) uses the other one.
+`@scribe-ts/palette` and `@scribe-ts/server` each export a different `defineCommand`. This page
+uses the browser one of `@scribe-ts/palette`. For the server one, see
+[the Node server page](../servers/node.md).
 
 ## Define a command
 
@@ -23,8 +23,8 @@ export const pin = defineCommand({
 })
 ```
 
-`defineCommand` checks that the `id` starts with a letter and has only letters, digits, dots,
-hyphens and underscores. It returns a frozen copy of the command.
+The `id` must start with a letter and have only letters, digits, dots, hyphens and underscores.
+`defineCommand` checks this and returns a frozen copy.
 
 | Field      | Meaning                                                                                 |
 | ---------- | --------------------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ hyphens and underscores. It returns a frozen copy of the command.
 
 `run` gets one object:
 
-- `args`: the chosen value of each step, by step name. The values are strings.
+- `args`: the chosen value of each step as a string, by step name.
 - `context`: the context values of the page.
 - `signal`: an `AbortSignal`. It aborts when the user closes the palette.
 - `progress(value)`: shows the progress of a long run, from 0 to 1.
@@ -56,8 +56,8 @@ The return value goes to `undo()` and to the `onResult` option of the palette.
 
 ## Give context from the DOM
 
-A command with `needs` shows only when the context has each key. The modifier `commandContext`
-gives context values while its element is in the DOM. Import it from `@scribe-ts/palette`.
+A command with `needs` shows only when the context has each key. The `commandContext` modifier
+of `@scribe-ts/palette` gives context values while its element is in the DOM.
 
 ```gts
 import { commandContext } from '@scribe-ts/palette'
@@ -69,16 +69,14 @@ import { commandContext } from '@scribe-ts/palette'
 </template>
 ```
 
-The values are strings. A value that is `null` or `undefined` is not set. When two elements
-give the same key, the element that is deeper in the DOM wins.
+The values are strings. A `null` or `undefined` value is not set. When two elements give the
+same key, the deeper element wins.
 
-An element with `surface` gives its values and its surface name only while it holds the focus:
+With `surface`, the element gives its values and its surface name only while it holds the focus:
 
 ```gts
 <div {{commandContext surface='editor' note=@note.id}}>…</div>
 ```
-
-A command with `surface: 'editor'` answers its keys only while the focus is inside that element.
 
 ## Sections
 
@@ -92,12 +90,12 @@ The palette groups the list in sections. A lower rank comes first.
 | `search` | Search | 30   |
 | `app`    | App    | 40   |
 
-With no text, the palette shows the recent commands first. With text, it ranks the commands
-with a fuzzy scorer, and then adds the hits of the Search section. A title match is better
-than an alias match, and a recent command gets a higher score.
+With no text, the recent commands come first. With text, a fuzzy scorer ranks the commands,
+and the Search section hits come after them. A title match scores higher than an alias match,
+and a recent command scores higher.
 
-Add sections, or change a title or a rank, with the `sections` option. A section with a known
-`id` replaces the built-in section.
+Use the `sections` option to add a section or to change a title or a rank. A section with a
+built-in `id` replaces the built-in section.
 
 ```ts
 import { PaletteMachine, type Section } from '@scribe-ts/palette'
@@ -107,13 +105,13 @@ const sections: Section[] = [{ id: 'billing', title: 'Billing', rank: 25 }]
 const palette = new PaletteMachine({ commands: [pin], sections })
 ```
 
-A command with a `section` that no section list has still shows. Its title is its id, and it
+A command with an unknown `section` still shows. That section has its id as its title and
 comes after the known sections.
 
 ## Recents and the Search section
 
-`Recents` keeps the ids of the commands that the user ran last, newest first. The default limit
-is 5. Give a `storageKey` to keep them in `localStorage`.
+`Recents` keeps the ids of the last commands that the user ran, newest first. The default
+limit is 5. Give a `storageKey` to keep them in `localStorage`.
 
 ```ts
 import { PaletteMachine, Recents } from '@scribe-ts/palette'
@@ -129,8 +127,8 @@ const palette = new PaletteMachine({
 })
 ```
 
-The Search section runs a search for the typed text, 150 ms after the last key. The option
-`debounce` changes this wait. The option `perPage` of `search` is 5 by default.
+The Search section searches for the typed text 150 ms after the last key. The `debounce`
+option changes this wait. The default `perPage` of `search` is 5.
 
 ## Test a command
 

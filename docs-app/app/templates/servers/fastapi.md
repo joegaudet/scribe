@@ -1,9 +1,7 @@
 # FastAPI
 
-`scribe-fastapi` is the Scribe command server for FastAPI. It has the command router, the
-command log with undo, jobs, the search route, scoped search keys and indexers. The log uses
-SQLAlchemy. It needs Python 3.11 or later, `fastapi`, `sqlalchemy` 2 or later and
-`jsonschema`.
+`scribe-fastapi` is the Scribe command server for FastAPI. The log uses SQLAlchemy. It needs
+Python 3.11 or later, `fastapi`, `sqlalchemy` 2 or later and `jsonschema`.
 
 ## Install
 
@@ -29,7 +27,8 @@ scribe.mount(app, prefix="/scribe")
 | `jobs`            | A job backend. The default runs each job in a background task of FastAPI. |
 | `search`          | The indexes of `POST /search-results`, by name.                           |
 
-`mount()` adds the routes and the error handlers of the write wrapper.
+`mount()` adds the routes of the [command protocol](protocol.md) and the error handlers of the
+write wrapper.
 
 ## Commands
 
@@ -61,7 +60,7 @@ def rename(ctx: RunContext) -> None:
     record(note, before, snapshot(note))
 ```
 
-The decorator takes the `id` and the `title`. It also takes these keyword arguments: `needs`,
+The decorator takes the `id` and the `title`, and these keyword arguments: `needs`,
 `arguments`, `steps`, `undoable`, `section`, `aliases`, `keys`, `allowed`, `options` and
 `scope`. `scope` is a string or a function of the context.
 
@@ -85,7 +84,7 @@ def open_note(ctx: RunContext) -> dict:
 
 ## The write wrapper and `record()`
 
-Each logged model has a `version` column. Each write moves it up by one. Call
+Each logged model has a `version` column. Each write adds one to it. Call
 `record(instance, before, after)` after a flush. `before` is `None` for a create, and `after`
 is `None` for a delete. Scribe does not use ORM events for the log, because bulk updates skip
 them.
@@ -93,9 +92,9 @@ them.
 `record()` adds a change only while a command is open: in a run, or in a host write with the
 `X-Command` header. In a job or a console task, it does nothing.
 
-Host writes that do not go through a Scribe route use the dependency `scribe.write`. It reads
-the headers of the protocol and opens a command. It commits the session when the endpoint
-returns, and rolls back when the endpoint raises an error.
+For host writes outside the Scribe routes, use the dependency `scribe.write`. It reads the
+protocol headers and opens a command. It commits the session when the endpoint returns, and
+rolls back when the endpoint raises an error.
 
 ```python
 from scribe_fastapi import Write
@@ -112,12 +111,11 @@ def rename_note(id: int, title: str = Body(embed=True), write: Write = scribe.wr
 ```
 
 Use `write.session` for the writes of the endpoint. The dependency sets `X-Command-Seq` on the
-answer. A retry with the same `X-Command-Client-Id` and user applies nothing. It answers 200
-with `{"meta": {"seq": n, "retry": true}}`.
+answer. A retry applies nothing. It answers 200 with `{"meta": {"seq": n, "retry": true}}`.
 
 ## The log tables and the migration
 
-`metadata.create_all(engine)` makes three tables. In Alembic, add `metadata` to the target
+`metadata.create_all(engine)` makes these tables. In Alembic, add `metadata` to the target
 metadata of your migration environment.
 
 | Table                   | Content                                                |
@@ -142,8 +140,8 @@ register_reverter(Note, MyNoteReverter())  # version(session, id), revert(sessio
 
 ## Jobs
 
-A command that is a generator function is a job. The run answers 202, and the client polls it.
-The job yields its progress (0 to 1) and returns the result.
+A command that is a generator function is a job. The run answers 202. The job yields its
+progress (0 to 1) and returns the result.
 
 ```python
 @command("note.export", "Export the notes")
@@ -157,9 +155,8 @@ id.
 
 ## Policy hooks
 
-A command has the hook `allowed=fn(user, context)`. The catalog lists only the commands that
-the hook allows. A run checks the hook again. The `user` is the result of your `get_user`
-dependency.
+The [policy hook](protocol.md) of a command is `allowed=fn(user, context)`. The `user` is the
+result of your `get_user` dependency.
 
 ```python
 @command("admin.purge", "Delete all notes", allowed=lambda user, context: user.is_admin)
@@ -193,16 +190,17 @@ scribe = Scribe(
 )
 ```
 
-`allowed` gives 403 when it returns `False`. `filter` gives a filter that the server joins to
-the query filter with `and`. The column of a policy filter must be in `searchable`, `facets` or
-`sortable`. This is why `owner` is in `facets`. `tsvector_column_sql(table, fields)` gives the SQL of a stored
-tsvector column and its GIN index. Run it in a migration. Then give the column as
-`tsvector="search"`.
+`allowed` gives 403 when it returns `False`. The server joins the `filter` of the user to the
+query filter with `and`. The column of a policy filter must be in `searchable`, `facets` or
+`sortable`, so `owner` is in `facets`.
+
+`tsvector_column_sql(table, fields)` gives the SQL of a stored tsvector column and its GIN
+index. Run it in a migration. Then give the column as `tsvector="search"`.
 
 ## Scoped search tokens
 
-Give a `TokenConfig` to `Scribe(tokens=...)` to enable `POST /search-tokens`. It mints a scoped
-key for Typesense, Meilisearch or Algolia.
+Give a `TokenConfig` to `Scribe(tokens=...)` to enable `POST /search-tokens` for Typesense,
+Meilisearch or Algolia. The [protocol page](protocol.md) gives the options.
 
 ```python
 from scribe_fastapi import TokenConfig
@@ -214,9 +212,6 @@ tokens = TokenConfig(
     allowed=lambda user, provider, index: user is not None,
 )
 ```
-
-The `filter` has only `eq` terms, joined with `and`. `ttl` is the life of a token in seconds.
-The default is 3600.
 
 ## Indexers
 
@@ -240,11 +235,9 @@ watch(books, Book, SessionLocal)  # sent after each commit
 reindex(books, SelectSource(SessionLocal, select(Book).order_by(Book.id)))
 ```
 
-`books.reindex(source)` yields its progress, so it is also the job of a command:
-`return (yield from books.reindex(source))`. For Postgres, run the SQL of
-`tsvector_column_sql("books", ["title", "author"])` in a migration.
+`books.reindex(source)` yields its progress, so it can also be the job of a command:
+`return (yield from books.reindex(source))`.
 
 ## Test the server
 
-`tests/conformance` is the conformance app of the protocol. The conformance suite runs it over
-HTTP. See [conformance](../testing/conformance.md).
+`tests/conformance` is the conformance app. See [conformance](../testing/conformance.md).

@@ -1,8 +1,11 @@
 # Postgres search
 
-Scribe can search tables of Postgres, with no search engine. There are two paths. The `postgres`
-adapter calls a Scribe server, and the server runs the SQL. The `postgrest` adapter calls a SQL
-function through PostgREST, for example the Neon Data API.
+Scribe can search Postgres tables with no search engine. There are two adapters:
+
+| Adapter     | Path                                                                   |
+| ----------- | ---------------------------------------------------------------------- |
+| `postgres`  | Calls a Scribe server. The server runs the SQL.                        |
+| `postgrest` | Calls a SQL function through PostgREST, for example the Neon Data API. |
 
 ## The strategies
 
@@ -22,19 +25,17 @@ Only the Node server has all five strategies. Rails, Django, FastAPI and Laravel
 
 ## The fts strategy
 
-Each typed word must match. The last word matches as a prefix, because the user is still
-typing. With typo tolerance on, a word of four letters or more also matches when the
-`pg_trgm` function `word_similarity` is 0.6 or more. The default text search configuration is
-`simple`, which does not reduce words to their stems. The index option `language` changes it.
+Each typed word must match. The last word matches as a prefix. With typo tolerance on, a word of
+four letters or more also matches when the `pg_trgm` function `word_similarity` is 0.6 or more.
+The default `language`, `simple`, does not reduce words to their stems.
 
-Highlights come from `ts_headline`. Facet counts are `GROUP BY` counts over the filtered rows.
 The document of a hit has no vector column and no stored `tsvector` column.
 
 ## Add a stored tsvector column
 
-An `fts` index works with no stored column, but it is slow on a large table. Add a stored
-column and a GIN index. `tsvectorColumnSql` of `@scribe-ts/server` gives the SQL. The first
-field gets the weight `A`, the second `B`, and so on, up to `D`.
+Without a stored column, an `fts` index is slow on a large table. `tsvectorColumnSql` of
+`@scribe-ts/server` gives the SQL for a stored column and a GIN index. The first field gets the
+weight `A`, the second `B`, and so on, up to `D`.
 
 ```ts
 import { tsvectorColumnSql } from '@scribe-ts/server'
@@ -50,15 +51,17 @@ ALTER TABLE "books" ADD COLUMN IF NOT EXISTS "search" tsvector
 CREATE INDEX IF NOT EXISTS "books_search_idx" ON "books" USING gin ("search");
 ```
 
-Run it in a migration. Postgres keeps a generated column up to date, so no trigger is
-necessary. The function also takes `column` (default `search`) and `language` (default
-`simple`). Each name must be a plain lower-case identifier. Then give the column to the index
-as `tsvector: 'search'`. The index uses it when the query searches all the searchable fields.
+Run the SQL in a migration. Postgres updates a generated column, so you do not need a trigger.
+The function also takes `column` (default `search`) and `language` (default `simple`). Each name
+must be a plain lower-case identifier.
+
+Give the column to the index as `tsvector: 'search'`. The index uses it when the query searches
+all the searchable fields.
 
 ## Configure the Node server
 
-`postgresSearch` gives a `SearchProvider` on Postgres tables. Give it to the `search` option of
-`createServer`. The table needs a text column `id`.
+Give `postgresSearch` to the `search` option of `createServer`. The table needs a text column
+`id`.
 
 ```ts
 import pg from 'pg'
@@ -96,15 +99,15 @@ export const server = createServer({
 })
 ```
 
-The `schema` of the server config lists the fields that a client can use. The server refuses a
-query on any other field. The `filter` hook of the server gives a filter for the user. The
-server joins it to the query with `and`. The client cannot remove it.
+| Key      | Meaning                                                                                                       |
+| -------- | ------------------------------------------------------------------------------------------------------------- |
+| `schema` | The fields that a client can use. The server refuses a query on any other field.                              |
+| `filter` | Gives a policy filter for the user. The server joins it to the query with `and`. The client cannot remove it. |
 
-A policy filter can use a column that the client schema does not have, for example `owner`.
-List that column in `filterable` in the `schema` of the Postgres index, as the example does.
-Without it, the Node server answers 422 `invalid-arguments`. The Django and FastAPI servers have
-no `filterable` list. There, the column of a policy filter must be in `searchable`, `facets` or
-`sortable`.
+A policy filter can use a column that is not in the client schema, for example `owner`. The
+Node server answers 422 `invalid-arguments` unless `filterable` of the index `schema` lists
+that column. The Django and FastAPI servers have no `filterable` list. There, put the column in
+`searchable`, `facets` or `sortable`.
 
 ## The options of one Postgres index
 
@@ -127,9 +130,11 @@ CREATE EXTENSION IF NOT EXISTS pg_search;
 CREATE INDEX ON books USING paradedb (id, title, author);
 ```
 
-Then use `strategy: 'bm25-paradedb'`. Neon does not offer `pg_search`. On Neon, use
-`bm25-lakebase`. It needs a stored `tsvector` column and a `lakebase_bm25` index on it. Give
-both names, or the server answers `unsupported`.
+Then use `strategy: 'bm25-paradedb'`.
+
+Neon does not have `pg_search`, so on Neon use `bm25-lakebase`. It needs a stored `tsvector`
+column and a `lakebase_bm25` index on that column. If you do not give both names, the server
+answers `unsupported`.
 
 ```sql
 CREATE INDEX books_search_bm25 ON books USING lakebase_bm25 (search);
@@ -139,19 +144,17 @@ CREATE INDEX books_search_bm25 ON books USING lakebase_bm25 (search);
 { table: 'books', strategy: 'bm25-lakebase', schema, tsvector: 'search', bm25Index: 'books_search_bm25' }
 ```
 
-The `bm25-lakebase` match is the `fts` match. Only the score comes from BM25. The CI of Scribe
-tests `bm25-paradedb` in Docker. It tests `bm25-lakebase` only in a live test that you must enable.
+The Scribe CI tests `bm25-paradedb` in Docker. It tests `bm25-lakebase` only in a live test that
+you must enable.
 
 ## Vectors and hybrid search
 
-The `vector` strategy needs the `vector` extension and a pgvector column. The query gives the
-vector in `semantic.vector`. The `postgres` adapter has no `embed` option, so your page makes
-the vector.
+The `vector` strategy needs the `vector` extension and a pgvector column. Your page makes the
+query vector and gives it in `semantic.vector`.
 
-The `hybrid` strategy runs the keyword search and the vector search. It mixes the two ranked
-lists with RRF. Each list has at most 200 rows, and the RRF constant is 60. The weight of the
-vector list is `semantic.ratio`, and the default is `0.5`. The keyword list has the weight
-`1 - ratio`.
+The `hybrid` strategy mixes the ranked lists of the keyword search and the vector search with
+RRF. Each list has at most 200 rows, and the RRF constant is 60. The vector list has the weight
+`semantic.ratio` (default `0.5`), and the keyword list has the weight `1 - ratio`.
 
 ## Call the server from the browser
 
@@ -167,13 +170,13 @@ export const scribe = defineScribe({
 })
 ```
 
-The `supports` option must match the strategy of the server index. The server gives the error
+Make sure that `supports` matches the strategy of the server index. The server gives the error
 code `unsupported` when a query needs a feature that the strategy does not have.
 
 ## The Data API path
 
-`@scribe-ts/postgrest` needs no Scribe server. It calls the SQL function `scribe_search`
-through PostgREST. Neon calls this service the Data API. Supabase has the same service.
+`@scribe-ts/postgrest` needs no Scribe server. It calls the SQL function `scribe_search` through
+PostgREST. Neon calls this service the Data API. Supabase has the same service.
 
 1. Run `SEARCH_MIGRATION` (also `migrations/0001_scribe_search.sql` in the package). It needs
    the `pg_trgm` extension.
@@ -185,7 +188,7 @@ INSERT INTO scribe_search_indexes (name, table_name, searchable, facets, sortabl
 VALUES ('books', 'books', '{title,author}', '{genre,author}', '{year,pages}');
 ```
 
-The function is `SECURITY INVOKER`. So the row level security of the table applies to each
+The function is `SECURITY INVOKER`, so the row level security of the table applies to each
 user. Send the JWT of the user in the `headers` option.
 
 ```ts
@@ -200,5 +203,5 @@ export const scribe = defineScribe({
 })
 ```
 
-The function has the `fts` strategy only. A query with `semantic` gets the error `unsupported`.
-The `perPage` value is 250 at most. An error with the SQLSTATE `PT404` or `PT422` becomes the HTTP status 404 or 422.
+A query with `semantic` gets the error `unsupported`. The `perPage` value is 250 at most. The
+SQLSTATE `PT404` or `PT422` becomes the HTTP status 404 or 422.

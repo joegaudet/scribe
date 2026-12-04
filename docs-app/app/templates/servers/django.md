@@ -1,12 +1,11 @@
 # Django
 
-`scribe-django` is the Scribe command server for Django. It has the command catalog, the
-command log with undo, jobs, the search view, scoped search keys and indexers. It needs
-Python 3.11 or later, Django 4.2 or later and `jsonschema`.
+`scribe-django` is the Scribe command server for Django. It needs Python 3.11 or later, Django
+4.2 or later and `jsonschema`.
 
 ## Install
 
-Add the app, and mount the routes of the command protocol:
+Add the app, and mount the routes of the [command protocol](protocol.md):
 
 ```python
 INSTALLED_APPS = [..., "scribe_django"]
@@ -14,9 +13,9 @@ INSTALLED_APPS = [..., "scribe_django"]
 urlpatterns = [..., path("scribe/", include("scribe_django.urls"))]
 ```
 
-Run `python manage.py migrate`. The migration makes the log tables.
+Run `python manage.py migrate` to make the log tables.
 
-The views keep the CSRF check of Django. A browser client must send the CSRF token. Give it
+The views keep the CSRF check of Django, so a browser client must send the CSRF token. Give it
 with the `headers` option of the commands client.
 
 ## Commands
@@ -51,19 +50,19 @@ def rename(ctx: RunContext) -> None:
 
 Import the module of your commands in the `ready()` method of an app.
 
-The decorator takes the `id` and the `title`. It also takes these keyword arguments: `needs`,
+The decorator takes the `id` and the `title`, and these keyword arguments: `needs`,
 `arguments`, `steps`, `undoable`, `section`, `aliases`, `keys`, `allowed`, `options` and
 `scope`. `scope` is a string or a function of the context.
 
-The function gets a `RunContext`:
+| `RunContext` field        | Meaning                 |
+| ------------------------- | ----------------------- |
+| `ctx.args`, `ctx.context` | Dictionaries.           |
+| `ctx.user`                | The request user.       |
+| `ctx.actor`               | The user id in the log. |
 
-- `ctx.args` and `ctx.context` are dictionaries.
-- `ctx.user` is the request user.
-- `ctx.actor` is the user id in the log.
-
-A step asks for one argument. Give its options with `options=fn(ctx, step, q)`. The function
-gives a list, or a sliceable query, of dictionaries with `label` and `value`, and optional
-`kind` and `preview`. The server cuts it into pages.
+A step asks for one argument. `options=fn(ctx, step, q)` gives its options: a list, or a
+sliceable query, of dictionaries with `label` and `value`, and optional `kind` and `preview`.
+The server cuts it into pages.
 
 ```python
 @command(
@@ -82,7 +81,7 @@ def open_note(ctx: RunContext) -> dict:
 
 ## The write wrapper and `record()`
 
-Each logged model has a `version` field. Each write moves it up by one. Call
+Each logged model has a `version` field. Each write adds one to it. Call
 `record(instance, before, after)` next to each write. `before` is `None` for a create, and
 `after` is `None` for a delete. Scribe does not use Django signals, because bulk updates skip
 them.
@@ -90,9 +89,9 @@ them.
 `record()` adds a change only while a command is open: in a run, or in a host write with the
 `X-Command` header. In a job or a console task, it does nothing.
 
-Host writes that do not go through a Scribe route use the write wrapper. It reads the headers
-of the protocol, opens a command, and runs the view in one transaction. An answer with a status
-of 400 or more rolls back the transaction.
+For host writes outside the Scribe routes, use the write wrapper. It reads the protocol
+headers, opens a command and runs the view in one transaction. A status of 400 or more rolls
+back the transaction.
 
 ```python
 from scribe_django.writes import CommandWriteMixin, logged_write
@@ -105,14 +104,13 @@ def rename_note(request, id): ...
 class NoteViewSet(CommandWriteMixin, viewsets.ModelViewSet): ...
 ```
 
-The mixin of Django REST framework takes the user after the authentication of DRF. DRF is not a
-dependency of this package. A retry with the same `X-Command-Client-Id` and user applies
-nothing. It answers 200 with `{"meta": {"seq": n, "retry": true}}` and the `X-Command-Seq` of
-the first write.
+The Django REST framework mixin gets the user after the DRF authentication. DRF is not a
+dependency of this package. A retry applies nothing. It answers 200 with
+`{"meta": {"seq": n, "retry": true}}` and the `X-Command-Seq` of the first write.
 
 ## The log tables and the migration
 
-The app has the label `scribe`. The migration `0001_initial` makes three tables:
+The app has the label `scribe`. The migration `0001_initial` makes these tables:
 
 | Table                  | Content                                                |
 | ---------------------- | ------------------------------------------------------ |
@@ -123,9 +121,8 @@ The app has the label `scribe`. The migration `0001_initial` makes three tables:
 ## Undo and reverters
 
 The default reverter of a model writes through `save()` and `delete()`, and sets `version`
-itself. So the `save()` method of a logged model must not move `version` up.
-To write through your own code, register a reverter. Each method gives the new version, or
-`None`.
+itself. Thus, the `save()` method of a logged model must not change `version`. To write through
+your own code, register a reverter. Each method gives the new version, or `None`.
 
 ```python
 from scribe_django.store import register_reverter
@@ -135,8 +132,8 @@ register_reverter(Note, MyNoteReverter())  # version(object_id), revert(change),
 
 ## Jobs
 
-A command that is a generator function is a job. The run answers 202, and the client polls it.
-The job yields its progress (0 to 1) and returns the result.
+A command that is a generator function is a job. The run answers 202. The job yields its
+progress (0 to 1) and returns the result.
 
 ```python
 @command("note.export", "Export the notes")
@@ -151,9 +148,9 @@ dependency of this package. In a job, `ctx.user` is `None` and `ctx.actor` is th
 
 ## Policy hooks
 
-A command has the hook `allowed=fn(user, context)`. The catalog lists only the commands that
-the hook allows. A run checks the hook again. `scribe_django.permissions.permissions("app.perm")`
-makes a hook from Django permissions.
+The [policy hook](protocol.md) of a command is `allowed=fn(user, context)`. The server also
+checks it on undo and redo. `scribe_django.permissions.permissions("app.perm")` makes a hook
+from Django permissions.
 
 ```python
 from scribe_django.permissions import permissions
@@ -162,8 +159,6 @@ from scribe_django.permissions import permissions
 @command("note.delete", "Delete the note", needs=["note"], allowed=permissions("notes.delete_note"))
 def delete(ctx): ...
 ```
-
-The server checks the policy again on undo and redo.
 
 ## Settings
 
@@ -203,15 +198,17 @@ INDEXES = {
 }
 ```
 
-`allowed` gives 403 when it returns `False`. `filter` gives a filter that the server joins to
-the query filter with `and`. The column of a policy filter must be in `searchable`, `facets` or
-`sortable`. This is why `owner` is in `facets`. `tsvector_column_sql(table, fields)` gives the SQL of a stored
-tsvector column and its GIN index. Put it in a `RunSQL` migration. Then give the column as
-`tsvector="search"`.
+`allowed` gives 403 when it returns `False`. The server joins the `filter` of the user to the
+query filter with `and`. The column of a policy filter must be in `searchable`, `facets` or
+`sortable`, so `owner` is in `facets`.
+
+`tsvector_column_sql(table, fields)` gives the SQL of a stored tsvector column and its GIN
+index. Put it in a `RunSQL` migration. Then give the column as `tsvector="search"`.
 
 ## Scoped search tokens
 
-`POST /search-tokens` mints a scoped key for Typesense, Meilisearch or Algolia.
+`POST /search-tokens` makes a scoped key for Typesense, Meilisearch or Algolia. The
+[protocol page](protocol.md) gives the options.
 
 ```python
 from scribe_django import TokenConfig
@@ -223,9 +220,6 @@ TOKENS = TokenConfig(
     allowed=lambda user, provider, index: user.is_authenticated,
 )
 ```
-
-The `filter` has only `eq` terms, joined with `and`. `ttl` is the life of a token in seconds.
-The default is 3600.
 
 ## Indexers
 
@@ -248,11 +242,8 @@ connect(books, Book)  # post_save and post_delete, sent after the commit
 ```
 
 Run `python manage.py scribe_reindex books` to send all records again. `books.reindex()` yields
-its progress, so it is also the job of a command: `return (yield from books.reindex())`. For
-Postgres, put the SQL of `tsvector_column_sql("books", ["title", "author"])` in a `RunSQL`
-migration.
+its progress, so it can also be the job of a command: `return (yield from books.reindex())`.
 
 ## Test the server
 
-`tests/conformance` is the conformance app of the protocol. The conformance suite runs it over
-HTTP. See [conformance](../testing/conformance.md).
+`tests/conformance` is the conformance app. See [conformance](../testing/conformance.md).

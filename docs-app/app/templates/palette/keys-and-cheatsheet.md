@@ -1,19 +1,18 @@
 # Keys and cheatsheet
 
-A command can have key bindings. The palette runs the command when the user presses the keys.
-The cheatsheet lists the keys of the commands of the current page.
+The palette runs a command when the user presses one of its key bindings. The cheatsheet lists
+the keys of the commands of the current page.
 
 ## Write a binding
 
-A binding is a string of key names that you join with `+`, for example `Mod+Shift+K`.
+A binding joins key names with `+`, for example `Mod+Shift+K`.
 
-- `Mod` is the Command key on macOS and iOS. On other systems it is the Control key.
-- The other modifiers are `Ctrl`, `Alt` and `Shift`. `Cmd` and `Command` mean the Meta key.
-  `Control` means `Ctrl`, and `Option` means `Alt`.
+- `Mod` is Command on macOS and iOS, and Control on other systems.
+- The other modifiers are `Ctrl`, `Alt` and `Shift`.
+- `Cmd` and `Command` mean Meta, `Control` means `Ctrl`, and `Option` means `Alt`.
 - `Esc` means `Escape`, and `Return` means `Enter`.
-- The case does not matter. Scribe changes each binding to one form.
-- With `Alt`, Scribe reads the letter from the key code. So `Alt+K` works on macOS, where
-  Option changes the letter.
+- The case does not matter.
+- With `Alt`, Scribe reads the letter from the key code, so `Alt+K` works on macOS.
 
 ```ts
 import { defineCommand } from '@scribe-ts/palette'
@@ -27,17 +26,15 @@ export const settings = defineCommand({
 })
 ```
 
-`CommandPalette` listens to `keydown` on the document. A press that matches a command opens
-the palette on that command. If the command has steps, the first step shows. If it has none,
-the command runs.
+`CommandPalette` listens to `keydown` on the document. A press that matches a command opens the
+palette on that command. The first step shows, or, with no steps, the command runs.
 
 ## The rules
 
-Each press goes through these rules. They decide which command, if any, runs.
+These rules decide which command, if any, a press runs.
 
-1. A key that the user presses in a text field belongs to the field. A command answers it only
-   when the command has `inFields: true`. The fields are `input`, `textarea`, `select` and an
-   element with `contenteditable`.
+1. A press in a text field goes to the field. Only a command with `inFields: true` answers it.
+   The fields are `input`, `textarea`, `select` and a `contenteditable` element.
 2. A command with a `surface` answers its keys only while that surface holds the focus. See
    [commands](commands.md).
 3. A command with `needs` answers only when the context has each key.
@@ -46,27 +43,25 @@ Each press goes through these rules. They decide which command, if any, runs.
 
 ## The key that opens the palette
 
-`Mod+K` opens and closes the palette. Use the argument `@openKey` to change it:
+`Mod+K` opens and closes the palette. The `@openKey` argument changes it:
 
 ```gts
 <CommandPalette @palette={{palette}} @openKey='Mod+/' />
 ```
 
-Inside the palette, the arrow keys move the active item. Enter chooses it. Escape goes one step
+In the palette, the arrow keys move the active item, and Enter chooses it. Escape goes one step
 back: the previous step, then the command list, then closed. While a command runs, only Escape
-works, and it closes the palette. The run continues.
+works. It closes the palette, and the run continues.
 
 ## Show the keys
 
-The list of the palette shows the first binding of each command. The labels depend on the
-platform: `⌘ K` on macOS and `Ctrl K` on other systems. The `@mac` argument forces one of the
-two. `keyLabels('Mod+K', true)` gives `['⌘', 'K']`.
+The palette list shows the first binding of each command: `⌘ K` on macOS and `Ctrl K` on other
+systems. The `@mac` argument forces one of the two. `keyLabels('Mod+K', true)` gives `['⌘', 'K']`.
 
 ## The cheatsheet
 
-`<Cheatsheet>` shows the commands that have `keys` and no `surface`. It shows only the commands
-that the current page allows. It groups them by section, and it shows the first binding of each
-command.
+`<Cheatsheet>` shows the commands that the current page allows and that have `keys` and no
+`surface`. It groups them by section and shows the first binding of each.
 
 ```gts
 import { Cheatsheet } from '@scribe-ts/palette'
@@ -81,12 +76,11 @@ import { Cheatsheet } from '@scribe-ts/palette'
 | `@sections` | More sections, as for the palette.                             |
 | `@mac`      | `true` for ⌘ labels, `false` for Ctrl labels.                  |
 
-When no command has keys, the cheatsheet shows "No shortcuts on this page".
+With no keyed commands, the cheatsheet shows "No shortcuts on this page".
 
 ## Test the cheatsheet
 
-`CheatsheetHarness` gives the section titles and the shortcuts. Each shortcut is the text
-`title: keys`.
+`CheatsheetHarness` gives the section titles and the shortcuts as `title: keys` strings.
 
 ```gts
 import { module, test } from 'qunit'

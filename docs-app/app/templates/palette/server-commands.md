@@ -1,9 +1,8 @@
 # Server commands
 
-A command server keeps commands on the server. The palette lists them with the local commands.
-The server checks the arguments, runs the command, keeps a log and gives undo. The commands
-client, `@scribe-ts/commands-client`, speaks the
-[command protocol](../servers/protocol.md).
+A command server checks the arguments, runs the command, keeps a log and gives undo. The
+palette lists server commands with the local commands. The commands client,
+`@scribe-ts/commands-client`, speaks the [command protocol](../servers/protocol.md).
 
 ## Create the client
 
@@ -52,37 +51,32 @@ const palette = new PaletteMachine({
 })
 ```
 
-When the palette opens, it loads the catalog once. It sends the context keys that the page has,
+When the palette opens, it loads the catalog one time. It sends the context keys of the page,
 so the server lists only the commands that match. A catalog error shows in the palette.
 
 The palette makes a command from each catalog entry:
 
-- The steps come from the `steps` of the entry. A step with the source `server` loads its
-  options from the server, with pages. A step with the source `search` uses a provider from
-  `server.providers`, by index name.
-- A required argument of the JSON Schema that has no step gets a step too. The step offers the
-  values of an `enum`, or else the typed text.
-- The palette keeps each value as text. It changes a value to a number or a boolean when the
-  JSON Schema asks for that type.
+- The steps come from the `steps` of the entry. A `server` step loads its options from the
+  server in pages. A `search` step uses the provider in `server.providers` for its index name.
+- A required JSON Schema argument with no step also gets a step. It offers the `enum` values,
+  or else the typed text.
+- Each value stays text, unless the JSON Schema asks for a number or a boolean.
 
-`scope` gives the log scope of a run, as `<kind>:<id>`. With no scope, the run is not on the undo
-stack.
+`scope` gives the log scope of a run, as `<kind>:<id>`. A run with no scope does not go on the
+undo stack. See [undo and history](undo-and-history.md).
 
 ## Jobs
 
 A long command is a job. The server answers 202, and the palette polls the run with
-`client.wait`. The palette shows the progress that the server reports. When the job is
-`failed`, the palette shows the error. When the user presses Escape, the palette closes and the
-polls stop. The job continues on the server.
-
-A server command that is `undoable` and has a scope and a log number goes on the undo stack.
-See [undo and history](undo-and-history.md).
+`client.wait`. The palette shows the progress that the server reports, and the error of a
+`failed` job. Escape closes the palette and stops the polls, but the job continues on the
+server.
 
 ## Send the headers with your own writes
 
-A command can call your own endpoints. Those writes must carry the command headers, so the
-server puts them in the log. `CommandSession` adds `X-Command`, `X-Command-Group`,
-`X-Command-Client-Id` and `If-Match` to each write while a command runs. A read gets no header.
+Writes from a command to your own endpoints must carry the command headers, so that the server
+logs them. While a command runs, `CommandSession` adds `X-Command`, `X-Command-Group`,
+`X-Command-Client-Id` and `If-Match` to each write. Reads get no headers.
 
 ```ts
 import { CommandSession } from '@scribe-ts/commands-client'
@@ -96,9 +90,8 @@ use `session.handler`.
 
 ## Test server commands
 
-`FakeCommandServer` of `@scribe-ts/test-support` speaks the protocol in memory.
-`conformanceApp()` gives it the notes app of the protocol. The fake gives the `fetch` of the
-client.
+`FakeCommandServer` of `@scribe-ts/test-support` speaks the protocol in memory and gives the
+`fetch` of the client. `conformanceApp()` gives it the notes app of the protocol.
 
 ```gts
 import { tracked } from '@glimmer/tracking'
@@ -159,5 +152,5 @@ module('Server commands', function (hooks) {
 })
 ```
 
-A render test cannot read the `running` state, because `settled()` waits for the run. Test that
+A render test cannot see the `running` state, because `settled()` waits for the run. Test that
 state on `PaletteMachine` in a unit test.

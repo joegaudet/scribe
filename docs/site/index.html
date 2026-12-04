@@ -98,9 +98,9 @@
             loading="lazy"
           ></iframe>
           <p>
-            A live demo on a free Neon project: 212 public-domain books from Project Gutenberg.
-            Change the provider, search by meaning, and press ⌘K. Each visitor has a shelf with an
-            undo list. The shelves go empty each night.
+            The live demo runs on a free Neon project with 212 public-domain books from Project
+            Gutenberg. Change the provider, search by meaning, and press ⌘K. Each visitor has a
+            shelf that you can undo. The shelves go empty each night.
           </p>
         </div>
       </div>
@@ -112,8 +112,8 @@
         <h2>One component, any provider</h2>
         <p>
           <code>&lt;Search&gt;</code> yields its parts: the input, the results, the highlights, the
-          facets, the pages, and the empty and error states. Each part uses Joinery components and
-          tokens. A provider is one small package. To change the search engine, change one line.
+          facets, the pages, and the empty and error states. The parts use Joinery components. Each
+          provider is one small package, so one line changes the search engine.
         </p>
         <pre><code class="language-handlebars">import { defineIndex, defineScribe } from '@scribe-ts/core'
 import { typesense } from '@scribe-ts/typesense'
@@ -146,7 +146,7 @@ const scribe = defineScribe({ books: typesense({ url, key }) })
           <li>
             <strong>Postgres.</strong> Full-text search with typo matches, BM25 (ParadeDB, or Neon
             <code>lakebase_text</code>), pgvector, and hybrid search with reciprocal rank fusion.
-            Through a Scribe server, or through PostgREST and the Neon Data API with no server.
+            Use a Scribe server, or use PostgREST or the Neon Data API with no server.
           </li>
           <li><strong>In the browser.</strong> Orama or MiniSearch, with no network.</li>
           <li>
@@ -154,16 +154,15 @@ const scribe = defineScribe({ books: typesense({ url, key }) })
           </li>
         </ul>
         <p>
-          Each adapter passes one conformance suite. CI runs the suite against the real engines in
-          Docker. The search box above uses four of the providers on the same books.
+          Each adapter passes one conformance suite, which CI runs against the real engines in
+          Docker. The demo above uses four providers on the same books.
         </p>
 
         <h3>Keys stay on the server</h3>
         <p>
           A server package mints scoped keys: Algolia secured keys, Typesense scoped keys and
-          Meilisearch tenant tokens. The filter of your policy goes into the key, so a user finds
-          only the records that the user may see. Each adapter also takes a proxy
-          <code>baseUrl</code>.
+          Meilisearch tenant tokens. The key holds the filter of your policy, so each user finds
+          only the permitted records. Each adapter also accepts a proxy <code>baseUrl</code>.
         </p>
         <p class="more"><a href="guide/">Guide: search</a></p>
       </section>
@@ -172,10 +171,10 @@ const scribe = defineScribe({ books: typesense({ url, key }) })
         <p class="eyebrow">Command palette</p>
         <h2>Commands, keys, steps and undo</h2>
         <p>
-          Define a command in a module. Give context to it from the DOM with the
-          <code>{{commandContext}}</code> modifier. ⌘K opens the palette. A command can ask for
-          arguments in steps, with options in pages from a function, a search provider or the
-          server, and a preview pane.
+          Define a command in a module. The <code>{{commandContext}}</code> modifier gives it
+          context from the DOM. ⌘K opens the palette. A command can ask for arguments in steps, with
+          a preview pane. The options of a step come from a function, a search provider or the
+          server.
         </p>
         <pre><code class="language-javascript">import { defineCommand } from '@scribe-ts/palette'
 
@@ -193,12 +192,14 @@ export const pin = defineCommand({
             page, "Go to", search hits and the app commands. A built-in fuzzy scorer ranks them.
           </li>
           <li>
-            <strong>Key bindings:</strong> a field keeps its keys. The command that needs the most
-            context wins. Each surface of a page keeps its own keys. The cheatsheet lists them.
+            <strong>Key bindings:</strong> a text field keeps its keys, and each surface of a page
+            has its own keys. If two commands use one key, the command with the most context wins.
+            The cheatsheet shows all keys.
           </li>
           <li>
             <strong>Undo and history:</strong> local commands and server commands go on one undo
-            stack. The history panel shows each entry. An undo that a newer change blocks shows why.
+            stack. The history panel shows each entry. If a newer change blocks an undo, the panel
+            shows the cause.
           </li>
         </ul>
         <p class="more"><a href="guide/">Guide: the palette</a></p>
@@ -208,10 +209,10 @@ export const pin = defineCommand({
         <p class="eyebrow">Servers</p>
         <h2>Your back end, its own idiom</h2>
         <p>
-          The server lists the commands that the user may run, gives the options of each step, runs
-          the commands, and keeps a log of each write for undo and redo. Long commands are jobs that
-          the palette polls. The protocol is JSON:API. One conformance suite checks the six servers
-          over HTTP.
+          The server lists the permitted commands, gives the options of each step and runs the
+          commands. It logs each write for undo and redo. A long command is a job that the palette
+          polls. The protocol is JSON:API, and one conformance suite checks the six servers over
+          HTTP.
         </p>
         <pre><code class="language-ruby"># Rails
 class RenameNote &lt; Scribe::Command
@@ -244,8 +245,8 @@ def rename(ctx: RunContext) -&gt; None:
     record(note, before, snapshot(note))</code></pre>
         <p>
           Node has <code>defineCommand()</code> with adapters for Express, Fastify, Hono and
-          Next.js. Laravel has a command class and a service provider. Each server also ships the
-          Postgres search endpoint, scoped search keys, and indexers for each engine.
+          Next.js. Laravel has a command class and a service provider. Each server also has the
+          Postgres search endpoint, scoped search keys and an indexer for each engine.
         </p>
         <p class="more"><a href="guide/">Guide: servers</a></p>
       </section>
@@ -267,7 +268,7 @@ pnpm add @scribe-ts/server @scribe-ts/hono # Node (or express, fastify, next)</c
         <h2>Part of the Ember Workbench</h2>
         <p>
           Scribe is the search and command library of the
-          <a href="https://joegaudet.com/ember-workbench/">Ember Workbench</a>. Its components use
+          <a href="https://ember-workbench.dev/">Ember Workbench</a>. Its components use
           <a href="https://joegaudet.com/joinery/">Joinery</a>, its palette runs on a
           <a href="https://joegaudet.com/switchyard/">Switchyard</a> statechart, and its tests use
           <a href="https://joegaudet.com/harnessed/">Harnessed</a>.

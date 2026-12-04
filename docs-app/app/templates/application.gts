@@ -42,7 +42,7 @@ const WIDE = typeof matchMedia === 'function' && matchMedia('(min-width: 861px)'
   <footer class='guide-footer'>
     <p>
       Scribe is part of
-      <a href='https://joegaudet.com/ember-workbench/'>Ember Workbench</a>. MIT licence.
+      <a href='https://ember-workbench.dev/'>Ember Workbench</a>. MIT licence.
     </p>
     <p>
       More open source from

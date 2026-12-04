@@ -1,10 +1,10 @@
 # The command protocol
 
-Every Scribe server speaks the same protocol. The palette and the commands client use it. This
-page is a short guide for a reader. The contract is
-[docs/protocol.md](https://github.com/joegaudet/scribe/blob/main/docs/protocol.md). The
-`@scribe-ts/protocol` package has the same types in TypeScript. Read the contract when you
-write a server or a client.
+All Scribe servers use the same protocol. The palette and the commands client use it too. This
+page is a short guide. The contract is
+[docs/protocol.md](https://github.com/joegaudet/scribe/blob/main/docs/protocol.md), and the
+`@scribe-ts/protocol` package has its types in TypeScript. Read the contract before you write a
+server or a client.
 
 ## The format
 
@@ -23,22 +23,30 @@ are below a mount path that you choose, for example `/scribe`.
 | POST   | `/search-results`        | 200, one result for each search                 |
 | POST   | `/search-tokens`         | 201, a scoped search key                        |
 
-A server that has no search index, or no token configuration, does not need the last two
-routes. The search routes are in the contract as well.
+A server without a search index does not need `/search-results`. A server without a token
+configuration does not need `/search-tokens`.
 
 ## A run
 
 The body of `POST /command-runs` has the `command`, its `arguments` and its `context`. The
-server checks these things in this order:
+server does these checks in this order:
 
-1. The command exists. If not, the answer is 404 `not-found`.
-2. The policy hook allows the user. If not, 403 `forbidden`.
-3. The context has each key of `needs`. If not, 422 `invalid-arguments`.
-4. The arguments match the JSON Schema of the command. If not, 422 `invalid-arguments`.
-5. The headers are well formed. If not, 400 `bad-header`.
+| Order | Check                                               | Failure                 |
+| ----- | --------------------------------------------------- | ----------------------- |
+| 1     | The command exists.                                 | 404 `not-found`         |
+| 2     | The policy hook allows the user.                    | 403 `forbidden`         |
+| 3     | The context has each key of `needs`.                | 422 `invalid-arguments` |
+| 4     | The arguments match the JSON Schema of the command. | 422 `invalid-arguments` |
+| 5     | The headers are well formed.                        | 400 `bad-header`        |
 
 A fast command answers 201. A job answers 202 with the status `queued` or `running`. The client
 polls `GET /command-runs/{id}` until the status is `done` or `failed`.
+
+## Policy hooks
+
+Each command has policy hooks. `GET /commands` lists only the commands that the hooks allow. A
+run checks the hooks again, and a refusal gives 403 `forbidden`. Each server page shows the
+form of its hooks.
 
 ## The headers
 
@@ -50,14 +58,15 @@ polls `GET /command-runs/{id}` until the status is `done` or `failed`.
 | `If-Match`            | request  | The version of the record, as `2`, `"2"`, `W/"2"` or `*`.           |
 | `X-Command-Seq`       | response | The sequence number of the log row of a logged write.               |
 
-A write of your own app can carry these headers. The write wrapper of each server reads them
-and writes the log. [The server pages](node.md) show the wrapper of each stack.
+A write of your own app can send these headers. The write wrapper of each server reads them and
+writes the log. A request without `X-Command` is not logged. [The server pages](node.md) show
+the wrapper of each stack.
 
 ## The log and undo
 
 A server keeps one log row for each logged command. It keeps one change row for each record that
-the command wrote. A change row has the values before and after, and the version before and
-after. A history entry is a group of commands.
+the command wrote. A change row has the values and the versions before and after. A history
+entry is a group of commands.
 
 An undo reverts all commands of the group, newest change first. A redo applies them again. Two
 errors can refuse an undo:
@@ -66,8 +75,8 @@ errors can refuse an undo:
   the `seq` and the `version` of the newer write.
 - 409 `not-writable`: the entry is already undone. For a redo, the entry is not undone.
 
-The history route needs `filter[scope]`. A run answers no id of its history entry. The client
-finds the entry in the history of the scope with `findEntry`.
+The history route needs `filter[scope]`. A run does not give the id of its history entry. The
+client finds the entry in the history of the scope with `findEntry`.
 
 ## Error codes
 
@@ -85,16 +94,25 @@ finds the entry in the history of the scope with `findEntry`.
 ## Scoped search tokens
 
 A hosted search engine needs a key in the browser. A scoped key limits what the browser can
-read. The server mints it from a search key of the engine and the policy filter of the user.
-`POST /search-tokens` works for Typesense, Meilisearch and Algolia.
+read. The server makes the scoped key from a search key of the engine and the policy filter of
+the user. `POST /search-tokens` supports Typesense, Meilisearch and Algolia.
 
 ```json
 { "data": { "type": "search-tokens", "attributes": { "provider": "typesense", "index": "books" } } }
 ```
 
-The answer has the `token` and `expiresAt`. The token has the filter of the policy hook in it,
-for example `owner = ada`. The client cannot remove that filter. A provider or an index that the
-server does not know gives 404. A user that the policy refuses gives 403.
+The answer has the `token` and `expiresAt`. The token contains the policy filter, for example
+`owner = ada`, and the client cannot remove it.
+
+The token configuration is the same on each server:
+
+| Option    | Meaning                                                                   |
+| --------- | ------------------------------------------------------------------------- |
+| `keys`    | The search key of each provider. Keep each key on the server.             |
+| `indexes` | The indexes that can get a token.                                         |
+| `filter`  | The policy filter of the user. It has only `eq` terms, joined with `and`. |
+| `allowed` | A hook that gets the user. `false` gives 403.                             |
+| `ttl`     | The life of a token in seconds. The default is 3600.                      |
 
 Give the adapter a function for `apiKey`. The adapter calls it for each request, so keep the
 token until `expiresAt`:
@@ -123,8 +141,8 @@ export const books = typesense({ baseUrl: 'https://search.example.com', apiKey: 
 
 ## The conformance app
 
-Each server ships a small app with the commands of the contract. A notes model, two users and
-a reset route are part of it. The conformance suite runs against that app over HTTP. See
+Each server has a small app with the commands of the contract, a notes model, two users and a
+reset route. The conformance suite runs against that app over HTTP. See
 [conformance](../testing/conformance.md).
 
 ## Your stack
