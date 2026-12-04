@@ -41,8 +41,10 @@ Typesense, Meilisearch, Algolia, Elasticsearch or Pinecone.
 
 ## Result (M12 and M13, 2026-12-03)
 
-- The project is `scribe-demo` (`green-butterfly-58406365`) in the free organization, in
-  `aws-us-east-2`, on Postgres 17. The data is 212 public-domain books from the Project
+- The project is `scribe-demo` (`cool-bonus-12718090`) in the free Neon organization that
+  Vercel manages for the maintainer's personal account, in `aws-us-east-2`, on Postgres 18.
+  The Vercel Neon integration made it, because Neon does not let the CLI make a project in
+  an organization that Vercel manages. The data is 212 public-domain books from the Project
   Gutenberg catalog (Gutendex), with `all-MiniLM-L6-v2` vectors.
 - The Data API refuses a request with no JWT (it answers 401 `PGRST302`). The "Manage" page
   of the Neon docs was wrong for this case. The Function signs short ES256 tokens with no

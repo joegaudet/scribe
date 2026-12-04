@@ -39,8 +39,9 @@ Also done:
 - CI: the build race is fixed (the root builds the declarations once). CI starts Postgres with
   pgvector, ParadeDB, PostgREST, Typesense, Meilisearch, Elasticsearch and OpenSearch, so the
   live conformance entries run: 746 cases. The Python Postgres tests now make their extensions.
-- M12: the Neon project `scribe-demo` (`green-butterfly-58406365`, branch
-  `br-restless-surf-bdngs3z7`) has the 212 books, the log, the indexes and the Data API.
+- M12: the first Neon project `scribe-demo` (`green-butterfly-58406365`) had the 212 books,
+  the log, the indexes and the Data API. The demo now moves to `cool-bonus-12718090` (branch
+  `br-icy-boat-be8go756`) in the personal account. `ship-scribe.sh` loads it.
   `demo/neon` has the Function. ADR 0014 has the results. `bm25-lakebase` passes the search
   suite on Neon (16 of 16).
 - M13: the landing page (`docs/site/index.html`) on the Meridian pattern, with the live demo
