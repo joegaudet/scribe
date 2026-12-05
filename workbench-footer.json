@@ -1,7 +1,6 @@
 {
-  "slug": null,
+  "slug": "scribe",
   "name": "Scribe",
-  "logo": "logo.svg",
   "links": [
     ["Guide", "guide/"],
     ["Stories", "stories/"],
