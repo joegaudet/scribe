@@ -1,3 +1,5 @@
+from datetime import UTC, datetime, timedelta
+
 ALL = ["admin.purge", "nav.home", "note.create", "note.delete", "note.export", "note.open",
        "note.rename"]
 GROUP = "00000000-0000-4000-8000-000000000002"
@@ -44,6 +46,14 @@ def test_a_logged_write(api):
     assert entry["attributes"]["seq"] == int(response.headers["X-Command-Seq"])
     assert entry["attributes"]["changes"][0]["after"]["title"] == "Delta"
     assert entry["attributes"]["changes"][0]["model"] == "note"
+
+
+def test_the_time_of_a_history_entry_is_utc_as_on_django(api):
+    api.run("note.create", {"title": "Delta"})
+    [entry] = api.history()
+    created = datetime.fromisoformat(entry["attributes"]["createdAt"])
+    assert entry["attributes"]["createdAt"].endswith("Z")
+    assert abs(datetime.now(UTC) - created) < timedelta(minutes=1)
 
 
 def test_stale_if_match(api):

@@ -5,7 +5,7 @@ from __future__ import annotations
 import importlib
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from typing import Any, Protocol
 
 from sqlalchemy import func, select, update
@@ -124,6 +124,13 @@ def _change(row: CommandChange) -> Change:
     )
 
 
+def _utc(value: datetime) -> datetime:
+    """A time of the log in UTC, as on Django. SQLite keeps no zone, and the log writes UTC.
+    Postgres gives the time in the zone of the session.
+    """
+    return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+
+
 def _run(row: CommandRun) -> Run:
     return Run(
         id=row.id,
@@ -240,7 +247,7 @@ class SqlStore:
                 scope=log.scope,
                 group=log.group,
                 actor=log.actor,
-                created_at=log.created_at,
+                created_at=_utc(log.created_at),
                 undone=log.undone,
                 changes=[_change(row) for row in log.changes],
             )

@@ -12,6 +12,7 @@ from typing import Any
 from sqlalchemy import (
     JSON,
     BigInteger,
+    DateTime,
     ForeignKey,
     Index,
     Integer,
@@ -24,6 +25,9 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 metadata = MetaData()
 # SQLite numbers a primary key by itself only when its type is INTEGER.
 _ID = BigInteger().with_variant(Integer(), "sqlite")
+# A time with its zone, as in the Django tables. SQLite gives it back with no zone, so the store
+# reads it as UTC.
+_TIME = DateTime(timezone=True)
 
 
 def _now() -> datetime:
@@ -52,7 +56,7 @@ class CommandLog(Base):
     group: Mapped[str | None] = mapped_column(String(36))
     group_key: Mapped[str] = mapped_column(String(140), index=True)
     undone: Mapped[bool] = mapped_column(default=False)
-    created_at: Mapped[datetime] = mapped_column(default=_now)
+    created_at: Mapped[datetime] = mapped_column(_TIME, default=_now)
     changes: Mapped[list[CommandChange]] = relationship(
         order_by="CommandChange.id", cascade="all, delete-orphan"
     )
@@ -65,7 +69,9 @@ class CommandChange(Base):
     __table_args__ = (Index("scribe_change_record", "label", "object_id"),)
 
     id: Mapped[int] = mapped_column(_ID, primary_key=True)
-    log_id: Mapped[int] = mapped_column(ForeignKey("scribe_command_log.id", ondelete="CASCADE"))
+    log_id: Mapped[int] = mapped_column(
+        ForeignKey("scribe_command_log.id", ondelete="CASCADE"), index=True
+    )
     model: Mapped[str] = mapped_column(String(100))
     label: Mapped[str] = mapped_column(String(200))
     object_id: Mapped[str] = mapped_column(String(100))
@@ -94,4 +100,4 @@ class CommandRun(Base):
     result: Mapped[Any] = mapped_column(JSON, nullable=True)
     seq: Mapped[int | None] = mapped_column(BigInteger)
     error: Mapped[dict[str, Any] | None] = mapped_column(JSON)
-    created_at: Mapped[datetime] = mapped_column(default=_now)
+    created_at: Mapped[datetime] = mapped_column(_TIME, default=_now)
