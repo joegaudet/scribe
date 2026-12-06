@@ -9,7 +9,7 @@
     "url": "git+https://github.com/joegaudet/scribe.git",
     "directory": "packages/pinecone"
   },
-  "homepage": "https://joegaudet.com/scribe/",
+  "homepage": "https://ember-workbench.dev/scribe/",
   "bugs": "https://github.com/joegaudet/scribe/issues",
   "keywords": [
     "search",
