@@ -26,6 +26,7 @@ scribe.mount(app, prefix="/scribe")
 | `tokens`          | A `TokenConfig`, for `POST /search-tokens`.                               |
 | `jobs`            | A job backend. The default runs each job in a background task of FastAPI. |
 | `search`          | The indexes of `POST /search-results`, by name.                           |
+| `indexers`        | The indexers of `python -m scribe_fastapi reindex`, by name.              |
 
 `mount()` adds the routes of the [command protocol](protocol.md) and the error handlers of the
 write wrapper.
@@ -110,13 +111,24 @@ def rename_note(id: int, title: str = Body(embed=True), write: Write = scribe.wr
     record(note, before, snapshot(note))
 ```
 
-Use `write.session` for the writes of the endpoint. The dependency sets `X-Command-Seq` on the
-answer. A retry applies nothing. It answers 200 with `{"meta": {"seq": n, "retry": true}}`.
+Use `write.session` for the writes of the endpoint. To roll back, raise an error, for example
+`HTTPException(422)`. An answer that the endpoint returns commits, also with a status of 400 or
+more. A request with `GET`, `HEAD` or `OPTIONS` opens no command.
+
+The dependency sets `X-Command-Seq` on the answer. A retry applies nothing. It answers 200 with
+`{"meta": {"seq": n, "retry": true}}`.
 
 ## The log tables and the migration
 
-`metadata.create_all(engine)` makes these tables. In Alembic, add `metadata` to the target
-metadata of your migration environment.
+`metadata.create_all(engine)` makes these tables. They have the columns and the indexes of the
+tables of the Django migration. In Alembic, add `metadata` to the target metadata in `env.py`,
+and make a revision with `--autogenerate`:
+
+```python
+from scribe_fastapi.models import metadata as scribe_metadata
+
+target_metadata = [Base.metadata, scribe_metadata]
+```
 
 | Table                   | Content                                                |
 | ----------------------- | ------------------------------------------------------ |
@@ -150,8 +162,26 @@ def export(ctx):
     return {"count": ctx.session.scalar(select(func.count()).select_from(Note))}
 ```
 
-The job starts after the response. In a job, `ctx.user` is `None` and `ctx.actor` is the user
-id.
+The job starts after the response. By default, it runs in a background task of FastAPI, with a
+new session. To use Celery, give `CeleryJobs` a task that calls `scribe.run_job(run_id)`. Celery
+is not a dependency of this package.
+
+```python
+from celery import shared_task
+from scribe_fastapi.jobs import CeleryJobs
+
+
+@shared_task(name="myapp.run_scribe_job")
+def run_scribe_job(run_id: str) -> None:
+    scribe.run_job(run_id)
+
+
+scribe = Scribe(
+    session_factory=SessionLocal, get_user=current_user, jobs=CeleryJobs(run_scribe_job)
+)
+```
+
+In a job, `ctx.user` is `None` and `ctx.actor` is the user id.
 
 ## Policy hooks
 
@@ -224,19 +254,21 @@ server.
 from sqlalchemy import select
 
 from scribe_fastapi import Indexer, TypesenseEngine
-from scribe_fastapi.indexing import SelectSource, reindex, watch
+from scribe_fastapi.indexing import SelectSource, watch
 
 books = Indexer(
     TypesenseEngine(url="http://localhost:8108", api_key="<admin key>", collection="books"),
     map=lambda book: {"id": str(book.id), "title": book.title},
     batch_size=100,
+    source=lambda: SelectSource(SessionLocal, select(Book).order_by(Book.id)),
 )
 watch(books, Book, SessionLocal)  # sent after each commit
-reindex(books, SelectSource(SessionLocal, select(Book).order_by(Book.id)))
 ```
 
-`books.reindex(source)` yields its progress, so it can also be the job of a command:
-`return (yield from books.reindex(source))`.
+`watch()` gives a function that stops the watch. Give `indexers={"books": books}` to `Scribe`,
+and run `python -m scribe_fastapi reindex myapp.main:scribe books` to send all records again.
+`myapp.main:scribe` is your `Scribe` object, as `module:attribute`. `books.reindex()` yields its
+progress, so it can also be the job of a command: `return (yield from books.reindex())`.
 
 ## Test the server
 

@@ -219,8 +219,9 @@ server, all checked by the conformance suites. The later milestones fan out.
 - `scribe-django`: the app, `@command`, the log models, reverters, jobs (a Celery hook and a
   thread fallback), Django permissions, the search view, key minting, indexers with signals
   and a management command. pytest.
-- `scribe-fastapi`: the router, `@command`, the log with SQLAlchemy, background jobs, the
-  search route, key minting, indexers. Both pass the conformance suite.
+- `scribe-fastapi`: the router, `@command`, the log with SQLAlchemy, background jobs (and a
+  Celery hook), the search route, key minting, indexers with SQLAlchemy events and a command
+  line (ADR 0073). Both pass the conformance suite.
 
 ### M11: Laravel
 

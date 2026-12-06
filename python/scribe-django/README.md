@@ -3,8 +3,7 @@
 Scribe for Django: the command server, the command log with undo, the search view, scoped
 search keys and indexers.
 
-Part of [Scribe](https://joegaudet.com/scribe/). Not released yet. This version has the command
-server and scoped search keys. The search view and the indexers come in a later version.
+Part of [Scribe](https://joegaudet.com/scribe/). Not released yet.
 
 ## Install
 
