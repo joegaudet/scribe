@@ -6,7 +6,7 @@ from scribe_fastapi.indexing import SelectSource, reindex, watch
 
 books = Indexer(TypesenseEngine(url=..., api_key=..., collection="books"),
                 map=lambda book: {"id": str(book.id), "title": book.title})
-watch(books, Book, SessionLocal)
+watch(books, Book, SessionLocal)  # gives a function that stops the watch
 reindex(books, SelectSource(SessionLocal, select(Book).order_by(Book.id)))
 ```
 
@@ -46,15 +46,17 @@ class SelectSource:
                 start += size
 
 
-def watch(indexer: Indexer, model: type[Any], session_factory: Any) -> None:
+def watch(indexer: Indexer, model: type[Any], session_factory: Any) -> Callable[[], None]:
     """Sends the inserts, updates and deletes of `model` to the engine after each commit of a
     session of `session_factory` (a `sessionmaker`). A rollback sends nothing. The documents
-    are made at the flush, because a commit can expire the attributes of a row.
+    are made at the flush, because a commit can expire the attributes of a row. It gives a
+    function that stops the watch.
     """
     key = ("scribe-index", id(indexer))
 
     def pending(session: Session) -> dict[str, Any]:
-        return session.info.setdefault(key, {"upsert": {}, "delete": set()})
+        state: dict[str, Any] = session.info.setdefault(key, {"upsert": {}, "delete": set()})
+        return state
 
     def after_flush(session: Session, context: Any) -> None:
         state = pending(session)
@@ -79,6 +81,16 @@ def watch(indexer: Indexer, model: type[Any], session_factory: Any) -> None:
     def after_rollback(session: Session) -> None:
         session.info.pop(key, None)
 
-    event.listen(session_factory, "after_flush", after_flush)
-    event.listen(session_factory, "after_commit", after_commit)
-    event.listen(session_factory, "after_rollback", after_rollback)
+    listeners: list[tuple[str, Callable[..., None]]] = [
+        ("after_flush", after_flush),
+        ("after_commit", after_commit),
+        ("after_rollback", after_rollback),
+    ]
+    for name, listener in listeners:
+        event.listen(session_factory, name, listener)
+
+    def stop() -> None:
+        for name, listener in listeners:
+            event.remove(session_factory, name, listener)
+
+    return stop

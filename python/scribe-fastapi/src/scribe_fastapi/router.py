@@ -19,6 +19,7 @@ from fastapi.encoders import jsonable_encoder
 from sqlalchemy.orm import Session
 
 from ._core.commands import Registry, registry
+from ._core.indexers import Indexer
 from ._core.log import OpenCommand, opened
 from ._core.protocol import HEADER_SEQ, MEDIA_TYPE, ScribeError, Stale, read_headers
 from ._core.search import SearchIndex
@@ -85,7 +86,8 @@ class Scribe:
     `get_user` is a FastAPI dependency that gives the current user. `actor(user)` gives the id
     of the user in the log. `jobs` is a job backend; the default runs each job in a background
     task of FastAPI, and `CeleryJobs(task)` sends it to Celery. `search` has the indexes of
-    `POST /search-results`, on the Postgres database of `session_factory`.
+    `POST /search-results`, on the Postgres database of `session_factory`. `indexers` names the
+    indexers for `python -m scribe_fastapi reindex`.
     """
 
     def __init__(
@@ -98,8 +100,10 @@ class Scribe:
         tokens: TokenConfig | None = None,
         jobs: Jobs | None = None,
         search: dict[str, SearchIndex] | None = None,
+        indexers: dict[str, Indexer] | None = None,
     ):
         self.session_factory = session_factory
+        self.indexers = indexers or {}
         self.config = Config(
             registry=registry,
             actor=actor,
