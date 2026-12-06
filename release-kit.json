@@ -9,5 +9,6 @@
     { "dir": "python/scribe-django", "name": "scribe-django" },
     { "dir": "python/scribe-fastapi", "name": "scribe-fastapi" }
   ],
-  "rubygems": [{ "dir": "ruby/scribe-rails", "name": "scribe-rails" }]
+  "rubygems": [{ "dir": "ruby/scribe-rails", "name": "scribe-rails" }],
+  "rubygemsOwner": "257293"
 }
