@@ -1,5 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
+from scribe_fastapi._core.protocol import MEDIA_TYPE
+
 ALL = ["admin.purge", "nav.home", "note.create", "note.delete", "note.export", "note.open",
        "note.rename"]
 GROUP = "00000000-0000-4000-8000-000000000002"
@@ -11,7 +13,7 @@ def ids(response):
 
 def test_catalog(api):
     response = api.get("/commands?filter[context]=note")
-    assert response.headers["content-type"].startswith("application/vnd.api+json")
+    assert response.headers["content-type"] == MEDIA_TYPE
     assert ids(response) == ALL
     assert "admin.purge" not in ids(api.get("/commands", user="bob"))
     assert "note.rename" not in ids(api.get("/commands?filter[context]="))
@@ -154,3 +156,39 @@ def test_tokens(api):
     assert api.post("/search-tokens", body, user="bob").status_code == 403
     body["data"]["attributes"]["provider"] = "pinecone"
     assert api.post("/search-tokens", body).status_code == 404
+
+
+BAD_REQUESTS = [
+    ("GET", "/commands?filter[context]=,,"),
+    ("GET", "/commands/nope/options?filter[step]=x"),
+    ("GET", "/commands/note.open/options?page[size]=abc&page[cursor]=-4"),
+    ("POST", "/command-runs", b"{not json"),
+    ("POST", "/command-runs", b"[1, 2]"),
+    ("POST", "/command-runs", b'{"data": {"attributes": {"command": "note.rename", "context": 4}}}'),
+    ("GET", "/command-runs/nope"),
+    ("GET", "/history-entries?page[size]=0"),
+    ("POST", "/undos", b"null"),
+    ("POST", "/redos", b'{"data": {"attributes": {"entry": "nope"}}}'),
+    ("POST", "/search-results", b'{"data": "x"}'),
+    ("POST", "/search-results", b'{"data": [{"attributes": {"index": "nope"}}]}'),
+    ("POST", "/search-tokens", b"{}"),
+]
+
+
+def test_each_answer_is_a_json_api_document(api):
+    """WarpDrive and the commands client read `data` and `errors`. No answer of a Scribe route
+    has the `detail` body of FastAPI, also for a body or a query that is not valid.
+    """
+    for method, path, *body in BAD_REQUESTS:
+        response = api.client.request(
+            method,
+            f"/scribe{path}",
+            content=body[0] if body else None,
+            headers={"Content-Type": MEDIA_TYPE},
+        )
+        document = response.json()
+        assert response.headers["content-type"] == MEDIA_TYPE, path
+        assert set(document) <= {"data", "errors", "links", "meta"}, path
+        for error in document.get("errors", []):
+            assert error["status"] == str(response.status_code), path
+            assert {"code", "title"} <= set(error), path

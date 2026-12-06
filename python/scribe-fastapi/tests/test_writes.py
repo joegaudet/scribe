@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from fastapi import Body, HTTPException
 from fastapi.testclient import TestClient
@@ -26,6 +28,14 @@ def client():
         if title == "bad":
             raise HTTPException(422)
         return {"title": note.title}
+
+    @app.post("/plain")
+    def plain(write: Write = scribe.write):
+        return {"ok": True}
+
+    @app.api_route("/opened", methods=["GET", "HEAD", "OPTIONS", "POST"])
+    def opened(write: Write = scribe.write):
+        return {"command": write.command is not None}
 
     with TestClient(app) as client:
         client.post("/scribe/test/reset")
@@ -87,3 +97,27 @@ def test_an_error_rolls_back(client):
     assert response.status_code == 422
     assert title(client) == "Alpha"
     assert history(client) == []
+
+
+def test_a_write_that_records_nothing_has_no_seq(client):
+    response = client.post("/plain", headers={"X-Command": "nav.home"})
+    assert response.status_code == 200
+    assert "X-Command-Seq" not in response.headers
+    assert history(client) == []
+
+
+def test_a_safe_method_opens_no_command_as_on_django(client):
+    for method in ("GET", "OPTIONS"):
+        response = client.request(method, "/opened", headers=COMMAND)
+        assert response.json() == {"command": False}, method
+    assert client.post("/opened", headers=COMMAND).json() == {"command": True}
+
+
+def test_a_write_takes_a_json_api_body(client):
+    response = client.patch(
+        "/notes/1",
+        content=json.dumps({"title": "A2"}),
+        headers={**COMMAND, "Content-Type": "application/vnd.api+json"},
+    )
+    assert response.status_code == 200
+    assert history(client)[0]["attributes"]["changes"][0]["after"] == {"title": "A2"}

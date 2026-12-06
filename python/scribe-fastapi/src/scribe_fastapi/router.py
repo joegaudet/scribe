@@ -27,6 +27,9 @@ from ._core.tokens import TokenConfig
 from .jobs import SessionJobs
 from .store import SqlStore
 
+# A request with a safe method opens no command, as on Django.
+SAFE_METHODS = ("GET", "HEAD", "OPTIONS")
+
 
 def default_actor(user: Any) -> str:
     return str(getattr(user, "id", user))
@@ -203,7 +206,7 @@ class Scribe:
             store = SqlStore(session, on_append)
             command = None
             try:
-                if headers.command is not None and request.method not in ("GET", "HEAD"):
+                if headers.command is not None and request.method not in SAFE_METHODS:
                     command = OpenCommand(
                         store,
                         command=headers.command.id,
