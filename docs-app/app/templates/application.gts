@@ -1,5 +1,6 @@
 import { PageNav } from 'kolay/components'
 import { title } from '../titles.ts'
+import WorkbenchFooter from '../components/workbench-footer.gts'
 
 const LOGO = `${import.meta.env.BASE_URL}logo.svg`
 const SITE = 'https://joegaudet.com/scribe/'
@@ -39,29 +40,5 @@ const WIDE = typeof matchMedia === 'function' && matchMedia('(min-width: 861px)'
     </main>
   </div>
 
-  <footer class='guide-footer'>
-    <p>
-      Scribe is part of
-      <a href='https://ember-workbench.dev/'>Ember Workbench</a>. MIT licence.
-    </p>
-    <p>
-      More open source from
-      <a href='https://joegaudet.com/'>Joe Gaudet</a>:
-      <a href='https://joegaudet.com/harnessed/'>harnessed</a>
-      ·
-      <a href='https://joegaudet.com/ember-formwright/'>Formwright</a>
-      ·
-      <a href='https://joegaudet.com/real-enums/'>real-enums</a>
-      ·
-      <a href='https://joegaudet.com/ember-joinery/'>Joinery</a>
-      ·
-      <a href='https://joegaudet.com/ember-marquetry/'>Marquetry</a>
-      ·
-      <a href='https://joegaudet.com/switchyard/'>switchyard</a>
-      ·
-      <a href='https://joegaudet.com/benchdog/'>Benchdog</a>
-      ·
-      <a href={{SITE}} aria-current='page'>Scribe</a>
-    </p>
-  </footer>
+  <WorkbenchFooter />
 </template>
