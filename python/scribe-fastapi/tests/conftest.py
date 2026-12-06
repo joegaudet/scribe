@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -49,3 +51,9 @@ def api():
         api = Api(client)
         assert api.post("/test/reset").status_code == 204
         yield api
+
+
+# The tests that need Postgres are collected only when SCRIBE_FASTAPI_PG_URL is set, so the
+# default run stays fast and has no skipped tests.
+if not os.environ.get("SCRIBE_FASTAPI_PG_URL"):
+    collect_ignore_glob = ["test_search_postgres.py"]
