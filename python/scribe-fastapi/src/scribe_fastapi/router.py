@@ -24,7 +24,7 @@ from ._core.protocol import HEADER_SEQ, MEDIA_TYPE, ScribeError, Stale, read_hea
 from ._core.search import SearchIndex
 from ._core.service import Config, Jobs, Reply, Service
 from ._core.tokens import TokenConfig
-from .jobs import SessionJobs
+from .jobs import SessionJobs, run_job
 from .store import SqlStore
 
 # A request with a safe method opens no command, as on Django.
@@ -84,8 +84,8 @@ class Scribe:
 
     `get_user` is a FastAPI dependency that gives the current user. `actor(user)` gives the id
     of the user in the log. `jobs` is a job backend; the default runs each job in a background
-    task of FastAPI. `search` has the indexes of `POST /search-results`, on the Postgres
-    database of `session_factory`.
+    task of FastAPI, and `CeleryJobs(task)` sends it to Celery. `search` has the indexes of
+    `POST /search-results`, on the Postgres database of `session_factory`.
     """
 
     def __init__(
@@ -109,6 +109,12 @@ class Scribe:
         )
         self.router = self._router(get_user)
         self.write = Depends(self._write_dependency(get_user), scope="function")
+
+    def run_job(self, run_id: str) -> None:
+        """Runs a queued job to the end, with a new session. A worker task calls this, for
+        example the Celery task of `CeleryJobs`.
+        """
+        run_job(self.session_factory, self.config.registry, run_id)
 
     def mount(self, app: FastAPI, prefix: str = "/scribe") -> None:
         """Adds the routes, and the error handlers of host writes, to the app."""
