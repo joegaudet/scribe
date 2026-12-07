@@ -28,6 +28,10 @@
       "types": "./declarations/build-index.d.ts",
       "default": "./dist/standalone/build-index.mjs"
     },
+    "./messages": {
+      "types": "./declarations/messages.d.ts",
+      "default": "./dist/messages.js"
+    },
     "./addon-main.js": "./addon-main.cjs"
   },
   "typesVersions": {
@@ -86,6 +90,7 @@
     "@testing-library/user-event": "^14.6.1",
     "babel-plugin-ember-template-compilation": "^4.0.1",
     "ember-source": "~7.3.0",
+    "msgid": "^1.0.0",
     "rollup": "^4.64.6",
     "typescript": "~6.0.3",
     "vite": "^8.3.4"

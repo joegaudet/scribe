@@ -140,6 +140,17 @@ page does not change the palette. The `<link>` in the page is necessary for the 
 rules of Joinery, because a shadow root ignores them. Outside the palette, the style sheet
 sets only the `--tw-*` custom properties of Tailwind, so it does not change the page.
 
+## Translate the strings
+
+Each string that the components show is in `messages` (also at `@scribe-ts/palette/messages`), in the
+[msgid](https://github.com/joegaudet/msgid) shape. Register a msgid translator as
+`translator:main` to show the strings in the language of the app. Without a translator, the
+components show English. An argument such as `@label` has priority over the translator.
+
+```ts
+owner.register('translator:main', translator, { instantiate: false })
+```
+
 ## Tests
 
 The harnesses are in `@scribe-ts/test-support`: `PaletteHarness`, `MenuItemHarness`,

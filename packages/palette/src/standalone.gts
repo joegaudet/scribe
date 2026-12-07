@@ -118,7 +118,8 @@ export function mountPalette(targets: Element[]): void {
   const buttons = targets.map(shadowIn)
   followColorScheme([root, ...buttons])
 
-  const owner = {}
+  // No `translator:main` on a static site: the components show English (src/i18n.ts).
+  const owner = { lookup: () => undefined }
   const keys = keyLabels('Mod+K')
   const shortcut = isMac() ? 'Meta+K' : 'Control+K'
   const open = () => palette.open()
