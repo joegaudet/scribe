@@ -29,7 +29,7 @@ module('Acceptance | guide palette', function (hooks) {
 
   test('the search button opens the palette on a section of a page', async function () {
     await visit('/')
-    await ScribeHarness.at(ember(), role('button', { name: /Search the guide/ })).self.click()
+    await ScribeHarness.at(ember(), role('button', { name: /^Search/ })).self.click()
     const palette = new PaletteHarness(ember())
     await palette.type('stored tsvector')
     await palette.labels.should.include('Postgres search › Add a stored tsvector column')

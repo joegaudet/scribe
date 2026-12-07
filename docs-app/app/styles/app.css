@@ -139,8 +139,13 @@ html {
 
 /* A phone has no keyboard shortcut to show. */
 @media (max-width: 760px) {
-  .guide-search-keys {
+  .guide-search-keys,
+  .guide-search-more {
     display: none;
+  }
+
+  .guide-header nav {
+    gap: 0.75rem;
   }
 }
 

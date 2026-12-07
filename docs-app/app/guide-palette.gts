@@ -91,6 +91,19 @@ const label = (hit: Hit) => {
   return title === page ? title : `${page} › ${title}`
 }
 
+/** Scrolls to the heading `id`. The prose of a page renders after its route, so it can wait. */
+function scrollWhenThere(id: string) {
+  const scroll = () => {
+    const heading = document.getElementById(id)
+    heading?.scrollIntoView()
+    return Boolean(heading)
+  }
+  if (scroll()) return
+  const observer = new MutationObserver(() => scroll() && observer.disconnect())
+  observer.observe(document.body, { childList: true, subtree: true })
+  setTimeout(() => observer.disconnect(), 10_000)
+}
+
 /** The Scribe palette over the guide: ⌘K / Ctrl+K, or the search button, opens it. */
 export default class GuidePalette extends Component {
   @service declare router: RouterService
@@ -108,14 +121,13 @@ export default class GuidePalette extends Component {
     const [path, anchor] = id.split('#')
     await this.router.transitionTo(path!)
     if (!anchor) return
-    // The page's heading anchors scroll to the hash once its prose renders.
     history.replaceState(history.state, '', `${location.pathname}#${anchor}`)
-    document.getElementById(anchor)?.scrollIntoView()
+    scrollWhenThere(anchor)
   }
 
   <template>
     <Button @variant='outline' @size='sm' class='guide-search' {{on 'click' this.open}}>
-      <span>Search the guide</span>
+      <span>Search<span class='guide-search-more'> the guide</span></span>
       <span class='guide-search-keys' aria-hidden='true'>
         {{#each this.keys as |key|}}<Kbd>{{key}}</Kbd>{{/each}}
       </span>
