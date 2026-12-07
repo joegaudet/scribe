@@ -185,7 +185,7 @@ export default class Demo extends Component {
         {{else if this.shelf.length}}
           <ul>
             {{#each this.shelf as |item|}}
-              <li><strong>{{item.title}}</strong>{{#if item.note}} — {{item.note}}{{/if}}</li>
+              <li><strong>{{item.title}}</strong>{{#if item.note}}: {{item.note}}{{/if}}</li>
             {{/each}}
           </ul>
         {{else}}

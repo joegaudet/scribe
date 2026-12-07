@@ -1,5 +1,9 @@
 /* The landing page demo. It reads the Joinery tokens, like every Scribe component. */
 .scribe-demo {
+  /* The two fonts of each Workbench site (BRAND.md section 10). */
+  --font-sans:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
   gap: 1.5rem;
