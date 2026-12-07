@@ -22,6 +22,12 @@
       "types": "./declarations/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./standalone": "./dist/standalone/palette.js",
+    "./standalone.css": "./dist/standalone/palette.css",
+    "./build-index": {
+      "types": "./declarations/build-index.d.ts",
+      "default": "./dist/standalone/build-index.mjs"
+    },
     "./addon-main.js": "./addon-main.cjs"
   },
   "typesVersions": {
@@ -40,10 +46,10 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "rm -rf declarations && rollup --config",
+    "build": "rm -rf declarations && rollup --config && vite build -c vite.standalone.config.mjs",
     "start": "rm -rf declarations && rollup --config --watch",
     "typecheck": "ember-tsc --noEmit && ember-tsc --noEmit -p tests/tsconfig.json",
-    "prepack": "node ../../scripts/legal-files.mjs . && rm -rf declarations && rollup --config"
+    "prepack": "node ../../scripts/legal-files.mjs . && rm -rf declarations && rollup --config && vite build -c vite.standalone.config.mjs"
   },
   "dependencies": {
     "@scribe-ts/core": "workspace:*",
@@ -67,15 +73,22 @@
     "@babel/runtime": "^7.29.7",
     "@ember/library-tsconfig": "^3.0.0",
     "@embroider/addon-dev": "^8.4.2",
+    "@embroider/macros": "^1.21.4",
     "@glimmer/component": "^2.2.1",
     "@glimmer/tracking": "^1.1.2",
     "@glint/ember-tsc": "^1.14.2",
     "@glint/template": "^1.9.0",
+    "@harnessed-ts/core": "^0.11.0",
+    "@harnessed-ts/dom": "^0.11.0",
+    "@harnessed-ts/should": "^0.11.0",
     "@rollup/plugin-babel": "^7.1.0",
+    "@scribe-ts/local": "workspace:*",
+    "@testing-library/user-event": "^14.6.1",
     "babel-plugin-ember-template-compilation": "^4.0.1",
     "ember-source": "~7.3.0",
     "rollup": "^4.64.6",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4"
   },
   "publishConfig": {
     "access": "public"
