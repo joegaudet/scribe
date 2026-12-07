@@ -10,7 +10,7 @@ import {
   type RunStatus,
 } from '@scribe-ts/protocol'
 import { SearchError, type Filter, type SearchProvider, type SearchQuery } from '@scribe-ts/core'
-import type { CommandDefinition, RunContext } from './command'
+import type { CommandClass, CommandInstance, CommandRegistry, RunContext } from './command'
 import { HttpError, StaleError, errorObject, forbidden, invalid, notFound } from './errors'
 import { withCommand, type OpenCommand } from './record'
 import { checkArguments } from './schema'
@@ -44,14 +44,15 @@ export interface SearchIndexConfig {
 }
 
 export interface ScribeServerConfig {
-  commands: CommandDefinition[]
+  /** The command classes (ADR 0018). The server makes a new instance for each call. */
+  commands: CommandRegistry
   store: CommandStore
   /** The user of a request. The host gives it (ADR 0012). */
   user(request: Request): Actor | null | Promise<Actor | null>
   /** The reverter of each logged model, for undo and redo. */
   reverters?: Record<string, Reverter>
   /** The scope of a logged run without an `X-Command` scope. */
-  scope?(command: CommandDefinition, context: Record<string, string>): string | null
+  scope?(command: CommandClass, context: Record<string, string>): string | null
   /** The mount path of the routes. The default is `/scribe`. */
   mount?: string
   /** The default is `background`. */
@@ -140,12 +141,12 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
   const runs = new Map<string, Run>()
   let runCount = 0
 
-  const commandById = (id: string): CommandDefinition => {
-    const command = config.commands.find(c => c.id === id)
+  const commandById = (id: string): CommandClass => {
+    const command = config.commands.get(id)
     if (!command) throw notFound(`Command ${id}`)
     return command
   }
-  const allowed = async (command: CommandDefinition, user: Actor | null, context = {}) =>
+  const allowed = async (command: CommandInstance, user: Actor | null, context = {}) =>
     (await command.allowed?.(user, context)) ?? true
   const reverter = (model: string): Reverter => {
     const found = config.reverters?.[model]
@@ -283,18 +284,18 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
 
   // --- catalog and options -----------------------------------------------------------------
 
-  function resource(command: CommandDefinition): CommandResource {
+  function resource(command: CommandClass): CommandResource {
     return {
       type: 'commands',
       id: command.id,
       attributes: {
         title: command.title,
         ...(command.section ? { section: command.section } : {}),
-        ...(command.aliases ? { aliases: command.aliases } : {}),
-        ...(command.keys ? { keys: command.keys } : {}),
-        needs: command.needs ?? [],
-        arguments: command.arguments ?? { type: 'object', properties: {} },
-        ...(command.steps ? { steps: command.steps } : {}),
+        ...(command.aliases ? { aliases: [...command.aliases] } : {}),
+        ...(command.keys ? { keys: [...command.keys] } : {}),
+        needs: [...(command.needs ?? [])],
+        arguments: command.schema ?? { type: 'object', properties: {} },
+        ...(command.steps ? { steps: [...command.steps] } : {}),
         undoable: command.undoable ?? false,
       },
     }
@@ -312,7 +313,7 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
     const data: CommandResource[] = []
     for (const command of config.commands) {
       if (have && !(command.needs ?? []).every(k => have.includes(k))) continue
-      if (await allowed(command, user)) data.push(resource(command))
+      if (await allowed(config.commands.create(command), user)) data.push(resource(command))
     }
     return json(200, { data })
   }
@@ -324,7 +325,7 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
   const offset = (q: URLSearchParams) => Math.max(0, Number(q.get('page[cursor]') ?? 0) || 0)
 
   async function options(user: Actor | null, id: string, q: URLSearchParams) {
-    const command = commandById(id)
+    const command = config.commands.create(commandById(id))
     if (!(await allowed(command, user))) throw forbidden()
     const step = q.get('filter[step]') ?? ''
     const text = q.get('filter[q]') ?? ''
@@ -367,8 +368,7 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
     }
   }
 
-  function startJob(run: Run, command: CommandDefinition, context: RunContext) {
-    const generator = (command.job as NonNullable<CommandDefinition['job']>)(context)
+  function startJob(run: Run, generator: AsyncGenerator<number, unknown, void>) {
     const step = async () => {
       try {
         const next = await generator.next()
@@ -397,9 +397,10 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
   async function runCommand(request: Request, user: Actor | null): Promise<Response> {
     const attributes = attributesOf(await readJson(request))
     const command = commandById(String(attributes['command'] ?? ''))
+    const instance = config.commands.create(command)
     const context = (attributes['context'] ?? {}) as Record<string, string>
     const args = (attributes['arguments'] ?? {}) as Record<string, unknown>
-    if (!(await allowed(command, user, context))) throw forbidden()
+    if (!(await allowed(instance, user, context))) throw forbidden()
     const missing = (command.needs ?? []).filter(k => !context[k])
     if (missing.length > 0)
       throw invalid(
@@ -407,7 +408,7 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
         `The command needs ${missing.join(', ')}.`,
         'Missing context',
       )
-    const problems = checkArguments(command.arguments ?? { type: 'object' }, args)
+    const problems = checkArguments(command.schema ?? { type: 'object' }, args)
     if (problems.length > 0) throw new HttpError(422, problems)
     const headers = headersOf(request)
     const actorId = user?.id ?? ''
@@ -440,11 +441,11 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
       },
     }
     try {
-      if (command.job) {
+      if (instance.job) {
         run.status = 'queued'
         // A job writes outside the command, so `record()` does nothing in it.
-        startJob(run, command, { ...runContext, client: null })
-      } else run.result = (await withCommand(open, () => command.run?.(runContext))) ?? null
+        startJob(run, instance.job({ ...runContext, client: null }))
+      } else run.result = (await withCommand(open, () => instance.run?.(runContext))) ?? null
       const scope = headers.command?.scope ?? config.scope?.(command, context) ?? ''
       run.seq = await append(
         tx,
@@ -452,7 +453,7 @@ export function createServer(config: ScribeServerConfig): ScribeServer {
         { command: command.id, scope, group: headers.group, actor: user },
         headers.clientId,
       )
-      const status = command.job ? 202 : 201
+      const status = instance.job ? 202 : 201
       const body = JSON.stringify({ data: runResource(run) })
       if (headers.clientId)
         await tx.saveReplay(actorId, headers.clientId, {

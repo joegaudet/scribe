@@ -171,21 +171,29 @@ const scribe = defineScribe({ books: typesense({ url, key }) })
         <p class="eyebrow">Command palette</p>
         <h2>Commands, keys, steps and undo</h2>
         <p>
-          Define a command in a module. The <code>{{commandContext}}</code> modifier gives it
+          A command is a class in a registry. Its static fields give its settings, and
+          <code>@service</code> works in it. The <code>{{commandContext}}</code> modifier gives it
           context from the DOM. ⌘K opens the palette. A command can ask for arguments in steps, with
           a preview pane. The options of a step come from a function, a search provider or the
           server.
         </p>
-        <pre><code class="language-javascript">import { defineCommand } from '@scribe-ts/palette'
+        <pre><code class="language-javascript">import { service } from '@ember/service'
+import { Command, CommandRegistry, type Run } from '@scribe-ts/palette'
 
-export const pin = defineCommand({
-  id: 'note.pin',
-  title: 'Pin the note',
-  keys: ['Mod+P'],   // ⌘P on macOS, Ctrl+P elsewhere
-  needs: ['note'],   // shows only when the context has a note
-  run: ({ context }) =&gt; notes.pin(context.note),
-  undo: (_result, { context }) =&gt; notes.unpin(context.note),
-})</code></pre>
+export class PinNote extends Command {
+  static id = 'note.pin'
+  static title = 'Pin the note'
+  static keys = ['Mod+P']            // ⌘P on macOS, Ctrl+P elsewhere
+  static needs = ['note'] as const   // shows only when the context has a note
+
+  @service declare notes: NotesService
+
+  run({ context }: Run&lt;typeof PinNote&gt;) {
+    return this.notes.pin(context.note)
+  }
+}
+
+export const commands = new CommandRegistry([PinNote])</code></pre>
         <ul>
           <li>
             <strong>Sections and ranking:</strong> recent commands first, then the commands of the
@@ -232,21 +240,29 @@ class RenameNote &lt; Scribe::Command
     nil
   end
 end</code></pre>
-        <pre><code class="language-python"># Django (FastAPI has the same decorator)
-@command("note.rename", "Rename the note", needs=["note"], undoable=True,
-         arguments={"type": "object", "properties": {"title": TITLE}, "required": ["title"]})
-def rename(ctx: RunContext) -&gt; None:
-    note = Note.objects.get(pk=ctx.context["note"])
-    check_version(note)
-    before = snapshot(note)
-    note.title = ctx.args["title"]
-    note.version += 1
-    note.save()
-    record(note, before, snapshot(note))</code></pre>
+        <pre><code class="language-python"># Django (FastAPI has the same class)
+@registry.register
+class RenameNote(Command):
+    id = "note.rename"
+    title = "Rename the note"
+    needs = ["note"]
+    arguments = {"type": "object", "properties": {"title": TITLE}, "required": ["title"]}
+    undoable = True
+
+    def run(self, ctx: RunContext) -&gt; None:
+        note = Note.objects.get(pk=ctx.context["note"])
+        check_version(note)
+        before = snapshot(note)
+        note.title = ctx.args["title"]
+        note.version += 1
+        note.save()
+        record(note, before, snapshot(note))</code></pre>
         <p>
-          Node has <code>defineCommand()</code> with adapters for Express, Fastify, Hono and
-          Next.js. Laravel has a command class and a service provider. Each server also has the
-          Postgres search endpoint, scoped search keys and an indexer for each engine.
+          Node has a <code>Command</code> class and a <code>CommandRegistry</code>, with adapters
+          for Express, Fastify, Hono and Next.js. Laravel has a command class and a service
+          provider. In each stack, the registry refuses a bad id and a second command with the same
+          id. Each server also has the Postgres search endpoint, scoped search keys and an indexer
+          for each engine.
         </p>
         <p class="more"><a href="guide/">Guide: servers</a></p>
       </section>
