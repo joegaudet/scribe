@@ -7,7 +7,7 @@ import { Button, Kbd } from '@ember-joinery/ember'
 import type { Doc, Hit, SearchProvider } from '@scribe-ts/core'
 import { local } from '@scribe-ts/local'
 import CommandPalette from './components/command-palette.gts'
-import { keyLabels } from './keys.ts'
+import { isMac, keyLabels } from './keys.ts'
 import { PaletteMachine } from './machine.ts'
 import type { IndexEntry } from './build-index.ts'
 import '@ember-joinery/ember/tokens.css'
@@ -17,20 +17,21 @@ import './standalone.css'
 /** The class of the element in each shadow root. The `dark` class goes on it too. */
 const SCOPE = 'scribe-standalone'
 
-const SearchButton: TOC<{ Args: { open: () => void; keys: string[] } }> = <template>
-  <Button
-    @variant='outline'
-    @size='sm'
-    class='scribe-standalone-search'
-    aria-keyshortcuts='Meta+K Control+K'
-    {{on 'click' @open}}
-  >
-    <span>Search</span>
-    <span class='scribe-standalone-keys' aria-hidden='true'>
-      {{#each @keys as |key|}}<Kbd>{{key}}</Kbd>{{/each}}
-    </span>
-  </Button>
-</template>
+const SearchButton: TOC<{ Args: { open: () => void; keys: string[]; shortcut: string } }> =
+  <template>
+    <Button
+      @variant='outline'
+      @size='sm'
+      class='scribe-standalone-search'
+      aria-keyshortcuts={{@shortcut}}
+      {{on 'click' @open}}
+    >
+      <span>Search</span>
+      <span class='scribe-standalone-keys' aria-hidden='true'>
+        {{#each @keys as |key|}}<Kbd>{{key}}</Kbd>{{/each}}
+      </span>
+    </Button>
+  </template>
 
 /** A search provider over the JSON index at `url`. It loads the index on its first search. */
 function indexAt(url: URL): SearchProvider {
@@ -116,8 +117,10 @@ export function mountPalette(targets: Element[]): void {
 
   const owner = {}
   const keys = keyLabels('Mod+K')
+  const shortcut = isMac() ? 'Meta+K' : 'Control+K'
   const open = () => palette.open()
-  for (const into of buttons) renderComponent(SearchButton, { into, owner, args: { open, keys } })
+  for (const into of buttons)
+    renderComponent(SearchButton, { into, owner, args: { open, keys, shortcut } })
   renderComponent(CommandPalette, {
     into: root,
     owner,
