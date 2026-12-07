@@ -68,6 +68,26 @@ module('Palette | CommandPalette', function (hooks) {
     await runsOf().text.should.equal('theme.toggle')
   })
 
+  test('names the input "Search commands"', async function () {
+    const palette = new PaletteMachine({ commands: localCommands() })
+    await render(<template><CommandPalette @palette={{palette}} /></template>)
+    palette.open()
+    await settled()
+    const input = ScribeHarness.at(ember(), role('combobox', { name: 'Search commands' }))
+    await input.should.not.be.absent()
+  })
+
+  test('names the input with @label', async function () {
+    const palette = new PaletteMachine({ commands: localCommands() })
+    await render(
+      <template><CommandPalette @palette={{palette}} @label="Search the guide" /></template>,
+    )
+    palette.open()
+    await settled()
+    const input = ScribeHarness.at(ember(), role('combobox', { name: 'Search the guide' }))
+    await input.should.not.be.absent()
+  })
+
   test('shows the key labels and the kind of each item', async function () {
     const palette = new PaletteMachine({ commands: localCommands() })
     await render(<template><CommandPalette @palette={{palette}} /></template>)

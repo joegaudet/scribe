@@ -53,7 +53,7 @@ function indexAt(url: URL): SearchProvider {
   }
 }
 
-const label = (hit: Hit) => {
+const hitLabel = (hit: Hit) => {
   const { title, page } = hit.document as IndexEntry & Doc
   return title === page ? title : `${page} › ${title}`
 }
@@ -88,7 +88,8 @@ function shadowIn(host: Element): HTMLElement {
 
 /**
  * Mounts the palette: a search button in each target, and one palette dialog at the end of
- * `<body>`. The `data-index` attribute of the first target gives the URL of the index.
+ * `<body>`. The attributes of the first target give the URL of the index (`data-index`), the
+ * name of the dialog and its input (`data-label`) and the placeholder (`data-placeholder`).
  */
 export function mountPalette(targets: Element[]): void {
   const [first] = targets
@@ -98,12 +99,14 @@ export function mountPalette(targets: Element[]): void {
     first.getAttribute('data-index') ?? 'search-index.json',
     document.baseURI,
   )
+  const label = first.getAttribute('data-label') ?? 'Search the guide'
+  const placeholder = first.getAttribute('data-placeholder') ?? `${label}…`
   const palette = new PaletteMachine({
     commands: [],
     search: {
       provider: indexAt(indexUrl),
       index: 'pages',
-      label,
+      label: hitLabel,
       onSelect: hit =>
         location.assign(new URL((hit.document as IndexEntry & Doc).url, indexUrl).href),
     },
@@ -124,7 +127,7 @@ export function mountPalette(targets: Element[]): void {
   renderComponent(CommandPalette, {
     into: root,
     owner,
-    args: { palette, label: 'Search the docs', placeholder: 'Search the docs…' },
+    args: { palette, label, placeholder },
   })
 }
 

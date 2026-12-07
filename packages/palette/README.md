@@ -97,6 +97,10 @@ has Ember, the Joinery components and MiniSearch in it. It needs no build tool o
    two files in one folder: the bundle loads `palette.css` from its own folder. Use one
    target on each page. `⌘K` (macOS) or `Ctrl+K` (other platforms) also opens the palette.
 
+   The target has two more attributes. `data-label` is the name of the dialog and of its
+   input for screen readers (the default is "Search the guide"). `data-placeholder` is the
+   text in the empty input (the default is the label and "…").
+
 2. Write the index when the site builds. `buildIndex` takes each page as its URL (relative to
    the index file) and its HTML:
 

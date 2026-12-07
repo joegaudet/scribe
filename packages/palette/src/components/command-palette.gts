@@ -21,7 +21,10 @@ export interface CommandPaletteSignature {
     contexts?: ContextRegistry
     /** The key that opens and closes the palette. The default is `Mod+K`. */
     openKey?: string
-    /** The name of the dialog for screen readers. The default is "Command palette". */
+    /**
+     * The name of the dialog and of its input for screen readers. The defaults are "Command
+     * palette" and "Search commands".
+     */
     label?: string
     placeholder?: string
     /** True: the palette shows in the page flow, with no backdrop (for stories and docs). */
@@ -228,7 +231,11 @@ export default class CommandPalette extends Component<CommandPaletteSignature> {
             aria-controls={{if this.palette.items.length (concat this.id '-list')}}
             aria-autocomplete='list'
             aria-activedescendant={{this.activeId}}
-            aria-label={{if this.palette.step this.palette.step.title 'Search commands'}}
+            aria-label={{if
+              this.palette.step
+              this.palette.step.title
+              (if @label @label 'Search commands')
+            }}
             placeholder={{if @placeholder @placeholder 'Type a command or search…'}}
             autocomplete='off'
             spellcheck='false'

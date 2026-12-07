@@ -55,6 +55,13 @@ class PageHarness extends ScribeHarness {
   }
 }
 
+/** The search input of the palette: its name is its label, and it has a placeholder. */
+class InputHarness extends ScribeHarness {
+  async placeholder(): Promise<string | null> {
+    return this.self.attribute('placeholder')
+  }
+}
+
 describe('the standalone palette', () => {
   beforeAll(async () => {
     // The palette has ember-test-selectors ids (`data-test-scribe-palette`), as in the Ember tests.
@@ -96,5 +103,29 @@ describe('the standalone palette', () => {
     const palette = new PaletteHarness(dialog())
     await type(palette, 'node')
     await palette.labels.should.eql(['Install › On Node'])
+    await palette.press('Escape')
+  })
+
+  it('names the input "Search the guide" when the target gives no label', async () => {
+    await ScribeHarness.at(button(), role('button', { name: 'Search' })).self.click()
+    const input = InputHarness.at(dialog(), role('combobox', { name: 'Search the guide' }))
+    await input.placeholder.should.equal('Search the guide…')
+    await new PaletteHarness(dialog()).press('Escape')
+  })
+
+  it('takes the label and the placeholder from the target', async () => {
+    const { mountPalette } = (await import(/* @vite-ignore */ BUNDLE)) as {
+      mountPalette: (targets: Element[]) => void
+    }
+    document.body.querySelector('[data-scribe-palette-dialog]')!.remove()
+    const target = document.createElement('div')
+    target.setAttribute('data-label', 'Search the API')
+    target.setAttribute('data-placeholder', 'Find a page…')
+    document.querySelector('[data-scribe-palette]')!.replaceWith(target)
+    target.setAttribute('data-scribe-palette', '')
+    mountPalette([target])
+    await ScribeHarness.at(button(), role('button', { name: 'Search' })).self.click()
+    const input = InputHarness.at(dialog(), role('combobox', { name: 'Search the API' }))
+    await input.placeholder.should.equal('Find a page…')
   })
 })
