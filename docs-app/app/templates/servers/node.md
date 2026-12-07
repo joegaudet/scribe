@@ -35,8 +35,8 @@ export const server = createServer({
 })
 ```
 
-This `defineCommand` comes from `@scribe-ts/server`, not from `@scribe-ts/palette`. Both check
-the `id`. This one also refuses a command that has both `run` and `job`.
+This `defineCommand` comes from `@scribe-ts/server`. `@scribe-ts/palette` has a different
+`defineCommand`. Both check the `id`. This one also refuses a command that has both `run` and `job`.
 
 | Config option | Meaning                                                                     |
 | ------------- | --------------------------------------------------------------------------- |

@@ -16,7 +16,7 @@ export const scribe = defineScribe({
 
 ## The shared options
 
-Each adapter except `local` calls the REST API of its service with `fetch`, not with an SDK.
+Each adapter except `local` calls the REST API of its service with `fetch`. It uses no SDK.
 The provider tables below do not repeat the `fetch` and `embed` rows.
 
 | Option    | Adapters                                                           | Meaning                                                                                                                                |
@@ -69,7 +69,7 @@ hybrid search. `semantic.ratio` replaces `alpha`.
 | `embedder`      | The name of the embedder for vector search. The default is `default`.   |
 | `semanticRatio` | The weight of semantic search in a hybrid search. The default is `0.5`. |
 
-Meilisearch sets typo tolerance for each index, not for each search. So the query
+Meilisearch sets typo tolerance once for each index. A search cannot change it, so the query
 `{ typo: false }` gets `unsupported`.
 
 ## Algolia

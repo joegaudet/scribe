@@ -119,7 +119,7 @@ row, and sets `X-Command-Seq`. Another answer rolls back all of it.
 
 ## The log tables and the migration
 
-Each logged model needs an integer column `version`, not null, with the default 0. Include
+Each logged model needs an integer column `version`, `NOT NULL`, with the default 0. Include
 `Scribe::Versioned` in the model. Each save adds one to `version`.
 
 `bin/rails scribe:install:migrations` copies the migration `create_scribe_tables`:
