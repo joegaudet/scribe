@@ -1,5 +1,6 @@
 import { PageNav } from 'kolay/components'
 import { title } from '../titles.ts'
+import GuidePalette from '../guide-palette.gts'
 
 const LOGO = `${import.meta.env.BASE_URL}logo.svg`
 const SITE = 'https://joegaudet.com/scribe/'
@@ -16,6 +17,7 @@ const WIDE = typeof matchMedia === 'function' && matchMedia('(min-width: 861px)'
       <span class='guide-tag'>Guide</span>
     </a>
     <nav aria-label='Site'>
+      <GuidePalette />
       <a href={{SITE}}>Home</a>
       <a href='https://github.com/joegaudet/scribe'>GitHub</a>
     </nav>
