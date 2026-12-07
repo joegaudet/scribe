@@ -7,6 +7,43 @@
   --pico-font-family-sans-serif:
     Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --pico-font-family: var(--pico-font-family-sans-serif);
+  /* The two fonts of each Workbench site (BRAND.md section 10). */
+  --pico-font-family-monospace:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* A code block follows the page: the GitHub high-contrast pair (BRAND.md section 11). Pico
+     sets color-scheme to light or dark, so light-dark() takes the colour of the page. */
+  --code-bg: light-dark(#ffffff, #0a0c10);
+  --code-fg: light-dark(#0e1116, #f0f3f6);
+  --code-line: light-dark(#d1d9e0, #3d444d);
+  --tok-key: light-dark(#a0111f, #ff9492); /* keywords, operators */
+  --tok-fn: light-dark(#622cbc, #dbb7ff); /* functions, commands */
+  --tok-str: light-dark(#032563, #addcff); /* strings */
+  --tok-num: light-dark(#023b95, #91cbff); /* numbers, constants, variables */
+  --tok-com: light-dark(#66707b, #bdc4cc); /* comments */
+  --tok-tag: light-dark(#024c1a, #72f088); /* tags, inserted lines */
+}
+
+/* The type scale of BRAND.md section 10. */
+body {
+  font: 400 1rem/1.65 var(--pico-font-family);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+code,
+pre {
+  font-family: var(--pico-font-family-monospace);
+}
+
+:not(pre) > code {
+  font-size: 0.86em;
 }
 
 /* The same selectors as Pico, so these rules win by source order. */
@@ -87,14 +124,11 @@
   color: var(--pico-primary);
 }
 
-/* Sticky nav */
+/* Sticky nav. The bar block at the end of this file gives it its colours. */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 10;
-  /* Opaque, so the links keep their contrast above the dark hero. */
-  background: var(--pico-background-color);
-  border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
 .site-nav > .container {
@@ -140,6 +174,8 @@
   --pico-primary: #818cf8;
   position: relative;
   isolation: isolate;
+  /* The hero code stays dark in both themes: light-dark() takes the dark colour here. */
+  color-scheme: dark;
   padding-block: 0;
   overflow: hidden;
   background-color: #0b0b14;
@@ -183,7 +219,7 @@
 
 .hero h1 {
   margin-bottom: 1.25rem;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -353,10 +389,9 @@ main > section {
 
 main > section > h2 {
   margin-bottom: 1rem;
-  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 /* The intro paragraph under a heading: readable width, then a fixed gap. */
@@ -507,19 +542,19 @@ main > section p {
   list-style: none;
 }
 
-/* Code blocks: one editor-style surface in both schemes. Pico pads the inner
-   <code> and Prism pads the <pre>; only the <pre> pads here, so indents don't double. */
+/* Code blocks: light or dark, as the page is. Pico pads the inner <code>; only the <pre>
+   pads here, so indents do not double. */
 pre,
 pre[class*='language-'] {
   margin: 0 0 var(--pico-typography-spacing-vertical);
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.1rem;
   overflow-x: auto;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 12px;
-  background: #0d1117;
-  color: #e2e8f0;
-  font-size: clamp(0.75rem, 0.65rem + 0.35vw, 0.8125rem);
-  line-height: 1.65;
+  border: 1px solid var(--code-line);
+  border-radius: 0.7rem;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-size: 0.82rem;
+  line-height: 1.7;
   tab-size: 2;
 }
 
@@ -538,9 +573,33 @@ pre > code[class*='language-'] {
   overflow-wrap: anywhere;
 }
 
-/* The Prism comment color is too dim on this surface for small text. */
-pre .token.comment {
-  color: #a3adba;
+/* The Prism tokens in the colours of the GitHub high-contrast pair. */
+.token:is(.comment, .prolog, .doctype, .cdata) {
+  color: var(--tok-com);
+}
+
+.token:is(.keyword, .operator, .atrule, .important, .deleted) {
+  color: var(--tok-key);
+}
+
+.token:is(.function, .class-name) {
+  color: var(--tok-fn);
+}
+
+.token:is(.string, .char, .attr-value, .regex, .url) {
+  color: var(--tok-str);
+}
+
+.token:is(.number, .boolean, .constant, .property, .variable, .symbol, .builtin, .attr-name) {
+  color: var(--tok-num);
+}
+
+.token:is(.tag, .selector, .inserted) {
+  color: var(--tok-tag);
+}
+
+.token.punctuation {
+  color: var(--code-fg);
 }
 
 /* Side-by-side code pairs only once each half is wide enough to read. */
@@ -548,10 +607,6 @@ pre .token.comment {
   .grid:has(> article > pre, > pre) {
     grid-template-columns: 1fr;
   }
-}
-
-:root:not([data-theme='dark']) main pre {
-  border-color: transparent;
 }
 
 .hero code {
@@ -685,4 +740,74 @@ pre .token.comment {
   padding: 0;
   font-size: 0.85rem;
   color: var(--pico-muted-color);
+}
+
+/* The bar is dark in both themes, so it is one piece with the hero. It is the bar of the
+   skillsaw site: the same colour, line, height and type on each Workbench site. */
+body .site-nav {
+  background: #0b0b14;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: none;
+  color-scheme: dark;
+}
+
+body .site-nav > .container {
+  min-height: 56px;
+  padding-block: 0;
+}
+
+body .site-nav ul,
+body .site-nav li {
+  margin-block: 0;
+  padding-block: 0;
+}
+
+body .site-nav a,
+body .site-nav a:visited {
+  color: #cbd5e1 !important;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+body .site-nav a:hover,
+body .site-nav .brand a,
+body .site-nav a.brand,
+body .site-nav .brand-link,
+body .site-nav .brand-link strong {
+  color: #f8fafc !important;
+}
+
+body .site-nav a.brand,
+body .site-nav .brand a,
+body .site-nav .brand-link {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+body .site-nav button,
+body .site-nav [role='button'] {
+  color: #f8fafc;
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.12);
+}
+
+body .site-nav :focus-visible {
+  outline-color: #f8fafc;
+}
+
+@media (max-width: 575px) {
+  body .site-nav a,
+  body .site-nav a:visited {
+    font-size: 14px;
+  }
+}
+
+/* After each font shorthand: JetBrains Mono joins `=>` into one glyph. Code shows each character. */
+code,
+pre,
+kbd {
+  font-variant-ligatures: none;
 }
