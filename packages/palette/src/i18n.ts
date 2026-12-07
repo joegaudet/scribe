@@ -1,5 +1,5 @@
 import { getOwner } from '@ember/owner'
-import { format, type Message, type Translator } from 'msgid'
+import { format, type Message, type Translator } from './message.ts'
 import { sectionMessages } from './messages.ts'
 
 /**

@@ -6,7 +6,7 @@ import { registerDestructor } from '@ember/destroyable'
 import { waitForPromise } from '@ember/test-waiters'
 import type Owner from '@ember/owner'
 import { modifier } from 'ember-modifier'
-import type { Message } from 'msgid'
+import type { Message } from '../message.ts'
 // The Ember package wires Switchyard into Ember (tracking and test waiters) when it loads.
 import { matches } from '@switchyard-ts/ember'
 import { Alert, Badge, Button, Kbd, Progress, Spinner } from '@ember-joinery/ember'

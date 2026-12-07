@@ -1,6 +1,6 @@
 import { capabilities, setHelperManager } from '@ember/helper'
 import type Owner from '@ember/owner'
-import { format, type Message, type Translator } from 'msgid'
+import { format, type Message, type Translator } from './message.ts'
 
 /**
  * A built-in string in the language of the app: the text of its `translator:main` (the msgid

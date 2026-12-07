@@ -2,7 +2,7 @@ import Component from '@glimmer/component'
 import { on } from '@ember/modifier'
 import { Alert, Button } from '@ember-joinery/ember'
 import type { SearchState } from '../search-state.ts'
-import type { Message } from 'msgid'
+import type { Message } from '../message.ts'
 import { t } from '../i18n.ts'
 import { errorMessages, messages } from '../messages.ts'
 

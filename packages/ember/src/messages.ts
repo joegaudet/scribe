@@ -1,5 +1,5 @@
 import type { SearchErrorKind } from '@scribe-ts/core'
-import type { Message } from 'msgid'
+import type { Message } from './message.ts'
 
 /**
  * Every string that `@scribe-ts/ember` shows, in English, in the msgid shape. A translator
