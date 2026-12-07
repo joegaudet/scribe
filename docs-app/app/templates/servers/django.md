@@ -121,7 +121,7 @@ The app has the label `scribe`. The migration `0001_initial` makes these tables:
 ## Undo and reverters
 
 The default reverter of a model writes through `save()` and `delete()`, and sets `version`
-itself. Thus, the `save()` method of a logged model must not change `version`. To write through
+itself. So the `save()` method of a logged model must not change `version`. To write through
 your own code, register a reverter. Each method gives the new version, or `None`.
 
 ```python

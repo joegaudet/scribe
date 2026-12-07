@@ -92,8 +92,8 @@ contract of the app. The app has:
   `ada`. `bob` may not run `admin.purge`.
 - The route `POST /test/reset`. It puts the store and the log back to the seed rows.
 
-`X-Test-User` and `POST /test/reset` must exist only in the conformance app, not in the package
-that you release.
+`X-Test-User` and `POST /test/reset` must exist only in the conformance app. Do not put them in
+the package that you release.
 
 A server with `search` also has the index `books`, with the `BOOKS` data set. A server in
 another language reads it from `packages/conformance/fixtures/books.json`. A server with
