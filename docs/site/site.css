@@ -496,25 +496,15 @@ main > section p {
   color: var(--pico-primary);
 }
 
-/* Footer */
-body > footer {
-  border-top: 1px solid var(--pico-muted-border-color);
-  padding-block: 2.5rem;
-  color: var(--pico-muted-color);
+/* The shared Ember Workbench footer (workbench-footer.css): the site accent and width. */
+.wb-footer {
+  --wb-accent: var(--pico-primary);
+  --wb-max: 1200px;
 }
 
-body > footer a {
-  color: inherit;
-}
-
-/* The row of sibling projects under the footer's own links. */
-body > footer .family {
-  margin: 0.5rem 0 0;
-}
-
-body > footer [aria-current='page'] {
-  font-weight: 600;
-  text-decoration: none;
+/* Pico gives each `ul li` a square bullet; the footer's lists have none. */
+.wb-footer li {
+  list-style: none;
 }
 
 /* Code blocks: one editor-style surface in both schemes. Pico pads the inner
