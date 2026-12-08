@@ -3,7 +3,7 @@
 Scribe for Ember: the `<Search>` component and its parts, the search resource, the URL helper
 and the WarpDrive helper.
 
-Part of [Scribe](https://joegaudet.com/scribe/). Not released yet.
+Part of [Scribe](https://ember-workbench.dev/scribe/). Not released yet.
 
 ```gts
 import { defineIndex } from '@scribe-ts/core'

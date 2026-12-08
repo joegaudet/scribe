@@ -47,6 +47,12 @@ importers:
       '@rollup/plugin-babel':
         specifier: ^7.2.0
         version: 7.2.0(@babel/core@7.29.16(supports-color@7.2.0))(rollup@4.69.3)(supports-color@7.2.0)
+      '@till-ts/core':
+        specifier: ^0.1.0
+        version: 0.1.0
+      '@till-ts/node':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
@@ -357,6 +363,12 @@ importers:
       '@scribe-ts/core':
         specifier: workspace:*
         version: link:../core
+      '@switchyard-ts/core':
+        specifier: 0.8.0
+        version: 0.8.0(@real-enums/core@2.3.0)
+      '@switchyard-ts/ember':
+        specifier: 0.8.0
+        version: 0.8.0(@babel/core@7.29.16(supports-color@7.2.0))(@switchyard-ts/core@0.8.0(@real-enums/core@2.3.0))(@switchyard-ts/graph@0.8.0(@switchyard-ts/core@0.8.0(@real-enums/core@2.3.0)))(ember-resources@7.1.0(@glimmer/component@2.2.1)(@glint/template@1.11.1))(ember-source@7.3.1(@glimmer/component@2.2.1)(supports-color@7.2.0))
       '@warp-drive/core':
         specifier: '>= 5.9.0'
         version: 5.9.1(@babel/core@7.29.16(supports-color@7.2.0))(@glint/template@1.11.1)(supports-color@7.2.0)
@@ -630,6 +642,8 @@ importers:
       tsup:
         specifier: ^8.5.1
         version: 8.5.1(postcss@8.5.34)(supports-color@7.2.0)(typescript@6.0.3)(yaml@2.9.1)
+
+  packages/skills: {}
 
   packages/test-support:
     dependencies:
@@ -3227,6 +3241,35 @@ packages:
     engines: {node: '>=12', npm: '>=6'}
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
+
+  '@till-ts/core@0.1.0':
+    resolution: {integrity: sha512-LwtAJmWOF27PrHcWQ3tcxaGPY6Qq1hgo4TZSN4RGdLb6ys66i588+lfcWxxh0HpCOSf0i/tT0yH0yn0GTYiITg==}
+    engines: {node: '>=22.12.0'}
+
+  '@till-ts/dovetail@0.1.0':
+    resolution: {integrity: sha512-yHdOKbQKkK4S9skanFWXuyjvvLm4IuTFzcanewsTV/mcz5wPhynPug90akzc7fPb53E1xYR5ApitDN2y/RMKdg==}
+    engines: {node: '>=22.12.0'}
+
+  '@till-ts/node@0.1.0':
+    resolution: {integrity: sha512-ev+L+0e/7laUh6wrJAk3sdrb2AWa3VOt5Azu3Hs3xz6k83haDj0jlxORedDMCHA7Qb6kQquuRaXXz+ZWa5j92Q==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@till-ts/1password': ^0.1.0
+      '@till-ts/aws': ^0.1.0
+      '@till-ts/azure': ^0.1.0
+      '@till-ts/gcp': ^0.1.0
+      '@till-ts/vault': ^0.1.0
+    peerDependenciesMeta:
+      '@till-ts/1password':
+        optional: true
+      '@till-ts/aws':
+        optional: true
+      '@till-ts/azure':
+        optional: true
+      '@till-ts/gcp':
+        optional: true
+      '@till-ts/vault':
+        optional: true
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -10707,6 +10750,19 @@ snapshots:
   '@testing-library/user-event@14.6.14(@testing-library/dom@10.4.2)':
     dependencies:
       '@testing-library/dom': 10.4.2
+
+  '@till-ts/core@0.1.0':
+    dependencies:
+      yaml: 2.9.1
+
+  '@till-ts/dovetail@0.1.0':
+    dependencies:
+      '@till-ts/core': 0.1.0
+
+  '@till-ts/node@0.1.0':
+    dependencies:
+      '@till-ts/core': 0.1.0
+      '@till-ts/dovetail': 0.1.0
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
