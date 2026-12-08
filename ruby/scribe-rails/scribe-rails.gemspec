@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
   spec.email = ["joe@joegaudet.com"]
 
   spec.summary = "Scribe for Rails: the command server, the command log with undo, the search endpoint, scoped search keys and indexers."
-  spec.homepage = "https://joegaudet.com/scribe/"
+  spec.homepage = "https://ember-workbench.dev/scribe/"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.3"
 
