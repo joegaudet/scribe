@@ -68,7 +68,7 @@ criterion, not a note.
    (`await h.results.count.should.equal(3)`). Tests do not use `assert.*`, `expect(...)` or
    raw DOM queries.
 3. Each guide sample, README sample and demo test uses the same harnesses and matchers.
-4. The component has Jig stories. The stories are live at `joegaudet.com/scribe/stories/`,
+4. The component has Jig stories. The stories are live at `ember-workbench.dev/scribe/stories/`,
    and the Jig homepage links to them.
 5. The component uses Joinery components and tokens. Demos and stories use Joinery too.
 
@@ -240,14 +240,14 @@ server, all checked by the conformance suites. The later milestones fan out.
 
 ### M13: Site, marketing page, guide and stories
 
-- The marketing page at `joegaudet.com/scribe/`. Above the fold: the palette and a live
+- The marketing page at `ember-workbench.dev/scribe/`. Above the fold: the palette and a live
   search box over the Neon demo. A provider switch shows each adapter (see ADR 0014 for
   which are live).
-- The guide at `joegaudet.com/scribe/guide/`: a tutorial (a book catalog with search and a
+- The guide at `ember-workbench.dev/scribe/guide/`: a tutorial (a book catalog with search and a
   palette), one page for each provider, each server, indexers, keys, undo, testing on the
   fake provider and the fake server. The guide's own search uses the Scribe palette (Cmd+K)
   and the in-browser index.
-- Jig stories at `joegaudet.com/scribe/stories/`, with a link from the Jig homepage.
+- Jig stories at `ember-workbench.dev/scribe/stories/`, with a link from the Jig homepage.
 - A bench card on the Workbench page in `joegaudet.github.io`, with a gem in the gem motif.
 
 ### M14: Release tooling
