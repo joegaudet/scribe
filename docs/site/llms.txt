@@ -43,6 +43,6 @@
 
 ## Links
 
-- Guide: https://joegaudet.com/scribe/guide/
-- Stories: https://joegaudet.com/scribe/stories/
+- Guide: https://ember-workbench.dev/scribe/guide/
+- Stories: https://ember-workbench.dev/scribe/stories/
 - Protocol: https://github.com/joegaudet/scribe/blob/main/docs/protocol.md
