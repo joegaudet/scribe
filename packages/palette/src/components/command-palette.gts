@@ -24,7 +24,10 @@ export interface CommandPaletteSignature {
     contexts?: ContextRegistry
     /** The key that opens and closes the palette. The default is `Mod+K`. */
     openKey?: string
-    /** The name of the dialog for screen readers. The default is "Command palette". */
+    /**
+     * The name of the dialog and of its input for screen readers. The defaults are "Command
+     * palette" and "Search commands".
+     */
     label?: string
     placeholder?: string
     /** True: the palette shows in the page flow, with no backdrop (for stories and docs). */
@@ -44,6 +47,13 @@ const show = (value: unknown) =>
       : JSON.stringify(value)
 
 const percent = (value: number | null) => (value === null ? null : Math.round(value * 100))
+
+/** The element that has the focus, also inside a shadow root. */
+function focused(): HTMLElement | null {
+  let active = document.activeElement
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement
+  return active instanceof HTMLElement ? active : null
+}
 
 /**
  * The command palette (ADR 0007): a dialog with a combobox and a list of sections. It shows the
@@ -119,7 +129,6 @@ export default class CommandPalette extends Component<CommandPaletteSignature> {
   labelsOf = (item: PaletteItem) => (item.keys?.[0] ? keyLabels(item.keys[0], this.args.mac) : [])
 
   open(): void {
-    this.returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     this.palette.open(this.contexts.contextFor(document.activeElement))
   }
 
@@ -186,7 +195,10 @@ export default class CommandPalette extends Component<CommandPaletteSignature> {
 
   more = () => this.palette.more()
 
+  /** Takes the focus. It keeps the element that had it, also when the host opened the palette. */
   focus = modifier((element: HTMLInputElement) => {
+    const before = focused()
+    if (before && !element.closest('[role="dialog"]')?.contains(before)) this.returnFocus = before
     element.focus()
   })
 
@@ -228,7 +240,7 @@ export default class CommandPalette extends Component<CommandPaletteSignature> {
             aria-label={{if
               this.palette.step
               this.palette.step.title
-              (this.t messages.searchLabel)
+              (if @label @label (this.t messages.searchLabel))
             }}
             placeholder={{if @placeholder @placeholder (this.t messages.placeholder)}}
             autocomplete='off'
