@@ -75,13 +75,9 @@ import { CommandPalette, PaletteMachine, commandContext } from 'my-app/scribe/pa
 import { typesense } from 'my-app/scribe/providers/typesense'
 ```
 
-<div class="callout">
-
-Import all the palette names from one source. A copy of the palette has its own machine and
-its own context registry. `<CommandPalette>` from the copy does not see the values that
+Import all the palette names from one source. A copy of the palette has its own machine and its
+own context registry. `<CommandPalette>` from the copy does not see the values that
 `commandContext` from npm gives.
-
-</div>
 
 The copies are TypeScript (`.gts` and `.ts`), as the source of Scribe is. Your app needs
 TypeScript and `@babel/plugin-transform-typescript` in its Babel config. The CLI tells you when

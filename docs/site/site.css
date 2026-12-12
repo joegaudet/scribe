@@ -261,6 +261,11 @@
   font-size: inherit;
 }
 
+/* The copy command goes under the install command. */
+.install + .install {
+  margin-top: 0.5rem;
+}
+
 .install-note {
   margin-top: 0.5rem;
   font-size: 0.85rem;
@@ -387,6 +392,7 @@ main > section p {
 }
 
 .grid > article,
+.grid > figure,
 .grid > pre,
 .features article {
   margin: 0;
@@ -397,6 +403,7 @@ main > section p {
 }
 
 .grid > article > pre:last-child,
+.grid > figure > pre:last-child,
 .grid > pre {
   margin-bottom: 0;
 }
@@ -545,7 +552,7 @@ pre .token.comment {
 
 /* Side-by-side code pairs only once each half is wide enough to read. */
 @media (max-width: 1099px) {
-  .grid:has(> article > pre, > pre) {
+  .grid:has(> article > pre, > figure > pre, > pre) {
     grid-template-columns: 1fr;
   }
 }

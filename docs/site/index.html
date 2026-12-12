@@ -98,7 +98,14 @@
             <span class="prompt" aria-hidden="true">$</span>
             <code>pnpm add @scribe-ts/core @scribe-ts/ember @scribe-ts/palette</code>
           </div>
-          <p class="install-note">Ember 6.12 or later, Vite and Embroider.</p>
+          <div class="install" role="group" aria-label="Copy command" tabindex="0">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>npx @scribe-ts/cli add search</code>
+          </div>
+          <p class="install-note">
+            Install the packages, or copy the source in and own it. Ember 6.12 or later, Vite and
+            Embroider.
+          </p>
         </div>
 
         <div class="live-demo">
@@ -153,6 +160,46 @@ const scribe = defineScribe({ books: typesense({ url, key }) })
     &lt;s.Empty /&gt; &lt;s.Error /&gt; &lt;s.Pagination /&gt;
   &lt;/Search&gt;
 &lt;/template&gt;</code></pre>
+
+        <p>
+          As with shadcn/ui, you can own the code. <code>npx @scribe-ts/cli add search</code> copies
+          the source of <code>&lt;Search&gt;</code>, its parts and its search state into your app,
+          so that you can change them. The copy still uses Joinery components and
+          <code>@scribe-ts/core</code>, and <code>SearchHarness</code> still tests it.
+        </p>
+        <div class="grid">
+          <figure>
+            <figcaption>Copy it in</figcaption>
+            <pre><code class="language-bash">$ npx @scribe-ts/cli add search
+Created app/scribe/search/index.ts
+Created app/scribe/search/components/search.gts
+Created app/scribe/search/search-resource.ts
+Created app/scribe/search/search-state.ts
+Created app/scribe/search/components/search-empty.gts
+Created app/scribe/search/i18n.ts
+Created app/scribe/search/message.ts
+Created app/scribe/search/messages.ts
+Created app/scribe/search/components/search-error.gts
+Created app/scribe/search/components/search-facets.gts
+Created app/scribe/search/components/search-highlight.gts
+Created app/scribe/search/components/search-hit.gts
+Created app/scribe/search/components/search-input.gts
+Created app/scribe/search/components/search-pagination.gts
+Created app/scribe/search/page-items.ts
+Created app/scribe/search/components/search-results.gts
+Created app/scribe/search/query-params.ts
+Created app/scribe/search/push-hits.ts</code></pre>
+          </figure>
+          <figure>
+            <figcaption>Your copy, tested by the same harness</figcaption>
+            <pre><code class="language-typescript">import { Search } from 'my-app/scribe/search'
+import { SearchHarness } from '@scribe-ts/test-support'
+
+const search = new SearchHarness(ember())
+await search.input.type('Earthsea')
+await search.results.texts.should.eql(['A Wizard of Earthsea'])</code></pre>
+          </figure>
+        </div>
 
         <h3>Eight providers</h3>
         <ul>
@@ -291,6 +338,33 @@ pnpm add @scribe-ts/typesense   # or meilisearch, algolia, elasticsearch, postgr
 uv add scribe-django                       # Django (or scribe-fastapi)
 composer require joegaudet/scribe-laravel  # Laravel
 pnpm add @scribe-ts/server @scribe-ts/hono # Node (or express, fastify, next)</code></pre>
+        <h3>Or copy the source in</h3>
+        <p>
+          To change the markup or the behavior of the search, the palette or a provider, copy its
+          source into your app with the <code>@scribe-ts/cli</code> package. Its
+          <code>scribe</code> command is the <code>add</code> command of shadcn/ui for Ember, with
+          the same options. The parts are <code>search</code>, <code>palette</code> and the eight
+          providers. A copy keeps the Joinery components and its harness. The CLI installs the
+          packages that the copy imports, for example <code>@scribe-ts/core</code> and
+          <code>@switchyard-ts/ember</code>. To update a copy, run <code>add</code> again. It shows
+          the changes, and it updates the copies that you did not change. It does not overwrite a
+          change of yours without a question.
+        </p>
+        <div class="grid">
+          <pre><code class="language-bash"># Copy in, see the changes, take the new version
+npx @scribe-ts/cli add search palette
+npx @scribe-ts/cli add search --diff
+npx @scribe-ts/cli add search --overwrite</code></pre>
+          <pre><code class="language-javascript">// scribe.json: the copies and their hashes
+{
+  "path": "app/scribe",
+  "files": { "search/components/search.gts": "9a0e…" }
+}</code></pre>
+        </div>
+        <p>
+          The guide page <a href="guide/getting-started/copy.md">Copy the source</a> has the options
+          and the update steps.
+        </p>
         <p class="more"><a href="guide/">Guide: installation</a></p>
       </section>
 
