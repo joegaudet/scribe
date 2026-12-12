@@ -46,6 +46,7 @@
   "notes": [
     {
       "unless": "@ember-joinery/ember",
+      "items": ["search", "palette"],
       "text": "The copies of the search and the palette use the components and the CSS of Joinery. Import @ember-joinery/ember/tokens.css and @ember-joinery/ember/joinery.css in app/app.ts."
     }
   ]
